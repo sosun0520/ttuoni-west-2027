@@ -273,16 +273,14 @@ function badgeCard(id, b) {
     ${b.kind === "badge" ? `<label class="gotbtn"><input type="checkbox" data-got="${id}" ${got ? "checked" : ""}><span>실제 배지 받음</span></label>` : ""}
     <div class="where">${b.download ? `<a href="${esc(b.download[1])}" target="_blank" rel="noopener">${esc(b.download[0])} ↓</a>` : ""}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
 }
-const medal = (id, b) => { const got = store.get(`badge:${id}:got`) === "1"; return `<a class="medal${got ? " got" : ""}${b.kind === "mission" ? " mis" : ""}" href="#badges" data-badge="${id}" style="--bc:${b.color || "#9a7400"}"><span class="disc"><span class="em">${b.icon || "⭐"}</span>${got ? `<span class="stamp">받음</span>` : ""}</span><b>${esc(b.short || b.title)}</b><small>${md(cal(b.day)[1])}</small></a>`; };
+const medal = (id, b, n) => { const got = store.get(`badge:${id}:got`) === "1"; return `<a class="medal${got ? " got" : ""}${b.kind === "mission" ? " mis" : ""}" href="#badges" data-badge="${id}" style="--bc:${b.color || "#9a7400"}"><span class="disc"><span class="em">${b.icon || "⭐"}</span>${got ? "" : `<span class="q" aria-hidden="true">?</span>`}</span><small class="no">No.${String(n).padStart(2, "0")}</small><b>${esc(b.short || b.title)}</b></a>`; };
 function badgesHTML(dayId) {
   const all = Object.entries(T.badges).sort((a, b) => a[1].day.localeCompare(b[1].day));
   const bad = all.filter(([, b]) => b.kind === "badge"), mis = all.filter(([, b]) => b.kind === "mission");
-  const got = bad.filter(([id]) => store.get(`badge:${id}:got`) === "1").length;
   return `<div class="tk-top"><a href="#${dayId}" data-back>‹ 일정으로</a>${tkTabs(dayId.slice(1), "b")}</div><div class="tk-body">
-    <div class="dexhead"><div><h1>서빈이 배지 도감</h1><p class="fam">${got === bad.length ? "모두 모았어요!" : `${bad.length - got}개 더 모으면 완성`}</p></div><p class="dexcount"><b>${got}</b>/${bad.length}</p></div>
-    <div class="meter" aria-hidden="true"><i style="width:${bad.length ? got / bad.length * 100 : 0}%"></i></div>
-    <div class="dex">${bad.map(([id, b]) => medal(id, b)).join("")}</div>
-    <h2 class="bgroup">어린이 미션</h2><div class="dex">${mis.map(([id, b]) => medal(id, b)).join("")}</div>
+    <div class="dexhead"><h1>서빈이 배지 도감</h1></div>
+    <div class="dex album">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div>
+    <h2 class="bgroup">어린이 미션</h2><div class="dex album">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div>
     <h2 class="bgroup">준비할 것</h2>${bad.map(([id, b]) => badgeCard(id, b)).join("")}${mis.map(([id, b]) => badgeCard(id, b)).join("")}</div>`;
 }
 
