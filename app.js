@@ -278,9 +278,8 @@ function badgesHTML(dayId) {
   const all = Object.entries(T.badges).sort((a, b) => a[1].day.localeCompare(b[1].day));
   const bad = all.filter(([, b]) => b.kind === "badge"), mis = all.filter(([, b]) => b.kind === "mission");
   return `<div class="tk-top"><a href="#${dayId}" data-back>‹ 일정으로</a>${tkTabs(dayId.slice(1), "b")}</div><div class="tk-body">
-    <div class="dexhead"><h1>서빈이 배지 도감</h1></div>
-    <div class="dex album">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div>
-    <h2 class="bgroup">어린이 미션</h2><div class="dex album">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div>
+    <div class="dexbook"><div class="hd"><span class="em" aria-hidden="true">🧭</span><div class="k">BADGE BOOK · WEST 2027</div><h1>서빈이 배지 도감</h1><p class="sub">미국 서부에서 모으는 배지 ${bad.length}종</p></div><div class="dex">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div></div>
+    <h2 class="bgroup">어린이 미션</h2><div class="dexbook"><div class="dex">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div></div>
     <h2 class="bgroup">준비할 것</h2>${bad.map(([id, b]) => badgeCard(id, b)).join("")}${mis.map(([id, b]) => badgeCard(id, b)).join("")}</div>`;
 }
 
