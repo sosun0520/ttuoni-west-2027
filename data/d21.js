@@ -1,0 +1,73 @@
+/* DAY 12 · 1/21 · 몬터레이 수족관 → 카멜 → 팔로알토권 */
+TRIP.days.d21 = {
+  id: "d21", no: 12, date: "2027-01-21", dow: "목요일", city: "몬터레이·카멜", title: "몬터레이 수족관 → 카멜 → 팔로알토권",
+  cover: { src: "images/v-kelp.webp", alt: "몬터레이 수족관 켈프 숲", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium" },
+  rows: [
+    { t: "08:30–09:30", title: "기상·조식", desc: "체크아웃" },
+    { t: "09:45", place: "aquarium", title: "수족관 도착", desc: "주차·입장 준비" },
+    { t: "10:00", title: "수족관 입장", desc: "1/21 입장권 4장", fixed: true, booking: "aquarium" },
+    { t: "10:20", title: "해달 수조 이동", desc: "관람 자리 확보" },
+    { t: "10:30–10:45", title: "해달 먹이 주기", desc: "수족관 회신 기준 매일 10:30 · 그날 안내 다시 확인 · 오전 시간이 없으면 15:30 시간을 보고 카멜 일정 축소", fixed: true, booking: "otter" },
+    { t: "10:45–11:00", title: "Open Sea 이동", desc: "해달 관람 직후 바로 2층으로 이동" },
+    { t: "11:00–11:15", title: "대형 수조 먹이 주기", desc: "정어리·참치 등", fixed: true },
+    { t: "11:30–11:45", title: "바닷새 먹이 주기", desc: "선택 관람", fixed: true },
+    { t: "11:45–12:15", title: "해파리·심해 전시", desc: "Into the Deep" },
+    { t: "12:30–12:45", title: "켈프 숲 다이버 쇼", desc: "거대한 해조류 생태계", fixed: true },
+    { t: "12:45–13:20", title: "점심", desc: "Aquarium Café" },
+    { t: "13:30–13:45", title: "알바트로스 만나기", desc: "Makana · 목표 시각, 변동·취소 가능" },
+    { t: "13:45–14:50", title: "터치풀·자유 관람", desc: "아이들 관심 전시 중심" },
+    { t: "15:00", title: "수족관 출발", desc: "카멜까지 차로 약 30분 예상" },
+    { t: "15:30–16:30", place: "carmel", desc: "오션 애비뉴·동화풍 건축물·골목·간식" },
+    { t: "16:30–17:30", place: "carmelbeach", desc: "백사장 산책·가족사진 · 16:02가 큰 썰물(약 −0.5m)이라 모래사장이 넓게 드러나요. 일몰 17:21, 같은 무렵 동쪽 하늘에 보름달이 떠올라요." },
+    { t: "17:40", title: "팔로알토권 출발", desc: "길로이까지 차로 약 60분 예상" },
+    { t: "18:40 전후", place: "gilroy", title: "길로이 휴식", desc: "화장실·간식 또는 저녁" },
+    { t: "20:00–20:20", place: "paloalto", title: "숙소 도착", desc: "길로이 휴식 후 차로 약 45–60분 예상" }
+  ],
+  legs: [
+    { from: "aquarium", to: "carmel", mode: "운전", time: "약 30분", basis: "15:00 → 15:30" },
+    { from: "carmel", to: "carmelbeach", mode: "도보", time: "가까움" },
+    { from: "carmelbeach", to: "gilroy", mode: "운전", time: "약 60분", basis: "17:40 → 18:40 전후" },
+    { from: "gilroy", to: "paloalto", mode: "운전", time: "약 45–60분", basis: "→ 20:00–20:20" }
+  ],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Del+Mar+Parking+Lot%2C+Carmel-by-the-Sea&destination=Palo+Alto%2C+CA&travelmode=driving&waypoints=Gilroy%2C+CA",
+  path: [[36.6182,-121.9017],[36.60,-121.89],[36.57,-121.90],[36.5552,-121.9226],[36.5541,-121.9292],[36.5552,-121.9226],[36.58,-121.90],[36.62,-121.85],[36.70,-121.78],[36.78,-121.72],[36.83,-121.60],[36.90,-121.53],[37.0058,-121.5683],[37.13,-121.65],[37.25,-121.80],[37.33,-121.90],[37.40,-122.04],[37.4419,-122.1430]],
+  sections: [
+    { type: "parking", label: "주차", lots: [{ n: "Cannery Row Parking Garage", fee: "하루 최대 $5–20 (계절마다 달라요)", d: "들어갈 때 정해진 요금을 내요 · 수족관까지 걸어서", q: "Cannery Row Parking Garage, 601 Foam St, Monterey, CA" }, { n: "Sunset Center North Lot", fee: "무료", d: "카멜 마을 구경할 때", q: "Sunset Center North Parking Lot, Carmel-by-the-Sea, CA" }, { n: "Del Mar 주차장", fee: "무료", d: "카멜 비치 갈 때", q: "Del Mar Parking Lot, Carmel-by-the-Sea, CA" }] },
+    { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "12:45–13:20 · 수족관 안", items: [
+        { name: "Aquarium Café", rating: "3.0", ratingSrc: "Restaurantji", meta: "몬터레이 수족관 내 · 클램 차우더·포케 볼", desc: ["어린이용 그릴드치즈, 버거, 치즈 피자가 있어요."],
+          kids: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", menu: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=Aquarium%20Caf%C3%A9%20Monterey" }
+      ] },
+      { tag: "저녁", detail: "18:40 전후 · 길로이", note: "길로이 휴식 때 간식이나 저녁을 먹어요." }
+    ] },
+    { type: "guide", label: "관람 안내", cards: [
+      { n: "몬터레이 베이 수족관", items: [
+        ["볼거리", "해달 수조, 2층 높이 켈프 숲, 큰 창으로 보는 Open Sea, 빛나는 해파리 전시"],
+        ["아이와", "새로 연 가족 전시관 Ocean in Motion은 2–6세 눈높이라 온이가 아프리카펭귄을 보고 물놀이하며 쉬어 가기 좋아요. 가오리 터치풀에서는 손바닥을 펴고 살살 만져요."],
+        ["사진", "뒤쪽 바다 데크에서 몬터레이만을 배경으로 · 운이 좋으면 바다에서 노는 야생 해달도 보여요."] ] }
+    ] },
+    { type: "map", label: "지도",
+      links: [["수족관 → 카멜 마을 · 운전 약 30분", "https://www.google.com/maps/dir/?api=1&origin=Monterey+Bay+Aquarium&destination=Sunset+Center+North+Lot%2C+Carmel-by-the-Sea&travelmode=driving"], ["카멜 마을 → 카멜 비치 도보", "https://www.google.com/maps/dir/?api=1&origin=Ocean+Avenue+and+San+Carlos+Street%2C+Carmel-by-the-Sea&destination=Carmel+Beach%2C+Carmel-by-the-Sea&travelmode=walking"]],
+      original: { src: "images/d21-map-original.webp", alt: "수족관 → 카멜 마을 → 카멜 비치 → 길로이 → 팔로알토" } },
+    { type: "prep", label: "준비·주의", text: ["차 안에 짐이나 귀중품이 보이지 않도록 관리."],
+      roads: { routes: [{ hw: ["CA-1", "CA-156", "US-101"] }] },
+      links: [["도로 상태 · CA-1·156·US-101", "https://roads.dot.ca.gov/roadscell.php?roadnumber=1+156+101"], ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"]] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/v-mbadeck.webp", cap: "몬터레이 베이 수족관", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/buildings/exteriors-and-tide-pool-deck/back-deck-TR19-0023.jpg" },
+      { src: "images/v-otters.webp", cap: "해달", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-spa-TR25-0694.jpg" },
+      { src: "images/v-otterpup.webp", cap: "해달", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-pup-surrogate-rw12-451.jpg" },
+      { src: "images/v-kelp.webp", cap: "켈프 숲", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg" },
+      { src: "images/v-sardines.webp", cap: "켈프 숲 · 정어리 떼", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://assets.montereybayaquarium.org/general/images/exhibits/kelp-forest/kelp-forest-sardines-tr17-0715.jpg" },
+      { src: "images/d21-opensea.webp", cap: "Open Sea 대형 수조", info: "https://www.montereybayaquarium.org/" },
+      { src: "images/v-jelly.webp", cap: "해파리 전시", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/invertebrates/moon-jelly-tr19-0303.jpg" },
+      { src: "images/p-carmelcottage.webp", cap: "카멜 동화풍 오두막", info: "https://en.wikipedia.org/wiki/Carmel-by-the-Sea,_California", url: "https://commons.wikimedia.org/wiki/File:Carmel_Weavers_Studio_outside_entrance.jpg" },
+      { src: "images/p-carmelbeach.webp", cap: "카멜 비치 일몰", info: "https://en.wikipedia.org/wiki/Carmel_Beach", url: "https://commons.wikimedia.org/wiki/File:-Lovebirds_on_Carmel_Beach,_at_sunset_(51540271068).jpg" }
+    ] }
+  ],
+  map: {
+    bounds: { n: 37.50, s: 36.47, w: -122.50, e: -121.30 },
+    terrain: [ { name: "", poly: TRIP.geo.sea, tone: "sea" }, { name: "", poly: TRIP.geo.bay, tone: "sea" } ],
+    labels: [["몬터레이만", 36.80, -122.00], ["태평양", 37.10, -122.20]],
+    side: { aquarium: "e", carmel: "e", carmelbeach: "w", gilroy: "e", paloalto: "e" }
+  }
+};

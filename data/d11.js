@@ -1,0 +1,22 @@
+/* DAY 02 · 1/11 · 벌링게임 · 시차 적응 */
+TRIP.days.d11 = {
+  id: "d11", no: 2, date: "2027-01-11", dow: "월요일", city: "벌링게임", title: "벌링게임 · 시차 적응",
+  cover: { src: "images/p-burlave.webp", alt: "꽃이 핀 벌링게임 애비뉴", url: "https://commons.wikimedia.org/wiki/File:Burlingame_Avenue,_Burlingame,_California,_September_2002.jpg", info: "https://en.wikipedia.org/wiki/Burlingame,_California" },
+  rows: [
+    { t: "08:30 전후", title: "기상·조식", desc: "시차와 아이들 컨디션에 맞춰 조정" },
+    { t: "오전~15:00", who: "아빠", title: "써니베일 업무", desc: "한미은행 방문" },
+    { t: "오전·13:00 이후", who: "엄마·서빈·온이", title: "숙소 휴식", desc: "숙소에서 여유 있게 쉬기" },
+    { t: "11:30–13:00", who: "엄마·서빈·온이", title: "벌링게임 애비뉴 점심", desc: "맑으면 Blue Line Pizza → Washington Park 놀이터 / 비 오면 Crepevine → Burlingame Main Library" },
+    { t: "15:00 이후", title: "가족 합류", desc: "업무가 끝나는 시각에 맞춰 조정" },
+    { t: "17:30", title: "온이 엘림 어린이집 방문", desc: "Elim Family Daycare · 방문 약속", fixed: true },
+    { t: "방문 후", title: "숙소에서 저녁·휴식", desc: "다음 날 외출 준비" }
+  ],
+  sections: [
+    { type: "parking", label: "주차", text: ["숙소 주차 이용. 업무 방문지 주차는 예약 안내 확인."] },
+    { type: "prep", label: "준비·주의", text: ["숙소 휴식이 기본 일정", "다음 날 입장권과 카시트 준비", "업무 방문 주소와 주차는 출발 전 확인"] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/p-burlave.webp", cap: "벌링게임 애비뉴", info: "https://en.wikipedia.org/wiki/Burlingame,_California", url: "https://commons.wikimedia.org/wiki/File:Burlingame_Avenue,_Burlingame,_California,_September_2002.jpg" },
+      { src: "images/d11-washpark.webp", cap: "워싱턴 파크", info: "https://www.google.com/maps/search/?api=1&query=Washington+Park%2C+Burlingame" }
+    ] }
+  ]
+};

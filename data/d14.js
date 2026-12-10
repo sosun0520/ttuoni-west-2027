@@ -1,0 +1,73 @@
+/* DAY 05 · 1/14 · 라스베이거스 · 벨라지오와 베네시안 */
+TRIP.days.d14 = {
+  id: "d14", no: 5, date: "2027-01-14", dow: "목요일", city: "라스베이거스", title: "라스베이거스 · 벨라지오와 베네시안",
+  cover: { src: "images/v-bellnight.webp", alt: "벨라지오 분수와 라스베이거스 야경", url: "https://travelnevada.com/wp-content/uploads/2019/07/must-see-in-las-vegas-nevada.webp", info: "https://en.wikipedia.org/wiki/Fountains_of_Bellagio" },
+  rows: [
+    { t: "08:30", title: "기상·조식", desc: "외출 준비" },
+    { t: "09:00", place: "bellagio", title: "라스베이거스 출발", desc: "벨라지오 숙소 주차장에서 출발 · 후버댐 네바다 쪽 주차장으로" },
+    { t: "09:50–10:20", place: "hoover", title: "후버댐 주차·보안검색", desc: "주차 후 방문자센터에서 그날 시간표 확인" },
+    { t: "10:30–11:00", title: "발전소 내부 투어", desc: "10:30 목표, 도착해서 투어 시간 확인 · 영문 해설 대본 수령(발전소·댐 투어 공용)", booking: "hoover" },
+    { t: "11:00–11:40", title: "방문자센터 체험 전시", desc: "가족 티켓에 포함" },
+    { t: "11:40–12:10", title: "전망대·댐 외부 관람", desc: "전망대 포함 · 다음 구간 주차장 복귀 시간 고려" },
+    { t: "12:25–13:05", place: "lakemeadvc", desc: "미드호·툴리 스프링스 활동지 제출 및 배지 수령 조건 확인 필요", mission: "lakemead" },
+    { t: "13:50", place: "bellagio", title: "벨라지오 주차", desc: "숙소 주차장에 차를 두고 이날은 끝까지 걸어서 다녀요 · 베네시안까지 약 1.5km, 20–25분" },
+    { t: "14:15–15:00", place: "venetian", title: "라스베이거스 점심", desc: "BRERA Osteria" },
+    { t: "15:00–17:15", title: "스트립 호텔 도보 투어", desc: "윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
+    { t: "17:15–18:00", title: "저녁", desc: "Noodles Bellagio · 대기 시 호텔 안에서 간단히 식사" },
+    { t: "18:00", title: "O쇼 입장 준비", desc: "벨라지오 O Theatre" },
+    { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18", fixed: true, booking: "oshow" },
+    { t: "공연 후", title: "벨라지오 분수쇼·야경", desc: "날씨·분수 운영 확인 · 끝나면 바로 숙소로" }
+  ],
+  legs: [
+    { from: "bellagio", to: "hoover", mode: "운전", time: "약 53분" },
+    { from: "hoover", to: "lakemeadvc", mode: "운전", time: "약 15분" },
+    { from: "lakemeadvc", to: "bellagio", mode: "운전", time: "약 45분", basis: "13:05 → 13:50 · 숙소 주차" },
+    { from: "bellagio", to: "venetian", mode: "도보", time: "약 20–25분", basis: "→ 14:15 점심" }
+  ],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Hoover+Dam+Parking+Garage%7CLake+Mead+Visitor+Center",
+  path: [[36.1126,-115.1767],[36.08,-115.12],[36.04,-115.03],[35.99,-114.93],[35.975,-114.85],[36.0130,-114.7990],[36.005,-114.76],[36.0160,-114.7377],[36.005,-114.76],[36.0130,-114.7990],[35.975,-114.85],[35.99,-114.93],[36.04,-115.03],[36.08,-115.12],[36.1212,-115.1697]],
+  sections: [
+    { type: "parking", label: "주차", lots: [{ n: "후버댐 주차장", fee: "$10", d: "네바다 쪽 방문자센터 옆 주차 건물", q: "Hoover Dam Parking Garage, Boulder City, NV" }, { n: "미드호 방문자센터 주차장", fee: "무료", q: "Lake Mead Visitor Center, 601 Lakeshore Rd, Boulder City, NV" }, { n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "미드호에서 돌아와 세워 두고, 저녁·O쇼까지 걸어서 다녀요", q: "Bellagio Self Parking, Las Vegas, NV" }] },
+    { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "14:00–14:45 · 베네시안", items: [
+        { name: "BRERA Osteria Las Vegas", photo: "images/food-brera.webp", alt: "BRERA Osteria 라스베이거스 매장", rating: "4.5", ratingSrc: "오픈테이블",
+          meta: "베네시안 · 세인트마크 광장 · 화덕 피자·파스타", desc: ["광장 안에서 마르게리타 피자와 카초 에 페페를 함께 먹기 좋아요.", "어린이 메뉴에는 피자와 파스타, 치킨 핑거가 있어요."],
+          kids: "https://breraosteria.com/menu/kids", menu: "https://www.venetianlasvegas.com/dining/restaurants/brera-osteria.html", map: "https://www.google.com/maps/dir/?api=1&destination=BRERA+Osteria+Las+Vegas" }
+      ] },
+      { tag: "저녁", detail: "17:15 · 벨라지오", items: [
+        { name: "Noodles Bellagio", photo: "images/food-noodles.webp", alt: "벨라지오 Noodles 매장 입구", rating: "3.6", ratingSrc: "구글",
+          meta: "벨라지오 내부 · 아시아식 면·밥 요리", desc: ["완탕면과 밥 요리를 골라 가족끼리 나눠 먹기 좋아요.", "식사 후 같은 호텔 안에서 오쇼 극장으로 걸어갈 수 있어요."],
+          menu: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html", map: "https://www.google.com/maps/dir/?api=1&destination=Noodles+Bellagio" }
+      ] }
+    ] },
+    { type: "guide", label: "관람 안내", cards: [
+      { n: "후버댐", items: [
+        ["볼거리", "발전소 투어는 엘리베이터로 협곡 바위 안까지 내려가 거대한 발전기들을 바로 위에서 봐요."],
+        ["아이와", "댐 위 두 탑의 시계가 1시간 차이가 나요. 네바다와 애리조나 시간이 달라서예요. 주 경계선을 한 발씩 걸쳐 서 보기."],
+        ["사진", "방문자센터 꼭대기 전망대에서 댐 아래쪽 강과 다리를 한 번에 담아요."] ] }
+    ] },
+    { type: "map", label: "지도",
+      links: [["스트립 도보 구간 참고", "https://whatsonvegas.com/strip-hotels-in-order/"]],
+      original: { src: "images/d14-map-original.webp", alt: "벨라지오 → 후버댐 → 미드호 방문자센터 → 베네시안" } },
+    { type: "prep", label: "준비·주의", text: [],
+      links: [["후버댐 투어·포함 시설", "https://www.usbr.gov/lc/hooverdam/service/index.html"], ["후버댐 주차·보안검색", "https://www.usbr.gov/lc/hooverdam/service/directions.html"], ["미드호 방문자센터", "https://www.nps.gov/lake/planyourvisit/visitorcenters.htm"]] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/p-hoover.webp", cap: "후버댐", info: "https://en.wikipedia.org/wiki/Hoover_Dam", url: "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg" },
+      { src: "images/d14-hoover.webp", cap: "후버댐 발전소 내부", info: "https://en.wikipedia.org/wiki/Hoover_Dam" },
+      { src: "images/p-lakemead.webp", cap: "미드호", info: "https://en.wikipedia.org/wiki/Lake_Mead", url: "https://commons.wikimedia.org/wiki/File:Sentinel_Island_in_Lake_Mead,_Lake_Mead_National_Recreation_Area,_Nevada.jpg" },
+      { src: "images/v-gondola.webp", cap: "베네시안 곤돌라", info: "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas", url: "https://travelnevada.com/wp-content/uploads/2024/04/Gondola-Ride-at-the-Venetian-1024x576-1.jpg" },
+      { src: "images/d14-wynn.webp", cap: "윈 호텔", info: "https://en.wikipedia.org/wiki/Wynn_Las_Vegas" },
+      { src: "images/v-venetian.webp", cap: "베네시안 호텔", info: "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas", url: "https://www.venetianlasvegas.com/content/dam/vlvweb/towers/exterior-1_1200x800.jpg" },
+      { src: "images/p-bellcons.webp", cap: "벨라지오 실내정원", info: "https://en.wikipedia.org/wiki/Bellagio_(resort)", url: "https://commons.wikimedia.org/wiki/File:Bellagio_Conservatory_%26_Botanical_Gardens_(14482253185).jpg" },
+      { src: "images/v-bellfount.webp", cap: "벨라지오 분수쇼", info: "https://en.wikipedia.org/wiki/Fountains_of_Bellagio", url: "https://travelnevada.com/wp-content/uploads/2019/07/bellagio-fountains-1024x576.jpg" }
+    ] }
+  ],
+  map: {
+    bounds: { n: 36.18, s: 35.93, w: -115.30, e: -114.68 },
+    terrain: [
+      { name: "미드호", poly: [[36.17,-114.86],[36.12,-114.80],[36.07,-114.78],[36.03,-114.74],[36.02,-114.77],[36.05,-114.82],[36.09,-114.86],[36.13,-114.90],[36.17,-114.92]], tone: "sea" }
+    ],
+    labels: [["라스베이거스 스트립", 36.145, -115.12], ["볼더시티", 35.955, -114.86]],
+    side: { venetian: "n", bellagio: "s" }
+  }
+};

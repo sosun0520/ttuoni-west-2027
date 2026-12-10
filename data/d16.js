@@ -1,0 +1,52 @@
+/* DAY 07 · 1/16 · 데스밸리 · 모래언덕과 소금평원 */
+TRIP.days.d16 = {
+  id: "d16", no: 7, date: "2027-01-16", dow: "토요일", city: "데스밸리", title: "데스밸리 · 모래언덕과 소금평원",
+  cover: { src: "images/v-dunes.webp", alt: "메스키트 모래언덕의 아침", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes" },
+  rows: [
+    { t: "08:30–09:30", place: "furnace", title: "기상·조식", desc: "물과 활동지 준비" },
+    { t: "10:00–11:00", place: "badwater", desc: "가족 산책" },
+    { t: "11:20–12:20", place: "natbridge", desc: "비포장 진입로 개방 확인 · 배드워터에서 약 36분 · 늦어지면 산책 단축" },
+    { t: "12:20–13:10", place: "palette", desc: "이동 포함 · 일방통행 도로" },
+    { t: "13:30–14:20", place: "furnace", title: "점심", desc: "퍼니스 크릭" },
+    { t: "14:30–15:00", title: "주니어 레인저", desc: "방문자센터에 활동지 제출·배지 수령 · 당일 배지 수령 확인 필요 · 활동지는 미리 마무리해 한 번에 제출", mission: "deva" },
+    { t: "15:40–17:15", place: "mesquite", desc: "산책·일몰 약 16:57 관람" },
+    { t: "17:15–18:00", title: "모래언덕에서 휴식", desc: "주차장 가까운 곳에서 간식·방한 준비" },
+    { t: "18:00–18:30", q: "목표", title: "메스키트 모래언덕 별보기", desc: "이날 달이 67% 차 있고 새벽 2시까지 떠 있어 은하수는 어렵지만, 달빛에 모래언덕이 환하고 오리온자리 같은 밝은 별자리는 잘 보여요. · 구름·바람에 따라 단축" },
+    { t: "18:30 이후", title: "숙소 복귀·숙소에서 저녁", desc: "퍼니스 크릭까지 운전 약 35분 예상. 수영장은 운영시간과 아이들 컨디션에 따라 선택." }
+  ],
+  legs: [
+    { from: "furnace", to: "badwater", mode: "운전", time: "약 30분", basis: "09:30 → 10:00" },
+    { from: "badwater", to: "natbridge", mode: "운전", time: "약 36분" },
+    { from: "natbridge", to: "palette", mode: "운전", time: "이동 포함", basis: "일방통행 Artists Drive" },
+    { from: "palette", to: "furnace", mode: "운전", time: "약 20분", basis: "13:10 → 13:30" },
+    { from: "furnace", to: "mesquite", mode: "운전", time: "약 35분", basis: "15:00 → 15:40" }
+  ],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Furnace+Creek+CA&destination=Furnace+Creek+CA&waypoints=Badwater+Basin%7CNatural+Bridge+Trailhead+Death+Valley%7CArtists+Palette+Death+Valley%7CFurnace+Creek+Visitor+Center%7CMesquite+Flat+Sand+Dunes&travelmode=driving",
+  path: [[36.457,-116.866],[36.40,-116.84],[36.33,-116.83],[36.28,-116.80],[36.2297,-116.7672],[36.27,-116.79],[36.2822,-116.7713],[36.28,-116.79],[36.31,-116.82],[36.34,-116.81],[36.3646,-116.8077],[36.39,-116.83],[36.42,-116.85],[36.457,-116.866],[36.50,-116.92],[36.55,-116.98],[36.60,-117.08],[36.6066,-117.1162]],
+  sections: [
+    { type: "parking", label: "주차", lots: [{ n: "배드워터 주차장", fee: "입장료에 포함", d: "1/15에 낸 입장료($30, 7일)로 그대로 이용해요", q: "Badwater Basin Parking, Death Valley, CA" }, { n: "내추럴 브리지 주차장", fee: "입장료에 포함", d: "들어가는 길이 비포장이에요", q: "Natural Bridge Trailhead, Death Valley, CA" }, { n: "아티스트 팔레트 주차장", fee: "입장료에 포함", q: "Artists Palette, Death Valley, CA" }, { n: "메스키트 모래언덕 주차장", fee: "입장료에 포함", q: "Mesquite Flat Sand Dunes Parking, Death Valley, CA" }] },
+    { type: "map", label: "지도",
+      original: { src: "images/d16-map-original.webp", alt: "퍼니스 크릭 → 배드워터 → 내추럴 브리지 → 아티스트 팔레트 → 퍼니스 크릭 → 메스키트 모래언덕" } },
+    { type: "prep", label: "준비·주의", text: ["물과 간식, 선크림, 바람막이 준비."],
+      roads: { routes: [{ hw: ["CA-190"] }], park: "데스밸리 공원 안" },
+      links: [["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/v-badwatersign.webp", cap: "배드워터 소금평원", info: "https://en.wikipedia.org/wiki/Badwater_Basin", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_stop8_badwaterbasin_rf_569184953.jpg" },
+      { src: "images/p-natbridge.webp", cap: "내추럴 브리지", info: "https://en.wikipedia.org/wiki/Death_Valley_National_Park", url: "https://commons.wikimedia.org/wiki/File:Natural_Bridge_Canyon_Death_Valley.jpg" },
+      { src: "images/p-palette.webp", cap: "아티스트 팔레트", info: "https://en.wikipedia.org/wiki/Artists_Drive", url: "https://commons.wikimedia.org/wiki/File:Artists_Drive,_Death_Valley.jpg" },
+      { src: "images/v-dunes2.webp", cap: "메스키트 모래언덕", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_stop5_mesquiteflatsanddunes_rm_737456697.jpg" },
+      { src: "images/v-dunes.webp", cap: "메스키트 모래언덕", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg" },
+      { src: "images/d16-stars.webp", cap: "메스키트 모래언덕 · 오리온자리", info: "https://pauld.photo/the-story-behind-the-image-death-valley-dunes-at-night/" }
+    ] }
+  ],
+  map: {
+    bounds: { n: 36.66, s: 36.18, w: -117.22, e: -116.58 },
+    terrain: [
+      { name: "", poly: [[36.66,-116.98],[36.50,-116.90],[36.35,-116.84],[36.22,-116.79],[36.20,-116.83],[36.35,-116.88],[36.50,-116.96],[36.64,-117.05]], tone: "salt" },
+      { name: "", poly: [[36.60,-117.14],[36.62,-117.09],[36.60,-117.07],[36.58,-117.11]], tone: "mtn" },
+      { name: "", poly: [[36.45,-116.80],[36.30,-116.77],[36.20,-116.72],[36.20,-116.69],[36.32,-116.72],[36.46,-116.76]], tone: "mtn" }
+    ],
+    labels: [["데스밸리", 36.32, -116.95]],
+    side: { furnace: "w", palette: "w", natbridge: "e", badwater: "w" }
+  }
+};

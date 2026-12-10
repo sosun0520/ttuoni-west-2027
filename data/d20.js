@@ -1,0 +1,68 @@
+/* DAY 11 · 1/20 · LA → 샌타바버라 씨 센터 → 코끼리물범 해변 → 몬터레이 */
+TRIP.days.d20 = {
+  id: "d20", no: 11, date: "2027-01-20", dow: "수요일", city: "몬터레이", title: "LA → 샌타바버라 → 코끼리물범 해변 → 몬터레이",
+  cover: { src: "images/v-eseal.webp", alt: "피에드라스 블랑카스의 코끼리물범", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VC_MarineSanctuaries_Module7_PiedrasBlancas_Stock_RM_513055971_1280x640.jpg", info: "https://elephantseal.org/" },
+  rows: [
+    { t: "07:30", title: "기상·조식", desc: "체크아웃" },
+    { t: "08:15", place: "la", title: "LA 출발", desc: "스턴스 워프까지 운전 약 2시간 30분 예상" },
+    { t: "10:45", q: "목표", place: "stearns", title: "스턴스 워프 도착", desc: "부두 주차" },
+    { t: "11:00–11:50", title: "샌타바버라 씨 센터", desc: "Wet Deck 우선 · 터치풀·상어·가오리 관찰 · Wet Deck·어린이 체험은 당일 운영에 따라 달라요", booking: "seacenter" },
+    { t: "11:50–12:15", title: "점심", desc: "부두에서 간단히 먹거나 포장 · 오전부터 밀리면 씨 센터 관람을 줄이고 포장" },
+    { t: "12:15", title: "샌타바버라 출발", desc: "해설 시간에 맞춰 출발" },
+    { t: "13:20–13:30", place: "santamaria", title: "샌타마리아 휴식", desc: "화장실·멀미 휴식" },
+    { t: "15:00–15:20", place: "esealvc", desc: "선택 · 활동책·배지 문의. 해변 도착 예상이 15:35를 넘으면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
+    { t: "15:20–15:35", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
+    { t: "15:35–16:20", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표", booking: "eseal" },
+    { t: "17:15–17:35", place: "pasorobles", title: "파소로블스 휴식", desc: "물범 해변에서 CA-46 내륙도로로 · Downtown City Park 또는 인근 카페" },
+    { t: "필요시", place: "kingcity", title: "킹시티", desc: "아이들 컨디션에 따라 선택 휴식" },
+    { t: "19:35 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
+  ],
+  legs: [
+    { from: "la", to: "stearns", mode: "운전", time: "약 2시간 30분", basis: "08:15 → 10:45" },
+    { from: "stearns", to: "santamaria", mode: "운전", time: "약 1시간 5분", basis: "12:15 → 13:20" },
+    { from: "santamaria", to: "esealvc", mode: "운전", time: "약 1시간 30분", basis: "13:30 → 15:00" },
+    { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:20 → 15:35" },
+    { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "16:20 → 17:15 · CA-46" },
+    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:35 → 19:35 · US-101" }
+  ],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CSanta+Maria+CA%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
+  path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.12,-120.60],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],
+  sections: [
+    { type: "parking", label: "주차", lots: [{ n: "스턴스 워프 주차장", fee: "처음 90분 무료 · 그 뒤 1시간에 $4", q: "Stearns Wharf Parking, Santa Barbara, CA" }, { n: "코끼리물범 방문자센터 주차장", fee: "무료", q: "Friends of the Elephant Seal Visitor Center, 250 San Simeon Ave, San Simeon, CA" }, { n: "코끼리물범 관찰 해변 주차장", fee: "무료", d: "화장실이 없어요", q: "Elephant Seal Vista Point, San Simeon, CA" }, { n: "파소로블스 시티 파크 주변 거리 주차", fee: "무료", d: "광장 주변 주차 표지판을 보고 세워요", q: "Downtown City Park, Paso Robles, CA" }] },
+    { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "11:50–12:15 · 스턴스 워프", items: [
+        { name: "Santa Barbara Shellfish Company", photo: "images/food-shellfish.webp", alt: "Santa Barbara Shellfish Company", rating: "4.5", ratingSrc: "구글",
+          meta: "스턴스 워프 끝 · 크랩·랍스터 · 바다 전망", desc: ["씨 센터와 같은 부두에 있어 자동차를 다시 타지 않고 점심을 먹을 수 있어요.", "12:15 출발을 위해 대기가 있으면 간편식이나 포장을 선택해요."],
+          kids: "https://www.restaurantji.com/ca/santa-barbara/santa-barbara-shellfish-company-/", menu: "https://shellfishco.com/menu/shellfish-co-230-stearns-wharf", map: "https://www.google.com/maps/dir/?api=1&destination=Santa+Barbara+Shellfish+Company" }
+      ] }
+    ] },
+    { type: "guide", label: "관람 안내", cards: [
+      { n: "샌타바버라 씨 센터", items: [
+        ["볼거리", "부두 끝 바다 위 건물이라 창밖이 바로 바다예요. 상어·가오리·불가사리를 가까이 봐요."],
+        ["아이와", "터치풀에서는 손가락 두 개로 살살 만져요. 온이는 엄마와 함께 낮은 수조부터 봐요."],
+        ["연결", "오후에 볼 코끼리물범과 비교할 수 있게 바다사자·물범 이야기를 미리 해 두면 좋아요."] ] }
+    ] },
+    { type: "map", label: "지도",
+      links: [["방문자센터 생략 · 관찰 해변으로 길찾기", "https://www.google.com/maps/dir/?api=1&origin=Santa+Maria+CA&destination=Elephant+Seal+Vista+Point+San+Simeon+CA&travelmode=driving"], ["방문자센터·해변 위치", "https://elephantseal.org/locations/"]],
+      original: { src: "images/d20-map-original.webp", alt: "LA → 스턴스 워프 → 샌타마리아 → 방문자센터 → 관찰 해변 → 파소로블스 → 몬터레이" } },
+    { type: "prep", label: "준비·주의", text: [],
+      roads: { routes: [{ hw: ["US-101", "CA-1", "CA-46"] }] },
+      links: [["도로 상태 · US-101·CA-1·46", "https://roads.dot.ca.gov/roadscell.php?roadnumber=101+1+46"], ["씨 센터 운영·요금", "https://www.sbnature.org/visit/hours"], ["어린이 활동", "https://elephantseal.org/kids-zone/"], ["코끼리물범 실시간 웹캠", "https://elephantseal.org/live-view/"]] },
+    { type: "cost", label: "예상 비용", text: ["씨 센터 가족 4인 $60 예상(성인 $17×2, 어린이 $13×2). 코끼리물범 방문자센터·해변 관찰 무료. 부두 초과 주차·주유·식비 별도."] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/p-stearns.webp", cap: "스턴스 워프", info: "https://en.wikipedia.org/wiki/Stearns_Wharf", url: "https://commons.wikimedia.org/wiki/File:Stearns_Wharf_-_Don_Ramey_Logan.jpg" },
+      { src: "images/v-sbcoast.webp", cap: "샌타바버라 해안", info: "https://en.wikipedia.org/wiki/Santa_Barbara,_California", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-09/VC_SantaBarbara_GettyImages_1798255429_1280x640.jpg" },
+      { src: "images/d20-seacenter.webp", cap: "씨 센터 · Wet Deck", info: "https://www.sbnature.org/visit/exhibitions/94/wet-deck" },
+      { src: "images/v-eseal.webp", cap: "코끼리물범 해변", info: "https://elephantseal.org/", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VC_MarineSanctuaries_Module7_PiedrasBlancas_Stock_RM_513055971_1280x640.jpg" },
+      { src: "images/v-sansimeon.webp", cap: "샌시미언 해안", info: "https://en.wikipedia.org/wiki/San_Simeon,_California", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/vc_sansimeon_st_rf_mnhmah_1280x640_0.jpg" },
+      { src: "images/p-pblight.webp", cap: "피에드라스 블랑카스 등대", info: "https://en.wikipedia.org/wiki/Piedras_Blancas_Light_Station", url: "https://commons.wikimedia.org/wiki/File:Piedras_Blancas_Light_Station_(50598698206).jpg" },
+      { src: "images/v-cannery.webp", cap: "몬터레이 캐너리 로", info: "https://en.wikipedia.org/wiki/Cannery_Row", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_MontCarmel_t%26_Randolf%20Carmelo%20Trinidad_3832766412_89112a5bc5_o_1280x642.jpg" }
+    ] }
+  ],
+  map: {
+    bounds: { n: 36.75, s: 33.80, w: -122.45, e: -117.90 },
+    terrain: [ { name: "", poly: TRIP.geo.sea, tone: "sea" } ],
+    labels: [["태평양", 34.80, -121.30], ["샐리너스 밸리", 36.30, -120.85]],
+    side: { esealvc: "w", esealbeach: "w", stearns: "s", la: "n", pasorobles: "e" }
+  }
+};

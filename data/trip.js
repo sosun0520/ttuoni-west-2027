@@ -1,0 +1,47 @@
+/* 여행 공통 데이터: 날짜 목록·가족·예약 상태.
+   날짜·시각은 현지 날짜 문자열로 보관한다(시간대 변환 없음).
+   status: booked 예매 완료 · onsite 현장 발권 · target 목표 회차 · pending 확인 중 · free 무료·예약 없음 · none 예약 없음 · unverified 확인 필요
+   개인 예약번호·메일 원문은 넣지 않는다. 입장 QR·바코드는 images/qr/에 두고 qr 필드로 연결한다(가족 전용, 사용자 결정 2026-12-10). */
+window.TRIP = window.TRIP || {};
+TRIP.calendar = [
+  ["d10","2027-01-10","일","벌링게임"],["d11","2027-01-11","월","벌링게임"],["d12","2027-01-12","화","펠턴"],
+  ["d13","2027-01-13","수","라스베이거스"],["d14","2027-01-14","목","라스베이거스"],["d15","2027-01-15","금","데스밸리"],
+  ["d16","2027-01-16","토","데스밸리"],["d17","2027-01-17","일","LA"],["d18","2027-01-18","월","LA"],
+  ["d19","2027-01-19","화","LA"],["d20","2027-01-20","수","몬터레이"],["d21","2027-01-21","목","몬터레이·카멜"],
+  ["d22","2027-01-22","금","생활권 탐방·하프문 베이"],["d23","2027-01-23","토","샌프란시스코"],
+  ["d24","2027-01-24","일","샌프란시스코"],["d25","2027-01-25","월","귀국"]
+];
+TRIP.family = { adults: 2, kids: 2, note: "엄마·아빠·서빈(8세)·온이(3세)" };
+TRIP.bookings = {
+  keIn:     { qr: [["images/qr/ke-yoonsun.webp", "엄마"], ["images/qr/ke-seobin.webp", "서빈"], ["images/qr/ke-seoon.webp", "온이"]], status: "booked", title: "대한항공 · SFO 도착", slot: "1/10 14:30 SFO 도착", note: "현지 시각 기준이에요." },
+  train:    { status: "onsite", title: "로어링 캠프 레드우드 기차", slot: "당일 운행·빈자리 확인 후 역에서 표 구매", note: "11:30에 아이들 컨디션과 빈자리를 확인해요.", link: ["운영사 운행 달력", "https://fareharbor.com/embeds/book/roaringcamp/items/85798/?date=2027-01-12"] },
+  hoover:   { qr: [["images/qr/hoover.png", "주문 QR · 3명"]], status: "booked", title: "후버댐 발전소 투어", slot: "10:30 목표 · 도착해서 시간 확인", people: "3매", note: "방문자센터 안 매표소에서 QR을 보여 주고 표로 바꿔요(09:00–15:45). 영문 해설 대본을 받아요(발전소·댐 투어 공용)." },
+  oshow:    { qr: [["images/qr/oshow-1.png", "G15"], ["images/qr/oshow-2.png", "G16"], ["images/qr/oshow-3.png", "G17"], ["images/qr/oshow-4.png", "G18"]], status: "booked", title: "벨라지오 O쇼", slot: "1/14 18:30 · Category B", people: "4매 · Section 102 / Row G / Seats 15–18", note: "입장 시 바코드 제시(개인 예매 메일). 백팩과 외부 음식은 반입할 수 없어요." },
+  nhm:      { qr: [["images/qr/nhm.png", "주문 QR · 4명"]], status: "booked", title: "LA 자연사박물관 일반입장", slot: "09:30", people: "성인 2 · 어린이 2 · $50", note: "안내데스크에서 초록색 공룡 Gnatalie부터 관람해요." },
+  airspace: { qr: [["images/qr/airspace-1.png", "1 / 4"], ["images/qr/airspace-2.png", "2 / 4"], ["images/qr/airspace-3.png", "3 / 4"], ["images/qr/airspace-4.png", "4 / 4"]], status: "booked", title: "우주항공센터 입장", slot: "13:00", people: "가족 4인 · $16", note: "Samuel Oschin Air & Space Center" },
+  tower:    { qr: [["images/qr/tower-1.png", "1 / 4"], ["images/qr/tower-2.png", "2 / 4"], ["images/qr/tower-3.png", "3 / 4"], ["images/qr/tower-4.png", "4 / 4"]], status: "booked", title: "Shuttle Launch Tower Elevator", slot: "14:15", people: "가족 4인 · $40", note: "엔데버 옆 엘리베이터 대기열은 직원에게 확인해요." },
+  getty:    { status: "pending", title: "게티 시간 지정 무료 입장권", slot: "4매 필요", note: "1/19 10:00 예약 오픈을 확인 중이에요. 그리피스 전시·공개 망원경은 예약 없이 이용해요.", link: ["게티 관람·예약", "https://www.getty.edu/visit/center/"] },
+  seacenter:{ status: "none", title: "샌타바버라 씨 센터 입장권", note: "예매 확인 내역이 없어요. 가족 4인 $60 예상. 어린이 활동책과 스티커 제공 여부는 회신 대기 중이에요.", link: ["씨 센터 운영·요금", "https://www.sbnature.org/visit/hours"] },
+  eseal:    { status: "free", title: "코끼리물범 해변", note: "무료 · 예약 불필요.", link: ["코끼리물범 실시간 웹캠", "https://elephantseal.org/live-view/"] },
+  aquarium: { qr: [["images/qr/aquarium-2.png", "성인"], ["images/qr/aquarium-3.png", "성인"], ["images/qr/aquarium-4.png", "어린이 5–17세"], ["images/qr/aquarium-1.png", "4세 이하"]], status: "booked", title: "몬터레이 수족관", slot: "1/21 10:00 입장", people: "입장권 4장", note: "입장권 상세는 개인 예매 메일에서 확인해요.", link: ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"] },
+  otter:    { status: "target", title: "해달 먹이 주기", slot: "10:30 목표 시간", note: "오전 시간이 없으면 15:30 시간을 보고 카멜 일정을 줄여요." },
+  academy:  { status: "planned", title: "캘리포니아 과학 아카데미 입장", slot: "C3 CityPASS 사용 · 온이는 개별권", note: "구매 상품 결정 완료 · 미예매. 엄마·아빠·서빈은 C3 CityPASS, 온이는 아카데미 개별권($39). Timescapes는 일반입장에 포함되고 당일 로비 QR로 좌석을 예약해요.", link: ["1/23 아카데미 공식 달력", "https://calendar.calacademy.org/day/2027-01-23"] },
+  deyoung:  { status: "free", title: "드영 미술관 하몬 전망대", slot: "토 09:30–16:30 운영", note: "무료 · 티켓 불필요. 9층 전망대만 올라가고 미술관 전시는 보지 않아요." },
+  cablecar: { status: "free", title: "케이블카 박물관", note: "무료 · 예약 불필요. 케이블카는 편도 운임 별도, 사전 예약 불필요." },
+  maritime: { status: "free", title: "해양역사공원 방문자센터", slot: "10:15 방문 목표", note: "무료 · 예약 불필요 · 주니어 레인저 활동지 지참." },
+  explora:  { status: "planned", title: "익스플로라토리움", slot: "12:00 일반 입장 목표 · C3 CityPASS 사용", note: "구매 상품 결정 완료 · 미예매. 패스 구매 후 입장 날짜·시간 예약이 필요해요. 온이는 무료.", link: ["입장 안내", "https://www.exploratorium.edu/visit"] },
+  cruise:   { status: "planned", title: "블루앤골드 플리트 · 샌프란시스코 베이 크루즈", slot: "15:00 출항 목표 · Pier 39 West Marina(Gate 3·4)", note: "C3 CityPASS 사용 · 구매 상품 결정 완료 · 미예매. 패스 구매 후 탑승 시간 예약이 필요하고, 1/24 출항 시간을 확인해 시간을 맞춰요. 약 60분 · 출항 15분 전까지 도착. 온이는 무료.", link: ["운항 시간표", "https://blueandgoldfleet.com/schedule/"] },
+  keOut:    { qr: [["images/qr/ke-yoonsun.webp", "엄마"], ["images/qr/ke-seobin.webp", "서빈"], ["images/qr/ke-seoon.webp", "온이"]], status: "booked", title: "대한항공 KE 024", slot: "1/25 11:45 SFO 출발 → 1/26 17:40 인천 T2", note: "SFO 국제선 A 출발 · 각 공항 현지 시각 · 비행시간 12시간 55분" }
+};
+TRIP.days = TRIP.days || {};
+
+/* 샌프란시스코 C3 CityPASS · 1/23–1/24 공용 패스 카드 */
+TRIP.c3pass = {
+  status: "planned", title: "San Francisco C3 CityPASS",
+  slot: "구매 상품 결정 완료 · 미예매",
+  note: "1/23 과학 아카데미 · 1/24 익스플로라토리움 · 1/24 블루앤골드 베이 크루즈. 첫 사용일부터 9일간 유효해요.",
+  items: [["C3 성인권", "2장", "$163.90"], ["C3 어린이권(서빈)", "1장", "$64.95"], ["구매 수수료", "", "$6.00"], ["온이 과학 아카데미 개별권", "1장", "$39.00"]],
+  total: ["합계 예상", "$273.85"],
+  steps: ["C3 CityPASS 구매 (공식 또는 KKday 쿠폰 확인)", "온이 과학 아카데미 개별권 구매", "익스플로라토리움 1/24 입장 시간 예약", "블루앤골드 1/24 크루즈 시간 예약"],
+  links: [["공식 구매", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]]
+};

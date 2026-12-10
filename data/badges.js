@@ -1,0 +1,36 @@
+/* 여행 전체 배지·미션. 공개본 문구 기준(2026-12-10). 운영 정보는 새로 검증하지 않았다.
+   kind: badge(배지) · mission(배지 아닌 어린이 미션). steps는 체크리스트, 체크와 실제 배지 수령(got)은 따로 저장한다. */
+window.TRIP = window.TRIP || {};
+TRIP.badges = {
+  henry: { short: "헨리 코웰", icon: "🌲", color: "#2e7d4f", kind: "badge", day: "d12", time: "10:50–11:30", title: "헨리 코웰 레드우드 주립공원", who: "서빈",
+    note: "The Giant와 Fremont Tree 두 거목 관람 · 당일 배지 수령 확인 필요",
+    steps: ["현장에서 배지 수령 가능 여부 확인"] },
+  lakemead: { short: "미드호", icon: "🚤", color: "#2f6db5", kind: "badge", day: "d14", time: "12:25–13:05", title: "미드호 방문자센터", who: "서빈",
+    note: "미드호·툴리 스프링스 활동지 제출 및 배지 수령 조건 확인 필요",
+    steps: ["활동지 제출 조건 확인", "현장 제출"] },
+  ash: { short: "애시 메도스", icon: "🐟", color: "#2a8fa3", kind: "badge", day: "d15", time: "12:10–13:20", title: "애시 메도스 오아시스", who: "서빈",
+    note: "산책로에서 퍼피시 관찰 · 당일 배지 수령 확인 필요 · 예약 없음",
+    steps: ["현장에서 배지 수령 가능 여부 확인"] },
+  deva: { short: "데스밸리", icon: "🏜️", color: "#c8612a", kind: "badge", day: "d16", time: "14:30–15:00", title: "데스밸리 주니어 레인저", who: "서빈",
+    note: "활동지는 미리 준비해 1/16 오후 방문자센터에서 한 번에 제출 · 예약 없음",
+    link: ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"],
+    steps: ["활동지 내려받기", "출력", "집에서 할 부분 풀기", "1/16 방문자센터 제출"] },
+  redrock: { short: "레드록", icon: "🪨", color: "#b5452f", kind: "badge", day: "d17", time: "15:20–16:00", alt: "B안 오후", title: "레드록 캐니언 주립공원", who: "서빈",
+    note: "예약 없이 방문 · 당일 방문자센터에서 배지 수령 가능 여부 확인",
+    steps: ["현장에서 배지 수령 가능 여부 확인"] },
+  eseal: { short: "코끼리물범", icon: "🦭", color: "#5f7a8c", kind: "badge", day: "d20", time: "15:00–15:20", title: "코끼리물범 방문자센터", who: "서빈",
+    note: "선택 · 해변 15:35 도착이 가능할 때만 활동책·배지 문의 · 회신 대기 중",
+    link: ["어린이 활동", "https://elephantseal.org/kids-zone/"],
+    steps: ["활동책·스티커 회신 확인", "현장 문의"] },
+  safr: { short: "해양역사공원", icon: "⛵", color: "#1f4e79", kind: "badge", day: "d24", time: "10:15–11:15", title: "해양역사공원 주니어 레인저", who: "서빈 (온이는 현장 확인)",
+    note: "원칙은 활동 4개, 레인저 프로그램 참석 시 2개 대체 가능 · 완료 후 레인저에게 제출·선서·배지 요청",
+    link: ["주니어 레인저 공식 안내", "https://www.nps.gov/safr/learn/kidsyouth/junior-ranger.htm"],
+    download: ["5–8세 활동지 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"],
+    steps: ["5–8세 활동지 ZIP 내려받기·압축 풀기", "PDF 출력·연필 챙기기", "한국에서 지도·항로·선수상 문제 작성", "방문일 운영시간·대체 과제·배지 창구 확인", "현장 제출·선서"] },
+  getty: { short: "게티", icon: "🎨", color: "#8a5aa8", kind: "mission", day: "d19", time: "10:20–11:10", title: "게티 Art Detective Cards", who: "서빈",
+    note: "미술관 입구 홀에서 무료 카드를 받아요",
+    steps: ["입구 홀에서 카드 받기", "미션 해 보기"] },
+  academy: { short: "과학 아카데미", icon: "🔬", color: "#2a8a6a", kind: "mission", day: "d23", time: "09:40–10:15", title: "과학 아카데미 Junior Scientist Adventure", who: "서빈",
+    note: "참여 방법·수료증 지급 여부는 안내데스크에 문의 · 11:15 East Garden 진행이라 열대우림과 겹쳐요",
+    steps: ["안내데스크 문의"] }
+};

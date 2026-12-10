@@ -1,0 +1,87 @@
+/* DAY 03 · 1/12 · 펠턴의 레드우드 · 기차 탑승/미탑승 선택 */
+TRIP.days.d12 = {
+  id: "d12", no: 3, date: "2027-01-12", dow: "화요일", city: "펠턴", title: "펠턴의 레드우드",
+  cover: { src: "images/v-redwoods.webp", alt: "하늘로 뻗은 레드우드 숲", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_SantaCruz_T1_Richard_Masoner_2825601824_b9f85c944b_o_1280x642_0.jpg", info: "https://en.wikipedia.org/wiki/Henry_Cowell_Redwoods_State_Park" },
+  rows: [
+    { t: "08:30", title: "기상·조식", desc: "짐 정리와 체크아웃" },
+    { t: "09:00", q: "목표", place: "burlingame", act: "출발", desc: "펠턴까지 교통 여유를 두고 출발" },
+    { t: "10:50–11:30", place: "henrycowell", desc: "The Giant와 Fremont Tree 두 거목 필수 관람 · 당일 배지 수령 확인 필요", mission: "henry" },
+    { t: "11:30", title: "기차 탑승 결정", desc: "아이들 컨디션·빈자리 확인. 탑승 시 로어링 캠프로 이동" }
+  ],
+  choice: {
+    key: "train", title: "일정 · 기차 탑승 여부",
+    prompt: "11:30에 아이들 컨디션과 빈자리를 보고 골라요. 점심·휴식·도착 시간이 달라져요.",
+    options: [
+      { id: "A", label: "탑승", name: "레드우드 기차 타기", sub: "역에서 표 구매", when: "빈자리가 있고 아이들이 괜찮을 때", color: "#e07a3f",
+        rows: [
+          { t: "12:00–13:15", place: "roaringcamp", title: "레드우드 기차", desc: "당일 운행·빈자리 확인 후 역에서 표 구매", booking: "train", link: ["운행 달력", "https://fareharbor.com/embeds/book/roaringcamp/items/85798/?date=2027-01-12"] },
+          { t: "13:25–14:00", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
+          { t: "14:00", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
+          { t: "16:00 전후", place: "losbanos", title: "로스바뇨스 휴식", desc: "화장실·간식" },
+          { t: "필요시", title: "I-5 추가 휴식", desc: "아이들 컨디션에 따라" },
+          { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" }
+        ],
+        legs: [
+          { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
+          { from: "henrycowell", to: "roaringcamp", mode: "도보", time: "가까움", basis: "11:30 결정 → 12:00 탑승" },
+          { from: "roaringcamp", to: "felton", mode: "운전", time: "약 10분", basis: "13:15 → 13:25" },
+          { from: "felton", to: "losbanos", mode: "운전", time: "약 2시간", basis: "14:00 → 16:00 전후" },
+          { from: "losbanos", to: "bakersfield", mode: "운전", time: "약 3시간–3시간 30분", basis: "→ 19:30–20:00 · 휴식 포함" }
+        ],
+        facts: [["점심", "13:25 펠턴"], ["베이커즈필드 도착", "19:30–20:00 예상"]],
+        dir: "https://www.google.com/maps/dir/?api=1&origin=Burlingame%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CRoaring%20Camp%20Railroads%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
+        path: [[37.5779,-122.3481],[37.45,-122.26],[37.33,-122.05],[37.24,-121.98],[37.10,-122.00],[37.04,-122.0631],[37.041,-122.056],[37.0518,-122.0731],[36.98,-122.03],[36.97,-121.95],[36.92,-121.77],[36.99,-121.57],[37.07,-121.21],[37.0583,-120.8499],[36.93,-120.70],[36.50,-120.42],[36.14,-120.18],[35.62,-119.70],[35.40,-119.47],[35.3733,-119.0187]] },
+      { id: "B", label: "미탑승", name: "기차 없이 점심", sub: "일찍 출발", when: "아이들이 피곤하거나 자리가 없을 때", color: "#2f6db5",
+        rows: [
+          { t: "11:45–12:30", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
+          { t: "12:30", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
+          { t: "14:30 전후", place: "losbanos", title: "로스바뇨스 휴식", desc: "화장실·간식" },
+          { t: "필요시", title: "I-5 추가 휴식", desc: "아이들 컨디션에 따라" },
+          { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" }
+        ],
+        legs: [
+          { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
+          { from: "henrycowell", to: "felton", mode: "운전", time: "약 10분", basis: "11:30 → 11:45" },
+          { from: "felton", to: "losbanos", mode: "운전", time: "약 2시간", basis: "12:30 → 14:30 전후" },
+          { from: "losbanos", to: "bakersfield", mode: "운전", time: "약 3시간–3시간 30분", basis: "→ 18:00–18:30 · 휴식 포함" }
+        ],
+        facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"]],
+        dir: "https://www.google.com/maps/dir/?api=1&origin=Burlingame%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
+        path: [[37.5779,-122.3481],[37.45,-122.26],[37.33,-122.05],[37.24,-121.98],[37.10,-122.00],[37.04,-122.0631],[37.0518,-122.0731],[36.98,-122.03],[36.97,-121.95],[36.92,-121.77],[36.99,-121.57],[37.07,-121.21],[37.0583,-120.8499],[36.93,-120.70],[36.50,-120.42],[36.14,-120.18],[35.62,-119.70],[35.40,-119.47],[35.3733,-119.0187]] }
+    ]
+  },
+  sections: [
+    { type: "parking", label: "주차", lots: [{ n: "헨리 코웰 공원 주차장", fee: "$10 (공원 하루 이용료)", d: "기차를 타도 차는 여기 그대로 두고, 바로 옆 로어링 캠프역까지 걸어가요 (약 0.7km, 10–15분)", q: "Henry Cowell Redwoods State Park Main Parking, 101 N Big Trees Park Rd, Felton, CA" }], text: ["베이커즈필드는 숙소 주차."] },
+    { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "펠턴", items: [
+        { name: "Rocky’s Café", photo: "images/food-rockys.webp", alt: "Rocky’s Café 실내", rating: "4.5", ratingSrc: "Restaurantji",
+          meta: "펠턴 · 6560 Highway 9 · 미국식 다이너 · 화요일 08:00–14:30", desc: ["프렌치토스트, 블루베리 팬케이크, 달걀·해시브라운, 버거"],
+          menu: "https://www.restaurantji.com/ca/felton/rockys-cafe-/", map: "https://www.google.com/maps/dir/?api=1&origin=Roaring+Camp+Railroads+Felton+CA&destination=Rocky%27s+Cafe+6560+Highway+9+Felton+CA&travelmode=driving" }
+      ], alt: [
+        { name: "Sushi San", photo: "images/food-sushisan.webp", alt: "Sushi San 매장", rating: "4.6", ratingSrc: "Restaurantji",
+          meta: "펠턴 · 6231 Graham Hill Rd · 일식", desc: ["흰밥 단품, 닭고기 우동, 소고기 우동, 튀김 우동, 나베야키 우동"],
+          menu: "https://www.sushisanfelton.com/menu-1", map: "https://www.google.com/maps/dir/?api=1&destination=Sushi%20San%20Felton" }
+      ] }
+    ] },
+    { type: "map", label: "지도",
+      images: [{ opt: "A", title: "펠턴 확대", src: "images/d12-map-felton.webp", alt: "펠턴 안의 산책로·로어링 캠프·식당 위치", cap: "② 헨리 코웰 산책 → ③ 로어링 캠프 기차 → ④ 펠턴 점심" }, { opt: "B", title: "펠턴 확대", src: "images/d12-map-felton-b.webp", alt: "펠턴 안의 산책로·식당 위치", cap: "② 헨리 코웰 산책 → ③ 펠턴 점심" }],
+      original: { src: "images/d12-map-original.webp", alt: "벌링게임 → 펠턴 → 로스바뇨스 → 베이커즈필드 운전 동선" } },
+    { type: "prep", label: "준비·주의", text: ["출발 전 산타크루즈 산길(CA-17)과 I-5 도로 상태 확인."],
+      roads: { routes: [{ hw: ["CA-17", "CA-9", "CA-1", "CA-152", "I-5", "CA-58"] }] },
+      links: [["도로 상태 · CA-17·9·1·152·I-5·58", "https://roads.dot.ca.gov/roadscell.php?roadnumber=17+9+1+152+5+58"]] },
+    { type: "photos", label: "사진", items: [
+      { src: "images/v-redwoods.webp", cap: "헨리 코웰 레드우드 숲", info: "https://en.wikipedia.org/wiki/Henry_Cowell_Redwoods_State_Park", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_SantaCruz_T1_Richard_Masoner_2825601824_b9f85c944b_o_1280x642_0.jpg" },
+      { src: "images/p-hcgrove.webp", cap: "헨리 코웰 · The Giant", info: "https://en.wikipedia.org/wiki/Henry_Cowell_Redwoods_State_Park", url: "https://commons.wikimedia.org/wiki/File:%22The_Giant%22_at_Henry_Cowell_Redwoods_State_Park,_CA_-_June_2022.jpg" },
+      { src: "images/p-sanlorenzo.webp", cap: "샌로렌조강", info: "https://en.wikipedia.org/wiki/San_Lorenzo_River", url: "https://commons.wikimedia.org/wiki/File:People_on_bank_in_San_Lorenzo_River.jpg" },
+      { src: "images/d12-fremont.webp", cap: "Fremont Tree", info: "https://www.parks.ca.gov/?page_id=546" },
+      { src: "images/v-roaring.webp", opt: "A", cap: "로어링 캠프 증기기관차", info: "https://www.roaringcamp.com/", url: "https://roaringcamp.com/wp-content/uploads/2019/05/post_event_three.jpg" },
+      { src: "images/p-feltonbridge.webp", cap: "펠턴 지붕 덮인 다리", info: "https://en.wikipedia.org/wiki/Felton_Covered_Bridge", url: "https://commons.wikimedia.org/wiki/File:Felton,_California_covered_bridge.jpg" }
+    ] }
+  ],
+  map: {
+    side: { henrycowell: "s", bakersfield: "n", losbanos: "n", burlingame: "e" },
+    bounds: { n: 37.72, s: 35.15, w: -122.75, e: -118.75 },
+    terrain: [ { name: "", poly: TRIP.geo.sea, tone: "sea" }, { name: "", poly: TRIP.geo.bay, tone: "sea" } ],
+    labels: [["태평양", 36.30, -122.20], ["샌와킨 밸리", 36.45, -119.75]]
+  }
+};
