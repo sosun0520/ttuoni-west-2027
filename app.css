@@ -320,7 +320,8 @@ a.badge{text-decoration:none}
 
 @media screen{.flinks a,.lots a,.rlink,.links a{border:1px solid light-dark(#cdc8bf,#56524c)}}
 .pinwrap{position:relative}.pinwrap img{display:block;width:100%}
-.fpin{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.3)}
+.fpin{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.3)}
+.fpin.arw{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 1px 4px rgba(0,0,0,.3)}
 @media print{.fpin{min-width:14px;height:14px;font-size:9px;border-radius:7px}}
 /* 탑승권 스타일 티켓 · 전체 티켓 · 배지 도감 */
 .tk-tabs{gap:0}.tk-tabs a{padding:0 10px}

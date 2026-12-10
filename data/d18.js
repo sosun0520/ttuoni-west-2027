@@ -47,8 +47,8 @@ TRIP.days.d18 = {
     { type: "guide", label: "층별 동선", text: ["우주항공센터 관람 동선"],
       list: ["정문으로 들어가 에스컬레이터로 2층", "2층 우주항공센터 입구 · 도입 영상 보기", "13:00 엔데버 전시 · 우주항공센터 예약 입장 후 관람 · 가족사진", "14:15 런치타워 · 엔데버 옆 엘리베이터", "셔틀 전시 → 대한항공 747 → 화성 탐사", "시간이 남으면 Ecosystems"],
       images: [
-        { title: "본관 1층", pins: [["1", 62.6, 77], ["1", 64.3, 53]], src: "images/d18-floor1.webp", alt: "캘리포니아 사이언스 센터 본관 1층 공식 지도" },
-        { title: "본관 2층", pins: [["2", 78, 33], ["6", 10, 46]], src: "images/d18-floor2.webp", alt: "캘리포니아 사이언스 센터 본관 2층 공식 지도", cap: "3–5번은 신관(우주항공센터) 안이라 이 지도에 없어요." }
+        { title: "본관 1층", pins: [["1", 62.6, 77], ["↑", 64.3, 53]], src: "images/d18-floor1.webp", alt: "캘리포니아 사이언스 센터 본관 1층 공식 지도" },
+        { title: "본관 2층", pins: [["2", 78, 33], ["3–5 →", 89, 12], ["6", 10, 46]], src: "images/d18-floor2.webp", alt: "캘리포니아 사이언스 센터 본관 2층 공식 지도" }
       ],
       links: [["공식 PDF 원본", "https://californiasciencecenter.org/sites/default/files/documents/2024-03/CSC-Visitor-Map-2024.pdf"]] },
     { type: "prep", label: "준비·주의", text: [],

@@ -132,7 +132,7 @@ function mapSec(day, s, active) {
 const food = f => `<article class="food${f.photo ? "" : " nophoto"}">${f.photo ? img(f.photo, f.alt) : ""}<div><h4>${esc(f.name)}</h4>${f.rating ? `<p class="rate"><span class="st">★</span> ${esc(f.rating)}<span class="src">${esc(f.ratingSrc)}</span></p>` : ""}${f.meta ? `<p class="meta">${esc(f.meta)}</p>` : ""}${f.desc ? `<p class="d">${f.desc.map(esc).join("<br>")}</p>` : ""}<div class="flinks">${f.kids ? `<a href="${esc(f.kids)}" target="_blank" rel="noopener">키즈 메뉴 ↗</a>` : ""}${f.menu ? `<a href="${esc(f.menu)}" target="_blank" rel="noopener">${esc(f.menuLabel || "메뉴판")} ↗</a>` : ""}${f.map ? `<a href="${esc(f.map)}" target="_blank" rel="noopener">길찾기 ↗</a>` : ""}</div></div></article>`;
 const MEAL_ORDER = ["아침", "점심", "저녁"];
 /* A3 한 장에 맞추기 위한 날짜별 인쇄 배율 */
-const PZ = { d12: 0.72, d17: 0.78, d18: 0.58, d23: 0.74, d24: 0.74 };
+const PZ = { d12: 0.68, d17: 0.78, d18: 0.50, d23: 0.74, d24: 0.74 };
 const roadsOf = d => d?.sections.find(x => x.roads)?.roads;
 function nextRoads(day, active) {
   if (!roadsOf(day) && !day.sections.some(x => x.type === "prep")) return "";
@@ -165,12 +165,19 @@ function fillRoads(id, data) {
     box.hidden = false;
   }
 }
-async function watchRoads() {
+async function liveRoads(ids) {
+  try { const db = await window.claude.use("db"); if (!db) return;
+    for (const id of ids) db.doc("roads/" + id).onSnapshot(snap => { if (snap.exists) fillRoads(id, snap.data()); }, () => { });
+  } catch { }
+}
+function watchRoads() {
   const ids = [...new Set([...document.querySelectorAll(".roadbox[data-roads]")].map(b => b.dataset.roads))];
-  if (!ids.length || !window.claude?.use) return;
-  const db = await window.claude.use("db"); if (!db) return;
-  for (const id of ids) {
-    try { db.doc("roads/" + id).onSnapshot(snap => fillRoads(id, snap.exists ? snap.data() : null), () => fillRoads(id, null)); } catch { }
+  for (const id of ids) fillRoads(id, (T.roads || {})[id] || null);
+  if (Date.now() >= Date.parse("2027-01-09T00:00:00-08:00") && window.claude?.use) liveRoads(ids);
+  for (const sec of document.querySelectorAll("section.roads")) {
+    const empty = !sec.querySelector(".roadbox:not([hidden])") && !sec.querySelector(".links a");
+    sec.hidden = empty;
+    if (empty) sec.closest(".day")?.querySelector(`.tabs a[data-to="${sec.id}"]`)?.remove();
   }
 }
 const dirURL = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
@@ -185,7 +192,7 @@ function sectionHTML(day, s, active) {
       return `<section class="sec" id="${id}" data-tab="${s.label}"><h2>${s.label}</h2>${meals.length > 1 ? `<div class="mealswitch" role="tablist" aria-label="식사">${meals.map(m => `<button role="tab" data-meal="${m}" aria-selected="${m === cur}">${m}</button>`).join("")}</div>` : ""}${meals.map(m => `<div class="mealpane" data-meal-pane="${m}" ${m === cur ? "" : "hidden"}>${s.groups.filter(g => g.tag === m).map(grp).join("")}</div>`).join("")}</section>`;
     }
     case "photos": return `<section class="sec" id="${id}" data-tab="${s.label}"><h2>${s.label}</h2><div class="gal">${s.items.map(p => p.group ? `<h3 class="galh">${esc(p.group)}</h3>` : `<figure${p.opt ? ` data-opt="${p.opt}" ${p.opt === active ? "" : "hidden"}` : ""}><a href="${esc(p.info || p.url)}" target="_blank" rel="noopener">${img(p.src, p.cap)}<figcaption>${esc(p.cap)} ↗</figcaption></a></figure>`).join("")}</div></section>`;
-    default: return `<section class="sec txt" id="${id}" data-tab="${s.label}"><h2>${s.label}</h2>${s.lots ? lotsHTML(s.lots, active) : ""}${s.cards ? s.cards.map(c => `<div class="gcard"${c.opt ? ` data-opt="${c.opt}"` : ""}><h3>${esc(c.n)}</h3><dl>${c.items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>`).join("") : ""}${(s.text || []).map(t => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ol class="glist">${s.list.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${(s.images || []).map(f => `<figure class="mapimg">${f.title ? `<h3>${esc(f.title)}</h3>` : ""}${f.pins ? `<div class="pinwrap">${img(f.src, f.alt)}${f.pins.map(([n, x, y]) => `<span class="fpin" style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("")}</div>` : img(f.src, f.alt)}${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ""}</figure>`).join("")}${s.links?.filter(l => !isRoadLink(l)).length ? `<div class="links">${s.links.filter(l => !isRoadLink(l)).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>` : ""}</section>`;
+    default: return `<section class="sec txt" id="${id}" data-tab="${s.label}"><h2>${s.label}</h2>${s.lots ? lotsHTML(s.lots, active) : ""}${s.cards ? s.cards.map(c => `<div class="gcard"${c.opt ? ` data-opt="${c.opt}"` : ""}><h3>${esc(c.n)}</h3><dl>${c.items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>`).join("") : ""}${(s.text || []).map(t => `<p>${esc(t)}</p>`).join("")}${s.list ? `<ol class="glist">${s.list.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${(s.images || []).map(f => `<figure class="mapimg">${f.title ? `<h3>${esc(f.title)}</h3>` : ""}${f.pins ? `<div class="pinwrap">${img(f.src, f.alt)}${f.pins.map(([n, x, y]) => `<span class="fpin${/^[↑↓←→]$/.test(n) ? " arw" : ""}" style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("")}</div>` : img(f.src, f.alt)}${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ""}</figure>`).join("")}${s.links?.filter(l => !isRoadLink(l)).length ? `<div class="links">${s.links.filter(l => !isRoadLink(l)).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>` : ""}</section>`;
   }
 }
 function dayHTML(day) {
