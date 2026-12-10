@@ -206,7 +206,7 @@ function dayHTML(day) {
   const tabIds = { 도로: `${day.id}-roads`, 일정: `${day.id}-plan`, 지도: `${day.id}-map` };
   for (const s of day.sections) if (!tabIds[s.label]) tabIds[s.label] = `${day.id}-${s.type}`;
   return `<article class="day" id="${day.id}" data-day="${day.id}"${PZ[day.id] ? ` style="--pz:${PZ[day.id]}"` : ""}><div class="day-gap" aria-hidden="true"></div>
-    <header class="daybar"><div class="row1"><div class="dategroup">
+    <header class="daybar"><div class="row1"><button class="backbtn" data-histback aria-label="뒤로 가기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3L2.5 8 7 13M3 8h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dategroup">
       <button class="arrow" data-go="${prev?.[0] || ""}" ${prev && T.days[prev[0]] ? "" : "disabled"} aria-label="이전 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="datebtn" data-sheet aria-haspopup="dialog"><span class="dt">${md(day.date)} ${esc(T.calendar[idx][2])} · ${esc(day.city)}</span><svg class="chev dn" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="arrow" data-go="${next?.[0] || ""}" ${next && T.days[next[0]] ? "" : "disabled"} aria-label="다음 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -278,7 +278,7 @@ function badgeCard(id, b) {
     <h3>${esc(b.title)}</h3><p class="bwho">${esc(b.who)}</p><p>${esc(b.note)}</p>
     <ul class="steps">${b.steps.map((t, i) => `<li><label><input type="checkbox" data-step="${id}:${i}" ${store.get(`badge:${id}:${i}`) === "1" ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
     ${b.kind === "badge" ? `<label class="gotbtn"><input type="checkbox" data-got="${id}" ${got ? "checked" : ""}><span>실제 배지 받음</span></label>` : ""}
-    <div class="where">${(() => { const dl = b.download || (Array.isArray(b.book) && b.book); return dl ? `<a href="${esc(dl[1])}" target="_blank" rel="noopener">${esc(dl[0])} ↓</a>` : ""; })()}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
+    <div class="where">${(() => { const dl = b.download || b.jr?.files?.[0]; return dl ? `<a href="${esc(dl[1])}" target="_blank" rel="noopener">${esc(dl[0])} ↓</a>` : ""; })()}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
 }
 const medal = (id, b, n) => { const got = store.get(`badge:${id}:got`) === "1"; return `<a class="medal${got ? " got" : ""}${b.kind === "mission" ? " mis" : ""}" href="#badges" data-badge="${id}" style="--bc:${b.color || "#9a7400"}"><span class="disc"><span class="em">${b.icon || "⭐"}</span>${got ? "" : `<span class="q" aria-hidden="true">?</span>`}</span><small class="no">No.${String(n).padStart(2, "0")}</small><b>${esc(b.short || b.title)}</b></a>`; };
 function badgesHTML(dayId) {
@@ -287,7 +287,7 @@ function badgesHTML(dayId) {
   return `<div class="tk-top"><a href="#${dayId}" data-back>‹ 일정으로</a>${tkTabs(dayId.slice(1), "b")}</div><div class="tk-body">
     <div class="dexbook"><div class="hd"><span class="em" aria-hidden="true">🧭</span><div class="k">BADGE BOOK · WEST 2027</div><h1>서빈이 배지 도감</h1><p class="sub">미국 서부에서 모으는 배지 ${bad.length}종</p></div><div class="dex">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div></div>
     <h2 class="bgroup">어린이 미션</h2><div class="dexbook"><div class="dex">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div></div>
-    <h2 class="bgroup">레인저 책자</h2><div class="books">${bad.filter(([, b]) => b.book).map(([id, b]) => { const c = cal(b.day); return `<div class="brow"><span class="mico" style="--bc:${b.color || "#9a7400"}">${b.icon || "⭐"}</span><div class="bt"><b>${esc(b.short || b.title)}</b><small>${md(c[1])} ${c[2]}</small></div>${Array.isArray(b.book) ? `<a href="${esc(b.book[1])}" target="_blank" rel="noopener">${esc(b.book[0])} ↓</a>` : `<span class="onsite">${esc(b.book)}</span>`}</div>`; }).join("")}</div>
+    <h2 class="bgroup">레인저 책자</h2><div class="books">${bad.filter(([, b]) => b.jr).map(([id, b]) => { const c = cal(b.day), j = b.jr; return `<details class="brow"><summary><span class="mico" style="--bc:${b.color || "#9a7400"}">${b.icon || "⭐"}</span><span class="bt"><b>${esc(b.short || b.title)}</b><small>${md(c[1])} ${c[2]}</small></span><span class="bst${j.files.length ? " has" : ""}">${j.files.length ? "책자 있음" : esc(j.onsite || "")}</span></summary><div class="bbody"><p><em>나이</em>${esc(j.age)}</p><p><em>받는 법</em>${esc(j.how)}</p>${j.files.length ? `<div class="bfiles">${j.files.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↓</a>`).join("")}</div>` : ""}</div></details>`; }).join("")}</div>
     <h2 class="bgroup">준비할 것</h2>${bad.map(([id, b]) => badgeCard(id, b)).join("")}${mis.map(([id, b]) => badgeCard(id, b)).join("")}</div>`;
 }
 
@@ -380,8 +380,19 @@ document.addEventListener("load", e => { if (e.target.tagName === "IMG") spy(); 
 const sheet = document.getElementById("datesheet");
 const openSheet = on => { sheet.classList.toggle("open", on); if (on) sheet.querySelector('[aria-current=true],a:not(.off)')?.focus(); };
 let savedY = null, lastDay = loaded[0][0], pendingBadge = null;
+/* 일정표 안 뒤로 가기: 본 화면 순서를 기억했다가 버튼으로 history.back() */
+const NAVK = "navstack";
+function navTrack(h) {
+  let st; try { st = JSON.parse(sessionStorage.getItem(NAVK) || "[]"); } catch { st = []; }
+  if (st.length > 1 && st[st.length - 2] === h) st.pop(); else if (st[st.length - 1] !== h) st.push(h);
+  if (st.length > 50) st = st.slice(-50);
+  try { sessionStorage.setItem(NAVK, JSON.stringify(st)); } catch { }
+  document.body.classList.toggle("canback", st.length > 1);
+}
+function navPush(u) { history.pushState(null, "", u); navTrack(location.hash.slice(1)); }
 function route() {
   const h = location.hash.slice(1);
+  navTrack(h);
   const tk = document.querySelectorAll(".ticket");
   tk.forEach(t => t.classList.toggle("open", t.id === h));
   if (h === "tickets") { if (savedY === null) savedY = scrollY; drawTickets(); tkAll.classList.add("open"); document.title = "전체 티켓 · 뚜오니네 미국서부여행"; return; }
@@ -401,25 +412,26 @@ document.addEventListener("touchend", e => {
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || dt > 700) return;
   const i = dayIdx(curDay), nx = T.calendar[i + (dx < 0 ? 1 : -1)];
   if (!nx || !T.days[nx[0]]) return;
-  history.pushState(null, "", "#" + nx[0]); jump(nx[0], false);
+  navPush("#" + nx[0]); jump(nx[0], false);
 }, { passive: true });
 document.addEventListener("click", e => {
   const tg = e.target.closest("[data-tg]"); if (tg) { e.preventDefault(); const el = document.getElementById(tg.dataset.tg); if (el) tkAll.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" }); return; }
   const bl = e.target.closest("[data-badge]"); if (bl) { pendingBadge = bl.dataset.badge; if (location.hash === "#badges") { e.preventDefault(); route(); } return; }
   const mb = e.target.closest("[data-meal]");
   if (mb) { const sec = mb.closest("section"); for (const b of sec.querySelectorAll("[data-meal]")) b.setAttribute("aria-selected", b === mb); for (const p of sec.querySelectorAll("[data-meal-pane]")) p.hidden = p.dataset.mealPane !== mb.dataset.meal; return; }
+  if (e.target.closest("[data-histback]")) { e.preventDefault(); history.back(); return; }
   const t = e.target.closest("[data-pick],[data-go],[data-sheet],[data-close],[data-day-link],.tabs a,[data-back]");
   if (!t) return;
   if (t.dataset.pick) { pick(t.closest(".day"), t.dataset.pick); return; }
   if (t.hasAttribute("data-sheet")) { sheet.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.dataset.dayLink === t.closest(".day").dataset.day)); openSheet(true); return; }
   if (t.hasAttribute("data-close")) { openSheet(false); return; }
-  if (t.dataset.go !== undefined && t.dataset.go) { e.preventDefault(); history.pushState(null, "", "#" + t.dataset.go); jump(t.dataset.go); return; }
-  if (t.dataset.dayLink) { e.preventDefault(); openSheet(false); history.pushState(null, "", "#" + t.dataset.dayLink); jump(t.dataset.dayLink); return; }
+  if (t.dataset.go !== undefined && t.dataset.go) { e.preventDefault(); navPush("#" + t.dataset.go); jump(t.dataset.go); return; }
+  if (t.dataset.dayLink) { e.preventDefault(); openSheet(false); navPush("#" + t.dataset.dayLink); jump(t.dataset.dayLink); return; }
   if (t.matches(".tabs a")) { e.preventDefault(); const bar = t.closest(".daybar"); bar.dataset.cur = t.dataset.to; bar.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a === t)); spyLock = 1; clearTimeout(settle); settle = setTimeout(() => { spyLock = 0; spy(); }, 1200); history.replaceState(null, "", "#" + t.dataset.to); jump(t.dataset.to); return; }
   if (t.hasAttribute("data-back")) {
     const href = t.getAttribute("href").slice(1);
     if (t.dataset.back) { const d = document.getElementById(href)?.closest(".day"); if (d) pick(d, t.dataset.back); }
-    if (href !== lastDay) { e.preventDefault(); savedY = null; document.querySelectorAll(".ticket").forEach(x => x.classList.remove("open")); history.pushState(null, "", "#" + href); jump(href, false); const li = document.getElementById(href); li?.animate?.([{ background: "var(--ambbg)" }, { background: "transparent" }], 1600); }
+    if (href !== lastDay) { e.preventDefault(); savedY = null; document.querySelectorAll(".ticket").forEach(x => x.classList.remove("open")); navPush("#" + href); jump(href, false); const li = document.getElementById(href); li?.animate?.([{ background: "var(--ambbg)" }, { background: "transparent" }], 1600); }
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".wallet")) { document.querySelector(".wallet").remove(); return; } if (e.key === "Escape") { openSheet(false); if (/^#(passes|tickets|badges)/.test(location.hash)) location.hash = lastDay; } });
