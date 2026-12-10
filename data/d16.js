@@ -1,6 +1,6 @@
-/* DAY 07 · 1/16 · 데스밸리 · 모래언덕과 소금평원 */
+/* DAY 07 · 1/16 · 배드워터 → 아티스트 팔레트 → 메스키트 모래언덕 */
 TRIP.days.d16 = {
-  id: "d16", no: 7, date: "2027-01-16", dow: "토요일", city: "데스밸리", title: "데스밸리 · 모래언덕과 소금평원",
+  id: "d16", no: 7, date: "2027-01-16", dow: "토요일", city: "데스밸리", title: "배드워터 → 아티스트 팔레트 → 메스키트 모래언덕",
   cover: { src: "images/v-dunes.webp", alt: "메스키트 모래언덕의 아침", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes" },
   rows: [
     { t: "08:30–09:30", place: "furnace", title: "기상·조식", desc: "물과 활동지 준비" },

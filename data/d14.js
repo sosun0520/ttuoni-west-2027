@@ -1,6 +1,6 @@
-/* DAY 05 · 1/14 · 라스베이거스 · 벨라지오와 베네시안 */
+/* DAY 05 · 1/14 · 후버댐 → 미드호 → 라스베이거스 스트립 */
 TRIP.days.d14 = {
-  id: "d14", no: 5, date: "2027-01-14", dow: "목요일", city: "라스베이거스", title: "라스베이거스 · 벨라지오와 베네시안",
+  id: "d14", no: 5, date: "2027-01-14", dow: "목요일", city: "라스베이거스", title: "후버댐 → 미드호 → 라스베이거스 스트립",
   cover: { src: "images/v-bellnight.webp", alt: "벨라지오 분수와 라스베이거스 야경", url: "https://travelnevada.com/wp-content/uploads/2019/07/must-see-in-las-vegas-nevada.webp", info: "https://en.wikipedia.org/wiki/Fountains_of_Bellagio" },
   rows: [
     { t: "08:30", title: "기상·조식", desc: "외출 준비" },

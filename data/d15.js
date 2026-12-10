@@ -1,6 +1,6 @@
-/* DAY 06 · 1/15 · 라스베이거스 → 데스밸리 · 첫날 */
+/* DAY 06 · 1/15 · 라스베이거스 → 애시 메도스 → 데스밸리 */
 TRIP.days.d15 = {
-  id: "d15", no: 6, date: "2027-01-15", dow: "금요일", city: "데스밸리", title: "라스베이거스 → 데스밸리 · 첫날",
+  id: "d15", no: 6, date: "2027-01-15", dow: "금요일", city: "데스밸리", title: "라스베이거스 → 애시 메도스 → 데스밸리",
   cover: { src: "images/v-zabriskie.webp", alt: "해 뜨는 자브리스키 포인트", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/cn_blog_influencercontent_haleyplotkin_supplied_dl1a0782.jpg", info: "https://en.wikipedia.org/wiki/Zabriskie_Point" },
   rows: [
     { t: "08:30", title: "기상·조식", desc: "체크아웃 준비" },

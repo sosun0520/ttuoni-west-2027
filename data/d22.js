@@ -1,6 +1,6 @@
-/* DAY 13 · 1/22 · 생활권 탐방 · 구글 · 피츠제럴드 · 하프문 베이 */
+/* DAY 13 · 1/22 · 구글 → 피츠제럴드 → 하프문 베이 */
 TRIP.days.d22 = {
-  id: "d22", no: 13, date: "2027-01-22", dow: "금요일", city: "생활권 탐방·하프문 베이", title: "생활권 탐방 · 구글 · 피츠제럴드 · 하프문 베이",
+  id: "d22", no: 13, date: "2027-01-22", dow: "금요일", city: "생활권 탐방·하프문 베이", title: "구글 → 피츠제럴드 → 하프문 베이",
   cover: { src: "images/v-hmb.webp", alt: "하프문 베이 해안 절벽", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/vc_halfmoonbay_st_rf_586994572_1280x640.jpg", info: "https://en.wikipedia.org/wiki/Half_Moon_Bay,_California" },
   rows: [
     { t: "08:30", title: "기상·조식" },

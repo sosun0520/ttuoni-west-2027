@@ -1,6 +1,6 @@
-/* DAY 12 · 1/21 · 몬터레이 수족관 → 카멜 → 팔로알토권 */
+/* DAY 12 · 1/21 · 몬터레이 수족관 → 카멜 → 팔로알토 */
 TRIP.days.d21 = {
-  id: "d21", no: 12, date: "2027-01-21", dow: "목요일", city: "몬터레이·카멜", title: "몬터레이 수족관 → 카멜 → 팔로알토권",
+  id: "d21", no: 12, date: "2027-01-21", dow: "목요일", city: "몬터레이·카멜", title: "몬터레이 수족관 → 카멜 → 팔로알토",
   cover: { src: "images/v-kelp.webp", alt: "몬터레이 수족관 켈프 숲", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium" },
   rows: [
     { t: "08:30–09:30", title: "기상·조식", desc: "체크아웃" },
