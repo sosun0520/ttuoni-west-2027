@@ -1,6 +1,6 @@
-/* DAY 03 · 1/12 · 펠턴의 레드우드 · 기차 탑승/미탑승 선택 */
+/* DAY 03 · 1/12 · 벌링게임 → 펠턴 레드우드 → 베이커즈필드 · 기차 탑승/미탑승 선택 */
 TRIP.days.d12 = {
-  id: "d12", no: 3, date: "2027-01-12", dow: "화요일", city: "펠턴", title: "펠턴의 레드우드",
+  id: "d12", no: 3, date: "2027-01-12", dow: "화요일", city: "펠턴", title: "벌링게임 → 펠턴 레드우드 → 베이커즈필드",
   cover: { src: "images/v-redwoods.webp", alt: "하늘로 뻗은 레드우드 숲", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_SantaCruz_T1_Richard_Masoner_2825601824_b9f85c944b_o_1280x642_0.jpg", info: "https://en.wikipedia.org/wiki/Henry_Cowell_Redwoods_State_Park" },
   rows: [
     { t: "08:30", title: "기상·조식", desc: "짐 정리와 체크아웃" },

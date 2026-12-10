@@ -45,3 +45,5 @@ TRIP.c3pass = {
   steps: ["C3 CityPASS 구매 (공식 또는 KKday 쿠폰 확인)", "온이 과학 아카데미 개별권 구매", "익스플로라토리움 1/24 입장 시간 예약", "블루앤골드 1/24 크루즈 시간 예약"],
   links: [["공식 구매", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]]
 };
+
+window.TRIP.qrPrivate = "https://claude.ai/artifact/97ejGMT1XrBLAqtKrhRnev";

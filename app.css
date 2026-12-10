@@ -457,3 +457,4 @@ a.badge{text-decoration:none}
 .dexbook .medal.got .disc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:dexshine 3.2s ease-in-out infinite}
 @keyframes dexshine{60%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.dexbook .medal.got .disc::after{animation:none}}
+.qrpriv{margin:0 0 12px}
