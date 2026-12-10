@@ -424,7 +424,8 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".wallet")) { document.querySelector(".wallet").remove(); return; } if (e.key === "Escape") { openSheet(false); if (/^#(passes|tickets|badges)/.test(location.hash)) location.hash = lastDay; } });
 function toast(msg) { let t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:14px;font-size:14.5px;text-align:center"; document.body.append(t); } t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2600); }
-addEventListener("hashchange", () => { document.querySelector(".wallet")?.remove(); route(); });
+/* popstate는 링크 이동과 뒤로·앞으로 가기 모두에서 불린다(pushState로 만든 기록은 hashchange가 안 불림) */
+addEventListener("popstate", () => { document.querySelector(".wallet")?.remove(); route(); });
 addEventListener("beforeprint", () => { document.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager"); document.querySelectorAll("[data-opt],[data-meal-pane]").forEach(el => { el.dataset.wasHidden = el.hidden ? "1" : ""; el.hidden = false; }); });
 addEventListener("afterprint", () => document.querySelectorAll("[data-opt],[data-meal-pane]").forEach(el => { el.hidden = el.dataset.wasHidden === "1"; }));
 route(); spy(); watchRoads();
