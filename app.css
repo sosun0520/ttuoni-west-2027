@@ -458,3 +458,8 @@ a.badge{text-decoration:none}
 @keyframes dexshine{60%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.dexbook .medal.got .disc::after{animation:none}}
 .qrpriv{margin:0 0 12px}
+.books{background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:2px 14px}
+.brow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:.5px solid var(--line)}.brow:first-child{border-top:0}
+.brow .mico{flex:none}.brow .bt{flex:1;min-width:0;display:flex;flex-direction:column}.brow .bt b{font-size:15px}.brow .bt small{font-size:12.5px;color:var(--mut)}
+.brow a{flex:none;font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px;border:1px solid light-dark(#cdc8bf,#56524c);background:var(--card)}
+.brow .onsite{flex:none;font-size:13px;color:var(--mut)}

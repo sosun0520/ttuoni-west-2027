@@ -278,7 +278,7 @@ function badgeCard(id, b) {
     <h3>${esc(b.title)}</h3><p class="bwho">${esc(b.who)}</p><p>${esc(b.note)}</p>
     <ul class="steps">${b.steps.map((t, i) => `<li><label><input type="checkbox" data-step="${id}:${i}" ${store.get(`badge:${id}:${i}`) === "1" ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
     ${b.kind === "badge" ? `<label class="gotbtn"><input type="checkbox" data-got="${id}" ${got ? "checked" : ""}><span>실제 배지 받음</span></label>` : ""}
-    <div class="where">${b.download ? `<a href="${esc(b.download[1])}" target="_blank" rel="noopener">${esc(b.download[0])} ↓</a>` : ""}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
+    <div class="where">${(() => { const dl = b.download || (Array.isArray(b.book) && b.book); return dl ? `<a href="${esc(dl[1])}" target="_blank" rel="noopener">${esc(dl[0])} ↓</a>` : ""; })()}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
 }
 const medal = (id, b, n) => { const got = store.get(`badge:${id}:got`) === "1"; return `<a class="medal${got ? " got" : ""}${b.kind === "mission" ? " mis" : ""}" href="#badges" data-badge="${id}" style="--bc:${b.color || "#9a7400"}"><span class="disc"><span class="em">${b.icon || "⭐"}</span>${got ? "" : `<span class="q" aria-hidden="true">?</span>`}</span><small class="no">No.${String(n).padStart(2, "0")}</small><b>${esc(b.short || b.title)}</b></a>`; };
 function badgesHTML(dayId) {
@@ -287,6 +287,7 @@ function badgesHTML(dayId) {
   return `<div class="tk-top"><a href="#${dayId}" data-back>‹ 일정으로</a>${tkTabs(dayId.slice(1), "b")}</div><div class="tk-body">
     <div class="dexbook"><div class="hd"><span class="em" aria-hidden="true">🧭</span><div class="k">BADGE BOOK · WEST 2027</div><h1>서빈이 배지 도감</h1><p class="sub">미국 서부에서 모으는 배지 ${bad.length}종</p></div><div class="dex">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div></div>
     <h2 class="bgroup">어린이 미션</h2><div class="dexbook"><div class="dex">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div></div>
+    <h2 class="bgroup">레인저 책자</h2><div class="books">${bad.filter(([, b]) => b.book).map(([id, b]) => { const c = cal(b.day); return `<div class="brow"><span class="mico" style="--bc:${b.color || "#9a7400"}">${b.icon || "⭐"}</span><div class="bt"><b>${esc(b.short || b.title)}</b><small>${md(c[1])} ${c[2]}</small></div>${Array.isArray(b.book) ? `<a href="${esc(b.book[1])}" target="_blank" rel="noopener">${esc(b.book[0])} ↓</a>` : `<span class="onsite">${esc(b.book)}</span>`}</div>`; }).join("")}</div>
     <h2 class="bgroup">준비할 것</h2>${bad.map(([id, b]) => badgeCard(id, b)).join("")}${mis.map(([id, b]) => badgeCard(id, b)).join("")}</div>`;
 }
 

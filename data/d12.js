@@ -5,7 +5,7 @@ TRIP.days.d12 = {
   rows: [
     { t: "08:30", title: "기상·조식", desc: "짐 정리와 체크아웃" },
     { t: "09:00", q: "목표", place: "burlingame", act: "출발", desc: "펠턴까지 교통 여유를 두고 출발" },
-    { t: "10:50–11:30", place: "henrycowell", desc: "The Giant와 Fremont Tree 두 거목 필수 관람 · 당일 배지 수령 확인 필요", mission: "henry" },
+    { t: "10:50–11:30", place: "henrycowell", desc: "The Giant와 Fremont Tree 두 거목 필수 관람 · 방문자센터에 주니어 레인저 책자 내고 배지 받기", mission: "henry" },
     { t: "11:30", title: "기차 탑승 결정", desc: "아이들 컨디션·빈자리 확인. 탑승 시 로어링 캠프로 이동" }
   ],
   choice: {
