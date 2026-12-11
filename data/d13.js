@@ -6,7 +6,7 @@ TRIP.days.d13 = {
     { t: "08:00", title: "기상·조식", desc: "짐 정리와 체크아웃" },
     { t: "08:45", place: "bakersfield", act: "출발", desc: "CA-58 동쪽 방향" },
     { t: "09:30–09:50", place: "tehachapi", desc: "전망대에서 선로가 한 바퀴 감아 도는 모습 보고 사진 · 기차는 09:50까지만 기다려요. 넘기면 라스베이거스 17:10 도착이 어려워요. · 화물열차라 시간표는 없어요." },
-    { t: "12:10–13:25", place: "calico", title: "캘리코 관광·점심", desc: "메인 거리와 Calico House Restaurant · 테하차피 루프에서 약 2시간 19분 · 늦어지면 바스토에서 점심만 먹고 라스베이거스로" },
+    { t: "12:10–13:25", place: "calico", title: "캘리코 관광·점심", desc: "메인 거리와 Calico House Restaurant · 테하차피 루프에서 차로 약 2시간 20분 · 늦어지면 바스토에서 점심만 먹고 라스베이거스로" },
     { t: "14:35–14:55", place: "baker", title: "베이커 외계인 가게·휴식", desc: "Alien Fresh Jerky · 화장실·간식" },
     { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 전시 연장·현장 접근 확인 시 방문", fixed: true },
     { t: "17:10–17:30", place: "palazzo", title: "팔라조 주차·촬영 지점 이동", desc: "라스베이거스 도착 목표. 셀프 주차 후 Sands Ave를 따라 걸어요." },
