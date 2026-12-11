@@ -25,7 +25,7 @@ TRIP.bookings = {
   eseal:    { status: "free", title: "코끼리물범 해변", note: "무료 · 예약 불필요.", link: ["코끼리물범 실시간 웹캠", "https://elephantseal.org/live-view/"] },
   aquarium: { qr: [["images/qr/aquarium-2.png", "성인"], ["images/qr/aquarium-3.png", "성인"], ["images/qr/aquarium-4.png", "어린이 5–17세"], ["images/qr/aquarium-1.png", "4세 이하"]], status: "booked", title: "몬터레이 수족관", slot: "1/21 10:00 입장", people: "입장권 4장", note: "입장권 상세는 개인 예매 메일에서 확인해요.", link: ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"] },
   otter:    { status: "target", title: "해달 먹이 주기", slot: "10:30 목표 시간", note: "오전 시간이 없으면 15:30 시간을 보고 카멜 일정을 줄여요." },
-  academy:  { status: "booked", title: "캘리포니아 과학 아카데미 입장", slot: "엄마·아빠·서빈 C3 CityPASS · 온이 개별권", people: "4명 · 온이 어린이 입장권 1매($39) 구매 완료", note: "아카데미는 따로 예약 없이 입장해요. Timescapes는 일반입장에 포함되고 당일 로비 QR로 좌석을 예약해요.", link: ["1/23 아카데미 공식 달력", "https://calendar.calacademy.org/day/2027-01-23"] },
+  academy:  { qr: [["images/qr/academy-onni.png", "온이"]], status: "booked", title: "캘리포니아 과학 아카데미 입장", slot: "엄마·아빠·서빈 C3 CityPASS · 온이 개별권", people: "4명 · 온이 어린이 입장권 1매($39) 구매 완료", note: "엄마·아빠·서빈은 시티패스 QR, 온이는 이 QR을 보여 줘요. 아카데미는 따로 예약 없이 입장해요. Timescapes는 일반입장에 포함되고 당일 로비 QR로 좌석을 예약해요.", link: ["1/23 아카데미 공식 달력", "https://calendar.calacademy.org/day/2027-01-23"] },
   deyoung:  { status: "free", title: "드영 미술관 하몬 전망대", slot: "토 09:30–16:30 운영", note: "무료 · 티켓 불필요. 9층 전망대만 올라가고 미술관 전시는 보지 않아요." },
   cablecar: { status: "free", title: "케이블카 박물관", note: "무료 · 예약 불필요. 케이블카는 편도 운임 별도, 사전 예약 불필요." },
   maritime: { status: "free", title: "해양역사공원 방문자센터", slot: "10:15 방문 목표", note: "무료 · 예약 불필요 · 주니어 레인저 활동지 지참." },
