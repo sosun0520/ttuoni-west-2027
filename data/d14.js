@@ -15,7 +15,7 @@ TRIP.days.d14 = {
     { t: "15:00–17:15", title: "스트립 호텔 도보 투어", desc: "윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
     { t: "17:15–18:00", title: "저녁", desc: "Noodles Bellagio · 대기 시 호텔 안에서 간단히 식사" },
     { t: "18:00", title: "O쇼 입장 준비", desc: "벨라지오 O Theatre" },
-    { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18 · 공연장 규정상 만 5세 미만은 입장할 수 없어요", fixed: true, booking: "oshow" },
+    { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18 · 벨라지오 컨시어지 회신(12/1): 만 3세부터 입장, 모두 표 필요 · 입구에서 나이를 물으면 회신 메일을 보여 줘요", fixed: true, booking: "oshow" },
     { t: "공연 후", title: "벨라지오 분수쇼·야경", desc: "날씨·분수 운영 확인 · 끝나면 바로 숙소로" }
   ],
   legs: [
