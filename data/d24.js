@@ -16,7 +16,7 @@ TRIP.days.d24 = {
     { t: "15:00–16:00", q: "목표", place: "pier39", title: "금문교 크루즈", desc: "블루앤골드 플리트 베이 크루즈 · Pier 39 출발, 약 60분 · 금문교 아래 통과, 알카트라즈섬 외관 관람 · 그날 출항 시간에 맞춰 조정", booking: "cruise" },
     { t: "16:00 이후", title: "하선·K Dock 이동", desc: "Pier 39에서 내려 K Dock으로 바로 걸어가요." },
     { t: "16:20–17:30", title: "피어 39", desc: "K Dock 바다사자 관찰·노을 · 아이들 컨디션에 따라 쉬어 가요." },
-    { t: "17:30–18:30", title: "해산물 저녁", desc: "Fog Harbor 또는 Crab House. Scoma’s는 Pier 47 왕복 도보 여유가 있을 때" },
+    { t: "17:30–18:30", title: "해산물 저녁", desc: "1월은 던지니스 크랩 제철이라 저녁은 게 요리로 먹어 봐요. Fog Harbor 또는 Crab House. Scoma’s는 Pier 47 왕복 도보 여유가 있을 때" },
     { t: "18:30–18:45", place: "wfgarage", title: "주차장으로 걸어가 출차", desc: "피어 39에서 워터프런트 주차장까지 걸어서 약 10분" },
     { t: "19:15–19:30", q: "예상", place: "burlingame", title: "벌링게임 복귀", desc: "숙소 도착" },
     { t: "20:00", title: "귀국 준비", desc: "캐리어 정리·여권·항공권·렌터카 유류 반납 조건 확인" }
@@ -32,7 +32,7 @@ TRIP.days.d24 = {
           desc: ["사워도우 빵 그릇에 담긴 클램 차우더를 맛볼 수 있어요.", "바다사자 구경 뒤 바로 들르기 편하고, 만 12세 이하용 메뉴도 있어요."],
           kids: "https://fogharbor.com/menu/", menu: "https://fogharbor.com/menu/", map: "https://www.google.com/maps/dir/?api=1&destination=Fog+Harbor+Fish+House" },
         { name: "Crab House at PIER 39", photo: "images/food-crabhouse.webp", alt: "Crab House at PIER 39", rating: "4.3", ratingSrc: "구글", meta: "피어 39 · 던지니스 크랩 · 해산물",
-          desc: ["마늘 소스에 구운 던지니스 통게를 가족끼리 나눠 먹기 좋아요.", "어린이용 맥앤치즈도 있어요."],
+          desc: ["1월은 던지니스 크랩 제철이에요. 마늘 소스에 구운 던지니스 통게를 가족끼리 나눠 먹기 좋아요.", "어린이용 맥앤치즈도 있어요."],
           kids: "https://crabhouse39.com/menu/", menu: "https://crabhouse39.com/menu/", map: "https://www.google.com/maps/dir/?api=1&destination=Crab+House+at+PIER+39" }
       ], alt: [
         { name: "Scoma’s San Francisco", photo: "images/food-scomas.webp", alt: "Scoma’s San Francisco", rating: "4.6", ratingSrc: "구글", meta: "피어 47 · 전통 해산물 식당 · 치오피노",
