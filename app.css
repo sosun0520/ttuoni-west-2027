@@ -488,3 +488,10 @@ body.canback .arrow{width:34px}body.canback .datebtn{font-size:16px}body.canback
 .b-co{--st-k:light-dark(#6b3fa0,#c7a6f0);--st-t:light-dark(#efe7f8,#2c2140)}
 .cover .dno .b-co{margin-left:8px;vertical-align:1px;--st-t:#fff;--st-k:#6b3fa0}
 .ovm .b-co{height:21px;font-size:11.5px;padding:0 8px;vertical-align:2px}
+/* 주차: 방문지별 묶음 + 가까운 곳/무료 표시 */
+.lots li.lg{display:block;padding:18px 0 2px;border-bottom:0;font-size:15px;font-weight:800;color:var(--ink)}
+.lots li.lg:first-child{padding-top:2px}
+.lots .lk{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:8px;margin-bottom:4px;background:light-dark(#e3ecf7,#1c2a3f);color:light-dark(#2f6db5,#8fb6ef)}
+.lots .lk.free{background:light-dark(#e3f3e9,#173825);color:var(--green)}
+.lots li.none b{font-weight:600;color:var(--mut)}
+@media print{.lots li.lg{padding:3px 0 0;font-size:11px}.lots .lk{font-size:9px;padding:1px 4px;margin:0 4px 0 0}}

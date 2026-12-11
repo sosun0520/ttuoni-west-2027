@@ -133,7 +133,7 @@ function mapSec(day, s, active) {
 const food = f => `<article class="food${f.photo ? "" : " nophoto"}">${f.photo ? img(f.photo, f.alt) : ""}<div><h4>${esc(f.name)}</h4>${f.rating ? `<p class="rate"><span class="st">★</span> ${esc(f.rating)}<span class="src">${esc(f.ratingSrc)}</span></p>` : ""}${f.meta ? `<p class="meta">${esc(f.meta)}</p>` : ""}${f.desc ? `<p class="d">${f.desc.map(esc).join("<br>")}</p>` : ""}<div class="flinks">${f.kids ? `<a href="${esc(f.kids)}" target="_blank" rel="noopener">키즈 메뉴 ↗</a>` : ""}${f.menu ? `<a href="${esc(f.menu)}" target="_blank" rel="noopener">${esc(f.menuLabel || "메뉴판")} ↗</a>` : ""}${f.map ? `<a href="${esc(f.map)}" target="_blank" rel="noopener">길찾기 ↗</a>` : ""}</div></div></article>`;
 const MEAL_ORDER = ["아침", "점심", "저녁"];
 /* A3 한 장에 맞추기 위한 날짜별 인쇄 배율 */
-const PZ = { d12: 0.56, d17: 0.78, d18: 0.50, d23: 0.74, d24: 0.74 };
+const PZ = { d12: 0.56, d17: 0.72, d18: 0.50, d23: 0.74, d24: 0.74 };
 const roadsOf = d => d?.sections.find(x => x.roads)?.roads;
 function nextRoads(day, active) {
   if (!roadsOf(day) && !day.sections.some(x => x.type === "prep")) return "";
@@ -182,7 +182,7 @@ function watchRoads() {
   }
 }
 const dirURL = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
-const lotsHTML = (lots, active) => `<ul class="lots">${lots.map(l => `<li${l.opt ? ` data-opt="${l.opt}" ${l.opt === active ? "" : "hidden"}` : ""}><div class="lt"><b>${esc(l.n)}</b>${l.fee ? `<em class="fee">${esc(l.fee)}</em>` : ""}${l.d ? `<span>${esc(l.d)}</span>` : ""}</div><a href="${esc(dirURL(l.q))}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join("")}</ul>`;
+const lotsHTML = (lots, active) => { let g0 = null; return `<ul class="lots">${lots.map(l => { const oa = l.opt ? ` data-opt="${l.opt}" ${l.opt === active ? "" : "hidden"}` : ""; const gh = l.g && l.g !== g0 ? `<li class="lg"${oa}>${esc(l.g)}</li>` : ""; g0 = l.g || g0; return `${gh}<li${oa}${l.nolink ? ' class="none"' : ""}><div class="lt">${l.k ? `<i class="lk${/무료/.test(l.k) ? " free" : ""}">${esc(l.k)}</i>` : ""}<b>${esc(l.n)}</b>${l.fee ? `<em class="fee">${esc(l.fee)}</em>` : ""}${l.d ? `<span>${esc(l.d)}</span>` : ""}</div>${l.nolink ? "" : `<a href="${esc(dirURL(l.q))}" target="_blank" rel="noopener">길찾기 ↗</a>`}</li>`; }).join("")}</ul>`; };
 function sectionHTML(day, s, active) {
   const id = `${day.id}-${s.type}`;
   switch (s.type) {
