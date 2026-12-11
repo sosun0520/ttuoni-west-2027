@@ -45,5 +45,29 @@ TRIP.c3pass = {
   steps: ["C3 CityPASS 구매 (공식 또는 KKday 쿠폰 확인)", "온이 과학 아카데미 개별권 구매", "익스플로라토리움 1/24 입장 시간 예약", "블루앤골드 1/24 크루즈 시간 예약"],
   links: [["공식 구매", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]]
 };
+/* 첫 화면(전체 일정): 날짜별 이동 한 줄과 전체 지도에 찍을 곳 */
+TRIP.moves = {
+  d10: "SFO 도착 → 벌링게임", d11: "벌링게임 · 시차 적응", d12: "벌링게임 → 펠턴 → 베이커즈필드",
+  d13: "베이커즈필드 → 캘리코 → 라스베이거스", d14: "라스베이거스 → 후버댐 → 라스베이거스",
+  d15: "라스베이거스 → 애시 메도스 → 데스밸리", d16: "데스밸리 안 · 배드워터 → 모래언덕", d17: "데스밸리 → LA",
+  d18: "LA · 엑스포지션 파크", d19: "LA · 게티 센터 → 그리피스 천문대", d20: "LA → 샌타바버라 → 코끼리물범 해변 → 몬터레이",
+  d21: "몬터레이 → 카멜 → 팔로알토", d22: "로스알토스 → 구글 → 하프문 베이", d23: "팔로알토 → 샌프란시스코 → 벌링게임",
+  d24: "벌링게임 → 샌프란시스코", d25: "벌링게임 → SFO → 인천"
+};
+TRIP.overview = {
+  bounds: { n: 38.1, s: 33.7, w: -123.45, e: -113.95 }, src: "images/map-trip.webp",
+  pins: [
+    { at: "burlingame", name: "샌프란시스코 일대", when: "1/10–11 · 1/22–25", day: "d10", side: "e" },
+    { at: "felton", name: "펠턴", when: "1/12", day: "d12", side: "w" },
+    { at: "monterey", name: "몬터레이", when: "1/20–21", day: "d20", side: "w" },
+    { at: "bakersfield", name: "베이커즈필드", when: "1/12–13", day: "d12", side: "e" },
+    { at: "calico", name: "캘리코", when: "1/13", day: "d13", side: "s" },
+    { at: "bellagio", name: "라스베이거스", when: "1/13–14", day: "d13", side: "n" },
+    { at: "furnace", name: "데스밸리", when: "1/15–17", day: "d15", side: "n" },
+    { at: "la", name: "LA", when: "1/17–19", day: "d17", side: "e" },
+    { at: "stearns", name: "샌타바버라", when: "1/20", day: "d20", side: "w" },
+    { at: "esealbeach", name: "코끼리물범 해변", when: "1/20", day: "d20", side: "w" }
+  ]
+};
 
 window.TRIP.qrPrivate = "https://claude.ai/artifact/97ejGMT1XrBLAqtKrhRnev";

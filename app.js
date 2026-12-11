@@ -207,13 +207,43 @@ function dayHTML(day) {
   for (const s of day.sections) if (!tabIds[s.label]) tabIds[s.label] = `${day.id}-${s.type}`;
   return `<article class="day" id="${day.id}" data-day="${day.id}"${PZ[day.id] ? ` style="--pz:${PZ[day.id]}"` : ""}><div class="day-gap" aria-hidden="true"></div>
     <header class="daybar"><div class="row1"><button class="backbtn" data-histback aria-label="뒤로 가기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3L2.5 8 7 13M3 8h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dategroup">
-      <button class="arrow" data-go="${prev?.[0] || ""}" ${prev && T.days[prev[0]] ? "" : "disabled"} aria-label="이전 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="arrow" data-go="${prev?.[0] || (T.overview ? "trip" : "")}" ${prev && T.days[prev[0]] || !prev && T.overview ? "" : "disabled"} aria-label="이전 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="datebtn" data-sheet aria-haspopup="dialog"><span class="dt">${md(day.date)} ${esc(T.calendar[idx][2])} · ${esc(day.city)}</span><svg class="chev dn" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="arrow" data-go="${next?.[0] || ""}" ${next && T.days[next[0]] ? "" : "disabled"} aria-label="다음 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <a class="ticketbtn" href="#passes${day.id.slice(1)}">패스</a></div>
       <nav class="tabs${order.length > 6 ? " many" : ""}" aria-label="${md(day.date)} 섹션">${order.map(l => `<a href="#${tabIds[l]}" data-to="${tabIds[l]}">${esc(l)}</a>`).join("")}</nav></header>
     <figure class="cover">${img(day.cover.src, day.cover.alt)}<figcaption><p class="dno">DAY ${String(day.no).padStart(2, "0")} · ${md(day.date)} ${esc(day.dow)}</p><h1>${esc(day.title)}</h1></figcaption></figure>
     <div class="day-inner"><div class="col-main">${main.join("")}</div><div class="col-side">${side.join("")}</div></div></article>`;
+}
+
+
+/* ---------- 첫 화면: 전체 경로 지도 + 날짜별 이동 ---------- */
+function overviewHTML() {
+  const O = T.overview, pr = projector(O.bounds), P = pr.p;
+  let s = `<svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="전체 여행 경로 지도"><rect width="${pr.W}" height="${pr.H}" fill="var(--land)"/><image href="${O.src}" x="0" y="0" width="${pr.W}" height="${pr.H}" preserveAspectRatio="none"/>`;
+  for (const [id] of T.calendar) {
+    const d = T.days[id]; if (!d || !d.map) continue;
+    const o = plansOf(d)[0], pts = (o.path || stopsOf(o, d).map(k => T.places[k].ll)).map(P);
+    if (pts.length < 2) continue;
+    const pl = pts.map(p => p.join(",")).join(" ");
+    s += `<polyline points="${pl}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="${pl}" fill="none" stroke="var(--A)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  for (const q of O.pins) {
+    const [x, y] = P(T.places[q.at].ll), sd = q.side || "e";
+    const lx = sd === "w" ? x - 9 : sd === "e" ? x + 9 : x, ly = sd === "n" ? y - 18 : sd === "s" ? y + 16 : y - 3, an = sd === "w" ? "end" : sd === "e" ? "start" : "middle";
+    s += `<a href="#${q.day}" data-day-link="${q.day}" class="ovpin"><circle cx="${x}" cy="${y}" r="5.5" fill="var(--ink)" stroke="#fff" stroke-width="2"/><text class="svg-lab" x="${lx}" y="${ly}" text-anchor="${an}">${esc(q.name)}</text><text class="svg-when" x="${lx}" y="${ly + 12}" text-anchor="${an}">${esc(q.when)}</text></a>`;
+  }
+  s += `<g transform="translate(${pr.W - 22},24)"><path d="M0,-12 L5,5 L0,2 L-5,5Z" fill="var(--ink)"/><text class="svg-lab" y="18" text-anchor="middle">N</text></g></svg>`;
+  const list = T.calendar.map(([id, iso, dw]) => { const d = T.days[id]; return `<li><a href="#${id}" data-day-link="${id}"><span class="ovd"><b>${md(iso)}</b> ${esc(dw)}</span><span class="ovm">${esc(T.moves?.[id] || d?.title || "")}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`; }).join("");
+  return `<article class="day ov" id="trip" data-day="trip"><div class="day-gap" aria-hidden="true"></div>
+    <header class="daybar"><div class="row1"><button class="backbtn" data-histback aria-label="뒤로 가기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3L2.5 8 7 13M3 8h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dategroup">
+      <button class="arrow" disabled aria-label="이전 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="datebtn" data-sheet aria-haspopup="dialog"><span class="dt">전체 일정</span><svg class="chev dn" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="arrow" data-go="${loaded[0][0]}" aria-label="다음 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <a class="ticketbtn" href="#tickets">패스</a></div></header>
+    <div class="ovhead"><p class="dno">2027. 1. 10 – 1. 25 · 16일</p><h1>뚜오니네 미국서부여행</h1></div>
+    <div class="day-inner"><div class="col-main"><section class="sec" id="trip-map" data-tab="전체"><h2>전체 지도</h2><div class="mapcard ovmap">${s}</div></section></div>
+    <div class="col-side"><section class="sec" id="trip-list" data-tab="날짜"><h2>날짜별 이동</h2><ol class="ovlist">${list}</ol></section></div></div></article>`;
 }
 
 /* ---------- 티켓 화면 · 전체 티켓 · 배지 도감 ---------- */
@@ -293,12 +323,12 @@ function badgesHTML(dayId) {
 
 /* ---------- 날짜 목록 ---------- */
 function sheetHTML() {
-  return `<div class="sheet" id="datesheet" role="dialog" aria-modal="true" aria-label="날짜 선택"><div class="scrim" data-close></div><div class="panel"><h2>날짜 선택 · 1/10–1/25</h2>${T.calendar.map(([id, iso, dw, city]) => `<a href="#${id}" class="${T.days[id] ? "" : "off"}" data-day-link="${id}"><span class="dd">${md(iso)}</span><span class="dw">${dw}</span><span>${esc(city)}</span></a>`).join("")}</div></div>`;
+  return `<div class="sheet" id="datesheet" role="dialog" aria-modal="true" aria-label="날짜 선택"><div class="scrim" data-close></div><div class="panel"><h2>날짜 선택 · 1/10–1/25</h2>${T.overview ? `<a href="#trip" data-day-link="trip" class="ovlink"><span class="dd">전체</span><span class="dw"></span><span>전체 지도 · 날짜별 이동</span></a>` : ""}${T.calendar.map(([id, iso, dw, city]) => `<a href="#${id}" class="${T.days[id] ? "" : "off"}" data-day-link="${id}"><span class="dd">${md(iso)}</span><span class="dw">${dw}</span><span>${esc(city)}</span></a>`).join("")}</div></div>`;
 }
 
 /* ---------- 조립과 동작 ---------- */
 const root = document.getElementById("app");
-root.innerHTML = loaded.map(c => dayHTML(T.days[c[0]])).join("") + `<div class="endpad"></div>` + loaded.map(c => ticketHTML(T.days[c[0]])).join("") + `<section class="ticket" id="tickets" aria-label="전체 티켓"></section><section class="ticket" id="badges" aria-label="배지 도감"></section>` + sheetHTML();
+root.innerHTML = (T.overview ? overviewHTML() : "") + loaded.map(c => dayHTML(T.days[c[0]])).join("") + `<div class="endpad"></div>` + loaded.map(c => ticketHTML(T.days[c[0]])).join("") + `<section class="ticket" id="tickets" aria-label="전체 티켓"></section><section class="ticket" id="badges" aria-label="배지 도감"></section>` + sheetHTML();
 /* 섹션 제목 앞 이모지(탭 이름에는 넣지 않음) */
 const SEC_EMOJI = { 도로: "🚗", 일정: "🗓️", 지도: "🗺️", "준비·주의": "🎒", 주차: "🅿️", 식사: "🍽️", 사진: "📷", "예상 비용": "💵", "관람 안내": "🧭", "층별 동선": "🏛️", "출국 안내": "✈️" };
 for (const sec of root.querySelectorAll(".day section[data-tab]")) { const h = sec.querySelector(":scope>h2"), e = SEC_EMOJI[sec.dataset.tab]; if (h && e) h.insertAdjacentHTML("afterbegin", `<span class="sec-em" aria-hidden="true">${e}</span>`); }
@@ -344,7 +374,7 @@ let curDay = null;
 const dayIdx = id => T.calendar.findIndex(c => c[0] === id);
 function showDay(id) {
   if (!id || id === curDay || !document.getElementById(id)) return false;
-  const prev = curDay; curDay = id; lastDay = id;
+  const prev = curDay; curDay = id; if (id !== "trip") lastDay = id;
   for (const d of document.querySelectorAll(".day")) d.classList.toggle("cur", d.id === id);
   const el = document.getElementById(id);
   if (prev && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate?.([{ transform: `translateX(${dayIdx(id) > dayIdx(prev) ? 28 : -28}px)`, opacity: .35 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
@@ -401,8 +431,9 @@ function route() {
   document.title = "뚜오니네 미국서부여행";
   if (savedY !== null && (h === lastDay || h === "" || /^d\d+$/.test(h) && h === lastDay)) { const y = savedY; savedY = null; requestAnimationFrame(() => scrollTo(0, y)); return; }
   savedY = null;
+  if (h === "" && T.overview && curDay) { showDay("trip"); scrollTo(0, 0); return; }
   if (h && document.getElementById(h)) { jump(h, false); return; }
-  if (!curDay) showDay(lastDay);
+  if (!curDay) showDay(h === "" && T.overview ? "trip" : lastDay);
 }
 let sw = null;
 const NOSWIPE = ".route-map,.mapcard,.mapimg,svg,.gal,.tabs,.mapswitch,.choice,.who-grid,.mealswitch,[data-meal],.sheet,.ticket,input,textarea,[data-noswipe]";
@@ -411,6 +442,7 @@ document.addEventListener("touchend", e => {
   if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, dt = Date.now() - sw.t; sw = null;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || dt > 700) return;
   const i = dayIdx(curDay), nx = T.calendar[i + (dx < 0 ? 1 : -1)];
+  if (i === 0 && dx > 0 && T.overview) { navPush("#trip"); jump("trip", false); return; }
   if (!nx || !T.days[nx[0]]) return;
   navPush("#" + nx[0]); jump(nx[0], false);
 }, { passive: true });

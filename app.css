@@ -472,3 +472,15 @@ a.badge{text-decoration:none}
 body.canback .backbtn{display:flex}
 @media print{.backbtn{display:none!important}}
 body.canback .arrow{width:34px}body.canback .datebtn{font-size:16px}body.canback .ticketbtn{padding:0 14px}body.canback .row1{gap:6px;padding-left:8px;padding-right:8px}
+/* 첫 화면: 전체 지도와 날짜별 이동 */
+.ovhead{padding:18px 16px 4px}.ovhead .dno{margin:0;color:var(--mut);font-size:14px;font-weight:600}.ovhead h1{margin:2px 0 0;font-size:26px;line-height:1.25;letter-spacing:-.01em}
+.ovmap{border-radius:16px;overflow:hidden;border:.5px solid var(--line);background:var(--card)}.ovmap svg{display:block;width:100%;height:auto;margin:0;border-radius:0}
+.ovpin{cursor:pointer}.svg-when{font:600 9.5px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;fill:var(--mut)}
+.ovlist{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--card);border:.5px solid var(--line);overflow:hidden}
+.ovlist li+li{border-top:.5px solid var(--line)}
+.ovlist a{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;min-height:52px}
+.ovlist a:active{background:var(--band)}
+.ovd{flex:none;width:62px;font-size:14px;color:var(--mut)}.ovd b{color:var(--ink);font-size:16px;font-weight:800}
+.ovm{flex:1;font-size:15px;font-weight:600;line-height:1.4}
+.ovlist .chev{flex:none;width:14px;height:14px;color:var(--mut)}
+@media print{.ovhead{padding:0 0 4mm}.ovlist a{min-height:0;padding:5px 10px}.ovlist .chev{display:none}.day.ov .day-inner{grid-template-columns:1.5fr 1fr}}
