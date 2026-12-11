@@ -7,10 +7,9 @@ TRIP.days.d22 = {
     { t: "09:30–10:30", place: "losaltos", desc: "학교·주택가·통학 환경 · 학교는 밖에서만 보고 어린이 도서관은 여유가 있을 때만" },
     { t: "10:30–11:00", place: "losaltosdt", desc: "생활 편의시설·마트" },
     { t: "11:20–12:50", place: "google", desc: "건축·야외 설치미술·Google Store·구글 카페 점심 · 예약 없이 관람 · 어린이 워크숍·행사는 방문 전 확인" },
-    { t: "13:10–13:40", place: "stanford", desc: "메인 쿼드와 메모리얼 교회를 걷고 후버 타워를 밖에서 봐요 · 후버 타워 전망대는 1월 25일까지 닫혀 있어 올라갈 수 없어요" },
-    { t: "13:45–14:00", place: "paloalto", desc: "학교·주택가·생활권을 차로 짧게 둘러봐요" },
-    { t: "14:00–15:10", title: "피츠제럴드 이동", desc: "운전·주차 예상" },
-    { t: "15:10–16:45", place: "fitzgerald", desc: "사이프러스 숲 산책·물이 빠지며 드러난 조간대 관찰 · 저조 16:51(약 −0.48m) · 겨울 오후에 드는 큰 썰물이라 바위 웅덩이가 넓게 드러나 불가사리·말미잘·게를 보기 좋아요 · 겨울에는 17:00에 문을 닫아서 16:45에 주차장으로 걸어 나와요" },
+    { t: "13:10–13:45", place: "stanford", desc: "메인 쿼드와 메모리얼 교회를 걷고 후버 타워를 밖에서 봐요 · 후버 타워 전망대는 1월 25일까지 닫혀 있어 올라갈 수 없어요" },
+    { t: "13:45–14:45", title: "피츠제럴드 이동", desc: "스탠퍼드에서 바로 출발 · 운전과 주차 약 1시간" },
+    { t: "14:45–16:45", place: "fitzgerald", desc: "사이프러스 숲 산책·물이 빠지며 드러난 조간대 관찰 · 저조 16:51(약 −0.48m) · 겨울 오후에 드는 큰 썰물이라 바위 웅덩이가 넓게 드러나 불가사리·말미잘·게를 보기 좋아요 · 겨울에는 17:00에 문을 닫아서 16:45에 주차장으로 걸어 나와요" },
     { t: "16:50–17:00", title: "필러 포인트 항구 이동", desc: "차로 약 10분" },
     { t: "17:00–17:30", place: "pillarpoint", title: "항구 산책·일몰", desc: "방파제 쪽에서 17:23 전후 바다 위로 지는 해를 봐요 · 바람이 세면 차 안이나 식당에서 봐요" },
     { t: "17:30–18:30", place: "pillarpoint", title: "항구 해산물 저녁", desc: "식사 후 숙소 복귀" }
@@ -19,12 +18,11 @@ TRIP.days.d22 = {
     { from: "losaltos", to: "losaltosdt", mode: "운전", time: "가까움" },
     { from: "losaltosdt", to: "google", mode: "운전", time: "약 20분", basis: "11:00 → 11:20" },
     { from: "google", to: "stanford", mode: "운전", time: "약 20분", basis: "12:50 → 13:10" },
-    { from: "stanford", to: "paloalto", mode: "운전", time: "약 5분", basis: "13:40 → 13:45" },
-    { from: "paloalto", to: "fitzgerald", mode: "운전", time: "약 1시간 10분", basis: "14:00 → 15:10 · 주차 포함" },
+    { from: "stanford", to: "fitzgerald", mode: "운전", time: "약 1시간", basis: "13:45 → 14:45 · 주차 포함" },
     { from: "fitzgerald", to: "pillarpoint", mode: "운전", time: "약 10분", basis: "16:50 → 17:00" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Altos+CA&destination=Pillar+Point+Harbor+CA&waypoints=Downtown+Los+Altos%7CGoogle+Visitor+Experience+Mountain+View%7CStanford+Main+Quad%7CPalo+Alto+CA%7CFitzgerald+Marine+Reserve&travelmode=driving",
-  path: [[37.3685,-122.0976],[37.3794,-122.1141],[37.39,-122.09],[37.4114,-122.0772],[37.43,-122.11],[37.4274,-122.1697],[37.4419,-122.1430],[37.43,-122.20],[37.47,-122.28],[37.53,-122.34],[37.50,-122.40],[37.47,-122.43],[37.50,-122.48],[37.5226,-122.5153],[37.51,-122.50],[37.5020,-122.4820]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Altos+CA&destination=Pillar+Point+Harbor+CA&waypoints=Downtown+Los+Altos%7CGoogle+Visitor+Experience+Mountain+View%7CStanford+Main+Quad%7CFitzgerald+Marine+Reserve&travelmode=driving",
+  path: [[37.3685,-122.0976],[37.3794,-122.1141],[37.39,-122.09],[37.4114,-122.0772],[37.43,-122.11],[37.4274,-122.1697],[37.43,-122.20],[37.47,-122.28],[37.53,-122.34],[37.50,-122.40],[37.47,-122.43],[37.50,-122.48],[37.5226,-122.5153],[37.51,-122.50],[37.5020,-122.4820]],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "구글 방문자센터", k: "가까운 곳 · 무료", n: "Shoreline Lot C", fee: "무료", d: "꽉 차면 Alta Garage도 무료", q: "Shoreline Amphitheatre Parking Lot C, Mountain View, CA" }, { g: "스탠퍼드 대학교", k: "가까운 곳", n: "오벌 주변 방문자 주차", fee: "시간당 약 $4.46", d: "ParkMobile 앱이나 전화로 주차 구역 번호를 넣고 결제해요", q: "The Oval, Stanford, CA" }, { g: "피츠제럴드 해양보호구역", k: "가까운 곳 · 무료", n: "피츠제럴드 방문자 주차장", fee: "무료", q: "Fitzgerald Marine Reserve, 200 Nevada Ave, Moss Beach, CA" }, { g: "하프문 베이", k: "가까운 곳 · 무료", n: "필러 포인트 항구 주차장", fee: "무료", q: "Pillar Point Harbor Parking, Half Moon Bay, CA" }] },
     { type: "meals", label: "식사", groups: [
@@ -36,7 +34,7 @@ TRIP.days.d22 = {
       ] }
     ] },
     { type: "map", label: "지도",
-      original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 팔로알토 → 스탠퍼드 → 팔로알토 → 피츠제럴드 → 필러 포인트 항구" } },
+      original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 스탠퍼드 → 피츠제럴드 → 필러 포인트 항구" } },
     { type: "guide", label: "관람 안내", cards: [
       { n: "구글 방문자센터", items: [
         ["볼거리", "구글 본사 옆에 있는 방문자센터예요. 지붕이 용 비늘 같은 태양광 패널로 덮여 있어요."],
