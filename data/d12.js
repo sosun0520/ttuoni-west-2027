@@ -17,17 +17,14 @@ TRIP.days.d12 = {
           { t: "12:00–13:15", place: "roaringcamp", title: "레드우드 기차", desc: "당일 운행·빈자리 확인 후 역에서 표 구매", booking: "train", link: ["운행 달력", "https://fareharbor.com/embeds/book/roaringcamp/items/85798/?date=2027-01-12"] },
           { t: "13:25–14:00", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
           { t: "14:00", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
-          { t: "16:00 전후", place: "losbanos", title: "로스바뇨스 휴식", desc: "필요하면 · 펠턴에서 약 2시간 · 화장실·간식" },
-          { t: "17:40 전후", place: "kettleman", title: "케틀먼 시티 휴식", desc: "필요하면 · 로스바뇨스에서 약 1시간 40분 · 베이커즈필드까지 약 1시간 15분 남음" },
+          { t: "16:00 또는 17:40", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
           { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" }
         ],
         legs: [
           { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
           { from: "henrycowell", to: "roaringcamp", mode: "도보", time: "가까움", basis: "11:30 결정 → 12:00 탑승" },
           { from: "roaringcamp", to: "felton", mode: "운전", time: "약 10분", basis: "13:15 → 13:25" },
-          { from: "felton", to: "losbanos", mode: "운전", time: "약 2시간", basis: "14:00 → 16:00 전후" },
-          { from: "losbanos", to: "kettleman", mode: "운전", time: "약 1시간 40분", basis: "I-5 남쪽으로" },
-          { from: "kettleman", to: "bakersfield", mode: "운전", time: "약 1시간 15분", basis: "→ 19:30–20:00 · 휴식 포함" }
+          { from: "felton", to: "bakersfield", mode: "운전", time: "약 4시간 55분", basis: "14:00 → 19:30–20:00 · 휴식 포함 · 로스바뇨스나 케틀먼 시티에서 한 번 쉬기" }
         ],
         facts: [["점심", "13:25 펠턴"], ["베이커즈필드 도착", "19:30–20:00 예상"]],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Burlingame%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CRoaring%20Camp%20Railroads%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA%7CKettleman%20City%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
@@ -36,16 +33,13 @@ TRIP.days.d12 = {
         rows: [
           { t: "11:45–12:30", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
           { t: "12:30", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
-          { t: "14:30 전후", place: "losbanos", title: "로스바뇨스 휴식", desc: "필요하면 · 펠턴에서 약 2시간 · 화장실·간식" },
-          { t: "16:10 전후", place: "kettleman", title: "케틀먼 시티 휴식", desc: "필요하면 · 로스바뇨스에서 약 1시간 40분 · 베이커즈필드까지 약 1시간 15분 남음" },
+          { t: "14:30 또는 16:10", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
           { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" }
         ],
         legs: [
           { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
           { from: "henrycowell", to: "felton", mode: "운전", time: "약 10분", basis: "11:30 → 11:45" },
-          { from: "felton", to: "losbanos", mode: "운전", time: "약 2시간", basis: "12:30 → 14:30 전후" },
-          { from: "losbanos", to: "kettleman", mode: "운전", time: "약 1시간 40분", basis: "I-5 남쪽으로" },
-          { from: "kettleman", to: "bakersfield", mode: "운전", time: "약 1시간 15분", basis: "→ 18:00–18:30 · 휴식 포함" }
+          { from: "felton", to: "bakersfield", mode: "운전", time: "약 4시간 55분", basis: "12:30 → 18:00–18:30 · 휴식 포함 · 로스바뇨스나 케틀먼 시티에서 한 번 쉬기" }
         ],
         facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"]],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Burlingame%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA%7CKettleman%20City%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
