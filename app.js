@@ -413,12 +413,14 @@ let settle; addEventListener("scroll", () => { if (spyLock) { clearTimeout(settl
 const ro = new ResizeObserver(() => spy()); ro.observe(root);
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") spy(); }, true);
 
-/* 아래 양쪽 날짜 넘기기 버튼 (사용자 선택 A안, 2026-12-11) */
-const fnav = document.createElement("div"); fnav.className = "fnavs"; document.body.append(fnav);
+/* 아래 날짜 넘기기 막대 (사용자 선택 B안, 2026-12-11) */
+const fnav = document.createElement("nav"); fnav.className = "fbar"; fnav.setAttribute("aria-label", "날짜 넘기기"); document.body.append(fnav);
 function drawFnav(id) {
-  const i = dayIdx(id), btn = (to, side, label, dw) => `<a class="fnav ${side}" href="#${to}" data-go="${to}" aria-label="${side === "l" ? "이전" : "다음"} 날짜 ${esc(label)}">${side === "l" ? "‹&nbsp; " : ""}${esc(label)}${dw ? ` <small>${esc(dw)}</small>` : ""}${side === "r" ? " &nbsp;›" : ""}</a>`;
-  const prev = id === "trip" ? null : i > 0 ? T.calendar[i - 1] : null, next = id === "trip" ? loaded[0] : T.calendar[i + 1];
-  fnav.innerHTML = (prev && T.days[prev[0]] ? btn(prev[0], "l", md(prev[1]), prev[2]) : id !== "trip" && i === 0 && T.overview ? btn("trip", "l", "전체", "") : "") + (next && T.days[next[0]] ? btn(next[0], "r", md(next[1]), next[2]) : "");
+  const i = dayIdx(id), d = T.days[id];
+  const prev = id === "trip" ? null : i > 0 && T.days[T.calendar[i - 1][0]] ? [T.calendar[i - 1][0], md(T.calendar[i - 1][1]) + " " + T.calendar[i - 1][2]] : i === 0 && T.overview ? ["trip", "전체"] : null;
+  const nx = id === "trip" ? loaded[0] : T.calendar[i + 1], next = nx && T.days[nx[0]] ? [nx[0], md(nx[1]) + " " + nx[2]] : null;
+  const side = (v, c) => v ? `<a class="${c}" href="#${v[0]}" data-go="${v[0]}" aria-label="${c === "l" ? "이전" : "다음"} 날짜 ${esc(v[1])}">${c === "l" ? "<b>‹</b>" : ""}${esc(v[1])}${c === "r" ? "<b>›</b>" : ""}</a>` : `<span class="${c}"></span>`;
+  fnav.innerHTML = side(prev, "l") + `<span class="c">${id === "trip" ? "전체 일정" : `DAY ${String(d.no).padStart(2, "0")}`}</span>` + side(next, "r");
 }
 const sheet = document.getElementById("datesheet");
 const openSheet = on => { sheet.classList.toggle("open", on); if (on) sheet.querySelector('[aria-current=true],a:not(.off)')?.focus(); };
