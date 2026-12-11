@@ -538,3 +538,17 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .sheet.menu .mlinks a{background:light-dark(#fbeadf,#3a2516);color:light-dark(#a8542a,#f3b48c)}
 .sheet.menu .mdays a[aria-current=true]{background:light-dark(#e3ecf7,#1c2a3f);color:light-dark(#1d4f8c,#a9c6f0)}
 .sheet.menu .mdays a[aria-current=true] .dw{color:inherit}
+/* 배지 도감 배경: 남색(인디고) · 금테 디자인은 그대로 (사용자 2026-12-11) */
+.dexbook{background:#1c2b34;box-shadow:inset 0 0 0 1px #3a4650,inset 0 0 0 6px #1c2b34,inset 0 0 0 7px #d9c08a}
+.dexbook .hd{border-bottom-color:rgba(217,192,138,.35)}
+.dexbook .hd .k{color:#d9b866}
+.dexbook .hd h1{color:#f1d58e}
+.dexbook .hd .sub{color:#a9b3b9}
+.dexbook .medal .no{color:#8e9aa1}
+.dexbook .medal b{color:#eef0f1}
+.dexbook .medal:not(.got) b{color:#b9c2c7}
+.dexbook .medal:not(.got) .disc{background:#25363f;border:2.5px dashed #3e505a}
+.dexbook .medal:not(.got) .em{filter:brightness(0) invert(1);opacity:.10}
+.dexbook .medal .q{color:#6f8089}
+.dexbook .medal.got .disc{box-shadow:0 0 0 3px #1c2b34,0 0 0 5px color-mix(in srgb,var(--bc) 70%,#fff)}
+.dexbook .medal.mis.got .disc{box-shadow:inset 0 0 0 3px var(--bc)}
