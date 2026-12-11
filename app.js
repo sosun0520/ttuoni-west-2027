@@ -221,7 +221,7 @@ function dayHTML(day) {
 function sumHTML() {
   const S = T.summary; if (!S) return "";
   const n = S.stays.reduce((t, x) => t + x[1], 0), cities = [...new Set(S.stays.map(x => x[0]))];
-  return `<p class="ovtext"><b>${n}박 ${n + 1}일</b> 동안 <b>${S.kmApprox ? "약 " : ""}${S.km}km</b>를 운전해요. ${esc(S.lead || "")}<b>${S.sights.length}곳</b>을 구경하고, <b>${cities.length}개 도시</b>에서 자요.</p><p class="ovstay">${S.stays.map(([c, k]) => `<span>${esc(c)} <b>${k}박</b></span>`).join("")}</p>`;
+  return `<p class="ovtext"><b>${n}박 ${n + 1}일</b> 동안 <b>${S.kmApprox ? "약 " : ""}${S.km}km</b>${S.kmNote ? `(${esc(S.kmNote)})` : ""}를 운전해요. ${esc(S.lead || "")}<b>${S.sights.length}곳</b>을 구경하고, <b>${cities.length}개 도시</b>에서 자요.</p><p class="ovstay">${S.stays.map(([c, k]) => `<span>${esc(c)} <b>${k}박</b></span>`).join("")}</p>`;
 }
 function overviewHTML() {
   const O = T.overview, pr = projector(O.bounds), P = pr.p;
