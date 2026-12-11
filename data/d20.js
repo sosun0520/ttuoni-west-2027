@@ -9,26 +9,26 @@ TRIP.days.d20 = {
     { t: "11:00–11:50", title: "샌타바버라 씨 센터", desc: "Wet Deck 우선 · 터치풀·상어·가오리 관찰 · Wet Deck·어린이 체험은 당일 운영에 따라 달라요", booking: "seacenter" },
     { t: "11:50–12:15", title: "점심", desc: "부두에서 간단히 먹거나 포장 · 오전부터 밀리면 씨 센터 관람을 줄이고 포장" },
     { t: "12:15", title: "샌타바버라 출발", desc: "해설 시간에 맞춰 출발" },
-    { t: "13:20–13:30", place: "santamaria", title: "샌타마리아 휴식", desc: "화장실·멀미 휴식" },
-    { t: "15:00–15:20", place: "esealvc", desc: "선택 · 활동책·배지 문의. 해변 도착 예상이 15:35를 넘으면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
-    { t: "15:20–15:35", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
-    { t: "15:35–16:20", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표", booking: "eseal" },
-    { t: "17:15–17:35", place: "pasorobles", title: "파소로블스 휴식", desc: "물범 해변에서 CA-46 내륙도로로 · Downtown City Park 또는 인근 카페" },
+    { t: "13:50–14:15", place: "pismo", title: "피스모 제왕나비 숲", desc: "1월은 수천 마리 나비가 유칼립투스 가지에 덩어리처럼 매달려 있는 때예요. 해가 들면 날아올라요 · 입장 무료 · 주차 자리가 적어요" },
+    { t: "15:15–15:25", place: "esealvc", desc: "선택 · 활동책·배지 문의. 늦어지면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
+    { t: "15:25–15:40", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
+    { t: "15:40–16:25", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표", booking: "eseal" },
+    { t: "17:20–17:40", place: "pasorobles", title: "파소로블스 휴식", desc: "물범 해변에서 CA-46 내륙도로로 · Downtown City Park 또는 인근 카페" },
     { t: "필요시", place: "kingcity", title: "킹시티", desc: "아이들 컨디션에 따라 선택 휴식" },
-    { t: "19:35 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
+    { t: "19:40 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
   ],
   legs: [
     { from: "la", to: "stearns", mode: "운전", time: "약 2시간 30분", basis: "08:15 → 10:45" },
-    { from: "stearns", to: "santamaria", mode: "운전", time: "약 1시간 5분", basis: "12:15 → 13:20" },
-    { from: "santamaria", to: "esealvc", mode: "운전", time: "약 1시간 30분", basis: "13:30 → 15:00" },
-    { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:20 → 15:35" },
-    { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "16:20 → 17:15 · CA-46" },
-    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:35 → 19:35 · US-101" }
+    { from: "stearns", to: "pismo", mode: "운전", time: "약 1시간 35분", basis: "12:15 → 13:50" },
+    { from: "pismo", to: "esealvc", mode: "운전", time: "약 1시간", basis: "14:15 → 15:15" },
+    { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:25 → 15:40" },
+    { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "16:25 → 17:20 · CA-46" },
+    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:40 → 19:40 · US-101" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CSanta+Maria+CA%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
-  path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.12,-120.60],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CPismo+State+Beach+Monarch+Butterfly+Grove%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
+  path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.05,-120.58],[35.1293,-120.6316],[35.15,-120.63],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],
   sections: [
-    { type: "parking", label: "주차", lots: [{ g: "샌타바버라 스턴스 워프", k: "가까운 곳 · 무료", n: "스턴스 워프 주차장", fee: "처음 90분 무료 · 그 뒤 1시간에 $4", q: "Stearns Wharf Parking, Santa Barbara, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 방문자센터 주차장", fee: "무료", q: "Friends of the Elephant Seal Visitor Center, 250 San Simeon Ave, San Simeon, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 관찰 해변 주차장", fee: "무료", d: "화장실이 없어요", q: "Elephant Seal Vista Point, San Simeon, CA" }, { g: "파소로블스 휴식", k: "가까운 곳 · 무료", n: "시티 파크 주변 거리 주차", fee: "무료", d: "광장 주변 주차 표지판을 보고 세워요", q: "Downtown City Park, Paso Robles, CA" }] },
+    { type: "parking", label: "주차", lots: [{ g: "샌타바버라 스턴스 워프", k: "가까운 곳 · 무료", n: "스턴스 워프 주차장", fee: "처음 90분 무료 · 그 뒤 1시간에 $4", q: "Stearns Wharf Parking, Santa Barbara, CA" }, { g: "피스모 제왕나비 숲", k: "가까운 곳 · 무료", n: "나비 숲 입구 주변 주차", fee: "무료", d: "주차 자리가 적어요. 바로 옆 노스비치 캠핑장 안에는 세울 수 없어요", q: "Pismo State Beach Monarch Butterfly Grove, 400 S Dolliver St, Pismo Beach, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 방문자센터 주차장", fee: "무료", q: "Friends of the Elephant Seal Visitor Center, 250 San Simeon Ave, San Simeon, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 관찰 해변 주차장", fee: "무료", d: "화장실이 없어요", q: "Elephant Seal Vista Point, San Simeon, CA" }, { g: "파소로블스 휴식", k: "가까운 곳 · 무료", n: "시티 파크 주변 거리 주차", fee: "무료", d: "광장 주변 주차 표지판을 보고 세워요", q: "Downtown City Park, Paso Robles, CA" }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "11:50–12:15 · 스턴스 워프", items: [
         { name: "Santa Barbara Shellfish Company", photo: "images/food-shellfish.webp", alt: "Santa Barbara Shellfish Company", rating: "4.5", ratingSrc: "구글",
@@ -37,6 +37,10 @@ TRIP.days.d20 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
+      { n: "피스모 제왕나비 숲", items: [
+        ["볼거리", "제왕나비는 겨울을 나려고 수천 km를 날아와요. 11월부터 2월까지 이 숲 유칼립투스 가지에 수천 마리가 모여 매달려 있어요."],
+        ["아이와", "날개를 접고 붙어 있으면 갈색 마른 잎처럼 보여요. 나뭇가지에서 잎 덩어리를 찾아보면 그게 나비예요. 햇볕이 따뜻해지면 주황색 날개를 펴고 날아올라요."],
+        ["동선", "숲 입구에서 나무 사이로 짧게 걸어 들어가요. 표지판 QR로 해설 영상을 볼 수 있어요."] ] },
       { n: "코끼리물범 해변", items: [
         ["볼거리", "수컷은 코가 코끼리 코처럼 늘어져 있고 몸무게가 2톤 가까이 돼요. 1월에는 새끼를 낳는 때라 아기 물범이 많아요."],
         ["아이와", "물범이 모래를 등에 끼얹는 모습을 찾아봐요. 햇볕을 가리고 몸을 식히는 거예요. 물속에서는 1시간 넘게 숨을 참을 수 있어요."] ] },
@@ -46,8 +50,8 @@ TRIP.days.d20 = {
         ["연결", "오후에 볼 코끼리물범과 비교할 수 있게 바다사자·물범 이야기를 미리 해 두면 좋아요."] ] }
     ] },
     { type: "map", label: "지도",
-      links: [["방문자센터 생략 · 관찰 해변으로 길찾기", "https://www.google.com/maps/dir/?api=1&origin=Santa+Maria+CA&destination=Elephant+Seal+Vista+Point+San+Simeon+CA&travelmode=driving"], ["방문자센터·해변 위치", "https://elephantseal.org/locations/"]],
-      original: { src: "images/d20-map-original.webp", alt: "LA → 스턴스 워프 → 샌타마리아 → 방문자센터 → 관찰 해변 → 파소로블스 → 몬터레이" } },
+      links: [["방문자센터 생략 · 관찰 해변으로 길찾기", "https://www.google.com/maps/dir/?api=1&origin=Pismo+State+Beach+Monarch+Butterfly+Groveorigin=Santa+Maria+CA&destination=Elephant+Seal+Vista+Pointdestination=Elephant+Seal+Vista+Point+San+Simeon+CA&travelmode=driving"], ["방문자센터·해변 위치", "https://elephantseal.org/locations/"]],
+      original: { src: "images/d20-map-original.webp", alt: "LA → 스턴스 워프 → 피스모 나비 숲 → 방문자센터 → 관찰 해변 → 파소로블스 → 몬터레이" } },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
         ["관찰", "쌍안경이 있으면 코끼리물범 얼굴까지 보여요."],

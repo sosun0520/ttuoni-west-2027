@@ -47,6 +47,7 @@ TRIP.places = {
   griffith:  { name: "그리피스 천문대", en: "Griffith Observatory", ll: [34.1184, -118.3004], side: "s" },
   // 해안
   stearns:   { name: "스턴스 워프", en: "Stearns Wharf", ll: [34.4100, -119.6857], side: "e" },
+  pismo:{ name: "피스모 제왕나비 숲", en: "Pismo State Beach Monarch Butterfly Grove", ll: [35.1293, -120.6316], side: "w" },
   santamaria:{ name: "샌타마리아", en: "Santa Maria", ll: [34.9530, -120.4357], side: "e" },
   esealvc:   { name: "코끼리물범 방문자센터", en: "Friends of the Elephant Seal VC", ll: [35.6440, -121.1900], side: "e" },
   esealbeach:{ name: "코끼리물범 해변", en: "Elephant Seal Vista Point", ll: [35.6627, -121.2575], side: "w" },
