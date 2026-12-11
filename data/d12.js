@@ -18,14 +18,14 @@ TRIP.days.d12 = {
           { t: "12:30", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
           { t: "14:30 또는 16:10", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
           { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" },
-          { t: "18:45–20:00", title: "저녁 · Wool Growers", desc: "바스크식 가정 요리 · 저녁 영업이 20:00까지라 늦어도 19:00 전에 도착 · 전화로 예약" }
+          { t: "18:45–20:00", title: "저녁 식사", desc: "베이커즈필드" }
         ],
         legs: [
           { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
           { from: "henrycowell", to: "felton", mode: "운전", time: "약 10분", basis: "11:30 → 11:45" },
           { from: "felton", to: "bakersfield", mode: "운전", time: "약 4시간 55분", basis: "12:30 → 18:00–18:30 · 휴식 포함 · 로스바뇨스나 케틀먼 시티에서 한 번 쉬기" }
         ],
-        facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"], ["저녁", "18:45 Wool Growers"]],
+        facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"], ["저녁", "18:45 베이커즈필드"]],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Burlingame%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA%7CKettleman%20City%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
         path: [[37.5779,-122.3481],[37.45,-122.26],[37.33,-122.05],[37.24,-121.98],[37.10,-122.00],[37.04,-122.0631],[37.0518,-122.0731],[36.98,-122.03],[36.97,-121.95],[36.92,-121.77],[36.99,-121.57],[37.07,-121.21],[37.0583,-120.8499],[36.93,-120.70],[36.50,-120.42],[36.14,-120.18],[35.62,-119.70],[35.40,-119.47],[35.3733,-119.0187]] },
       { id: "B", label: "기차 타기", name: "레드우드 기차 타기", sub: "역에서 표 구매", when: "빈자리가 있고 아이들이 괜찮을 때", color: "#2f6db5",
@@ -63,6 +63,13 @@ TRIP.days.d12 = {
         { name: "Wool Growers", rating: "4.6", ratingSrc: "구글",
           meta: "베이커즈필드 · 620 E 19th St · 바스크 요리 · 화–토 저녁 17:00–20:00, 일·월 휴무 · 예약 (661) 327-9584", desc: ["수프·샐러드·빵·콩·스파게티 등이 큰 접시로 함께 나오고 주요리를 하나씩 골라요", "옥스테일 수프, 마늘 프라이드치킨, 양갈비, 스테이크"],
           menu: "https://woolgrowers.net", map: "https://www.google.com/maps/dir/?api=1&destination=Wool%20Growers%20Restaurant%20620%20E%2019th%20St%20Bakersfield%20CA" }
+      ], alt: [
+        { name: "Moo Creamery", rating: "4.2", ratingSrc: "트립어드바이저",
+          meta: "베이커즈필드 · 4885 Truxtun Ave · 미국식 · 화요일 07:00–22:00 · 아기 의자 있음", desc: ["수제 버거, 맥앤치즈, 직접 만든 아이스크림"],
+          menu: "https://www.tripadvisor.com/Restaurant_Review-g32060-d1764327", map: "https://www.google.com/maps/dir/?api=1&destination=Moo%20Creamery%204885%20Truxtun%20Ave%20Bakersfield%20CA" },
+        { name: "Kalbi King Korean BBQ & Sushi", rating: "4.6", ratingSrc: "오픈테이블",
+          meta: "베이커즈필드 · 7800 McNair Ln · 한식 고기구이·초밥 · 화요일 저녁 16:00–21:30", desc: ["직접 손질한 고기를 굽는 한식 바비큐, 2인 세트"],
+          menu: "https://www.opentable.com/r/kalbi-king-korean-bbq-and-sushi-bakersfield", map: "https://www.google.com/maps/dir/?api=1&destination=Kalbi%20King%20Korean%20BBQ%207800%20McNair%20Ln%20Bakersfield%20CA" }
       ] }
     ] },
     { type: "map", label: "지도",
