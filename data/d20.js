@@ -13,9 +13,9 @@ TRIP.days.d20 = {
     { t: "15:15–15:25", place: "esealvc", desc: "선택 · 활동책·배지 문의. 늦어지면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
     { t: "15:25–15:40", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
     { t: "15:40–16:25", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표", booking: "eseal" },
-    { t: "17:20–17:40", place: "pasorobles", title: "파소로블스 휴식", desc: "물범 해변에서 CA-46 내륙도로로 · Downtown City Park 또는 인근 카페" },
+    { t: "17:20–17:30", place: "pasorobles", title: "파소로블스 휴식", desc: "화장실과 주유만 하고 바로 출발해요 · 해가 17:20쯤 져서 공원은 들르지 않아요" },
     { t: "필요시", place: "kingcity", title: "킹시티", desc: "아이들 컨디션에 따라 선택 휴식" },
-    { t: "19:40 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
+    { t: "19:30 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
   ],
   legs: [
     { from: "la", to: "stearns", mode: "운전", time: "약 2시간 30분", basis: "08:15 → 10:45" },
@@ -23,7 +23,7 @@ TRIP.days.d20 = {
     { from: "pismo", to: "esealvc", mode: "운전", time: "약 1시간", basis: "14:15 → 15:15" },
     { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:25 → 15:40" },
     { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "16:25 → 17:20 · CA-46" },
-    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:40 → 19:40 · US-101" }
+    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:30 → 19:30 · US-101" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CPismo+State+Beach+Monarch+Butterfly+Grove%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
   path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.05,-120.58],[35.1293,-120.6316],[35.15,-120.63],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],
@@ -58,6 +58,7 @@ TRIP.days.d20 = {
         ["옷", "바닷가 바람이 차요. 겉옷과 모자를 챙겨요."],
         ["차", "긴 해안 운전이라 멀미약과 간식을 챙겨요."] ] },
       { n: "주의", items: [
+        ["밤길", "몬터레이까지는 해안 1번 도로(빅서) 말고 101번 도로로 가요. 1번 도로는 밤에 어둡고 굽은 절벽길이에요."],
         ["코끼리물범", "관찰 데크와 울타리 밖에서만 봐요. 해변으로 내려가거나 가까이 가면 안 돼요."] ] } ], text: [],
       roads: { routes: [{ hw: ["US-101", "CA-1", "CA-46"] }] },
       links: [["도로 상태 · US-101·CA-1·46", "https://roads.dot.ca.gov/roadscell.php?roadnumber=101+1+46"], ["씨 센터 운영·요금", "https://www.sbnature.org/visit/hours"], ["어린이 활동", "https://elephantseal.org/kids-zone/"], ["코끼리물범 실시간 웹캠", "https://elephantseal.org/live-view/"]] },
