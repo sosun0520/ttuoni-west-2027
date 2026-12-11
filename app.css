@@ -495,3 +495,21 @@ body.canback .arrow{width:34px}body.canback .datebtn{font-size:16px}body.canback
 .lots .lk.free{background:light-dark(#e3f3e9,#173825);color:var(--green)}
 .lots li.none b{font-weight:600;color:var(--mut)}
 @media print{.lots li.lg{padding:3px 0 0;font-size:11px}.lots .lk{font-size:9px;padding:1px 4px;margin:0 4px 0 0}}
+/* 왼쪽 위 메뉴: 날짜 고르기 + 티켓 (2026-12-11) */
+.menubtn{flex:none;width:44px;height:44px;border-radius:12px;border:.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.menubtn svg{width:20px;height:20px}
+.row1 .ticketbtn{padding:0 14px}
+.row1 .dategroup{flex:1}
+span.datebtn{cursor:default}
+.sheet.menu .panel{left:0;right:auto;top:0;bottom:0;width:min(86vw,360px);max-height:none;border-radius:0 20px 20px 0;padding:calc(10px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.sheet.menu.open .panel{animation:menuin .18s ease-out}
+@keyframes menuin{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet.menu.open .panel{animation:none}}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 10px}.mhead b{font-size:17px}
+.mclose{width:40px;height:40px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer}.mclose svg{width:18px;height:18px}
+.sheet.menu a{display:grid;grid-template-columns:3.2em 1.6em minmax(0,1fr);align-items:center;min-height:46px;padding:6px 10px;font-size:15px;border-radius:12px}
+.sheet.menu a.mtop,.sheet.menu .mlinks a{display:flex;font-weight:700;background:var(--band)}
+.sheet.menu .mv{line-height:1.35}.sheet.menu .mv .badge{height:19px;font-size:11px;padding:0 7px;margin-left:6px;vertical-align:1px}
+.mdays{overflow:auto;flex:1;min-height:0}
+.mlinks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mlinks a{justify-content:center}
+body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
