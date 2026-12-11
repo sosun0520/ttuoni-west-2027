@@ -133,7 +133,7 @@ function mapSec(day, s, active) {
 const food = f => `<article class="food${f.photo ? "" : " nophoto"}">${f.photo ? img(f.photo, f.alt) : ""}<div><h4>${esc(f.name)}</h4>${f.rating ? `<p class="rate"><span class="st">★</span> ${esc(f.rating)}<span class="src">${esc(f.ratingSrc)}</span></p>` : ""}${f.meta ? `<p class="meta">${esc(f.meta)}</p>` : ""}${f.desc ? `<p class="d">${f.desc.map(esc).join("<br>")}</p>` : ""}<div class="flinks">${f.kids ? `<a href="${esc(f.kids)}" target="_blank" rel="noopener">키즈 메뉴 ↗</a>` : ""}${f.menu ? `<a href="${esc(f.menu)}" target="_blank" rel="noopener">${esc(f.menuLabel || "메뉴판")} ↗</a>` : ""}${f.map ? `<a href="${esc(f.map)}" target="_blank" rel="noopener">길찾기 ↗</a>` : ""}</div></div></article>`;
 const MEAL_ORDER = ["아침", "점심", "저녁"];
 /* A3 한 장에 맞추기 위한 날짜별 인쇄 배율 */
-const PZ = { d12: 0.40, d14: 0.83, d15: 0.84, d16: 0.83, d17: 0.49, d18: 0.46, d21: 0.95, d22: 0.85, d23: 0.74, d24: 0.74 };
+const PZ = { d12: 0.40, d13: 0.88, d14: 0.83, d15: 0.84, d16: 0.83, d17: 0.49, d18: 0.46, d21: 0.95, d22: 0.85, d23: 0.74, d24: 0.74 };
 const roadsOf = d => d?.sections.find(x => x.roads)?.roads;
 function nextRoads(day, active) {
   if (!roadsOf(day) && !day.sections.some(x => x.type === "prep")) return "";
@@ -199,7 +199,7 @@ function sectionHTML(day, s, active) {
 function dayHTML(day) {
   const active = day.choice ? (store.get("route-" + day.id) || day.choice.options[0].id) : "x";
   const idx = T.calendar.findIndex(c => c[0] === day.id), prev = T.calendar[idx - 1], next = T.calendar[idx + 1];
-  const secs = day.sections.filter(x => x.type !== "cost").filter(x => !(x.type === "prep" && !(x.text || []).length && !x.list && !(x.links || []).filter(l => !isRoadLink(l)).length)).sort((x, y) => SECTION_ORDER.indexOf(x.type) - SECTION_ORDER.indexOf(y.type));
+  const secs = day.sections.filter(x => x.type !== "cost").filter(x => !(x.type === "prep" && !(x.text || []).length && !x.list && !(x.cards || []).length && !(x.links || []).filter(l => !isRoadLink(l)).length)).sort((x, y) => SECTION_ORDER.indexOf(x.type) - SECTION_ORDER.indexOf(y.type));
   const roads = roadsSec(day, active);
   const order = [...(roads ? ["도로"] : []), "일정", ...secs.map(s => s.label)];
   const main = [roads, scheduleSec(day, active)];

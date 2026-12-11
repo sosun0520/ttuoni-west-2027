@@ -54,7 +54,8 @@ TRIP.days.d15 = {
         ["차", "파럼프에서 기름을 가득 채워요."],
         ["배지", "애시 메도스와 데스밸리 활동지를 챙겨요."] ] },
       { n: "주의", items: [
-        ["휴대폰", "데스밸리 안은 휴대폰이 거의 안 터져요. 구글 지도에서 데스밸리 지역을 오프라인 지도로 미리 받아 둬요."] ] } ], text: ["출발 전 CA-190 및 공원 도로 상태 확인."],
+        ["도로", "출발 전 CA-190과 공원 도로 상태를 확인해요."],
+        ["휴대폰", "데스밸리 안은 휴대폰이 거의 안 터져요. 구글 지도에서 데스밸리 지역을 오프라인 지도로 미리 받아 둬요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-127", "CA-190"] }], park: "데스밸리 공원 안" },
       links: [["도로 상태 · CA-127·190", "https://roads.dot.ca.gov/roadscell.php?roadnumber=127+190"], ["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },
     { type: "photos", label: "사진", items: [

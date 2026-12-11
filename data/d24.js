@@ -56,9 +56,10 @@ TRIP.days.d24 = {
     ] },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
+        ["활동지", "한국에서 서빈이 5–8세용 공식 활동지를 내려받아 출력해요. 2쪽은 가고 싶은 국립공원 고르기·경로 그리기, 4쪽은 발클루사호의 세 항로 잇기, 5쪽은 내 배 이름과 뱃머리 장식 그리기예요. 관찰 칸은 현장에서 채워요."],
         ["크루즈", "배 위는 바닷바람이 아주 차요. 두꺼운 겉옷과 모자를 챙겨요."],
         ["배지", "해양역사공원 활동지를 챙겨요."],
-        ["귀국 준비", "저녁에 짐을 싸야 해서 아침에 여권과 항공권을 한곳에 모아 둬요."] ] } ], text: ["한국에서 서빈이 5–8세용 공식 활동지를 내려받아 출력해요. 책자 2쪽은 가고 싶은 국립공원 선택·경로 그리기, 4쪽은 발클루사호의 세 항로 잇기, 5쪽은 내 배 이름과 선수상 디자인이에요. 관찰 전에는 관찰 칸을 비워 둬요."],
+        ["귀국 준비", "저녁에 짐을 싸야 해서 아침에 여권과 항공권을 한곳에 모아 둬요."] ] } ], text: [],
       links: [["활동지 다운로드", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"], ["주니어 레인저 공식 안내", "https://www.nps.gov/safr/learn/kidsyouth/junior-ranger.htm"]] },
     { type: "cost", label: "예상 비용", text: ["익스플로라토리움·크루즈는 엄마·아빠·서빈 C3 CityPASS, 온이는 두 곳 모두 무료예요. 주차·식비 별도.", "C3 CityPASS 예상 합계 $273.85(성인 2 $163.90 + 어린이 1 $64.95 + 구매 수수료 $6.00 + 온이 1/23 아카데미 개별권 $39.00). 기존 Go City 예상 $346보다 $72.15 적고, KKday 쿠폰을 쓰면 더 줄어요.", "익스플로라토리움과 크루즈는 패스 구매 후 날짜·시간 예약이 필요해요."],
       links: [["C3 CityPASS 공식", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]] },

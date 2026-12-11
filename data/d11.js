@@ -15,10 +15,13 @@ TRIP.days.d11 = {
     { type: "parking", label: "주차", text: ["숙소 주차 이용. 업무 방문지 주차는 예약 안내 확인."] },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
+        ["카시트", "다음 날 쓸 카시트를 미리 차에 달아 둬요."],
         ["다음 날 차", "물, 간식, 멀미약, 휴지, 비닐봉지를 차에 둘 작은 가방 하나에 모아요."],
         ["헨리 코웰", "집에서 끝낸 주니어 레인저 책자를 챙겨요."] ] },
       { n: "주의", items: [
-        ["시차", "오후에 많이 졸려요. 낮잠은 짧게 자야 밤에 잘 자요."] ] } ], text: ["숙소 휴식이 기본 일정", "다음 날 입장권과 카시트 준비", "업무 방문 주소와 주차는 출발 전 확인"] },
+        ["일정", "이날은 숙소에서 쉬는 게 기본이에요."],
+        ["업무 방문", "방문 주소와 주차는 출발 전에 확인해요."],
+        ["시차", "오후에 많이 졸려요. 낮잠은 짧게 자야 밤에 잘 자요."] ] } ], text: [] },
     { type: "photos", label: "사진", items: [
       { src: "images/p-burlave.webp", cap: "벌링게임 애비뉴", info: "https://en.wikipedia.org/wiki/Burlingame,_California", url: "https://commons.wikimedia.org/wiki/File:Burlingame_Avenue,_Burlingame,_California,_September_2002.jpg" },
       { src: "images/d11-washpark.webp", cap: "워싱턴 파크", info: "https://www.google.com/maps/search/?api=1&query=Washington+Park%2C+Burlingame" }

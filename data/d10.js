@@ -19,7 +19,8 @@ TRIP.days.d10 = {
         ["아이들", "여벌 옷, 물티슈, 간식, 멀미약을 기내 가방에 넣어요."],
         ["옷", "1월 샌프란시스코 저녁은 쌀쌀해요. 겉옷을 캐리어가 아닌 기내 가방에 넣어요."] ] },
       { n: "주의", items: [
-        ["입국", "과일·고기·씨앗 같은 농산물은 가져갈 수 없어요. 기내에서 받은 과일도 내리기 전에 먹거나 버려요."] ] } ], text: ["여권·렌터카 예약서·카시트 준비", "멀미 봉투·여벌 옷·물·간식 챙기기", "입국 지연 시 저녁과 휴식 시간 조정"] },
+        ["입국 지연", "입국이 늦어지면 저녁과 휴식 시간을 줄여요."],
+        ["입국", "과일·고기·씨앗 같은 농산물은 가져갈 수 없어요. 기내에서 받은 과일도 내리기 전에 먹거나 버려요."] ] } ], text: [] },
     { type: "photos", label: "사진", items: [
       { src: "images/p-sfoint.webp", cap: "SFO 국제선 터미널", info: "https://en.wikipedia.org/wiki/San_Francisco_International_Airport", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_International_Airport_-_April_2018_(0337).jpg" },
       { src: "images/p-airtrain.webp", cap: "SFO AirTrain", info: "https://en.wikipedia.org/wiki/AirTrain_(San_Francisco_International_Airport)", url: "https://commons.wikimedia.org/wiki/File:AirTrain_nearing_West_Field_Road_station,_July_2018.JPG" },

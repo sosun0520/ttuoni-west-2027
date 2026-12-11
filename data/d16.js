@@ -49,7 +49,7 @@ TRIP.days.d16 = {
         ["배지", "주니어 레인저 활동지를 끝내 두고 방문자센터에 가져가요."] ] },
       { n: "주의", items: [
         ["도로", "아티스트 드라이브는 비 피해로 닫힌 적이 있어요. 그날 공원 안내에서 열렸는지 봐요."],
-        ["물", "걷는 동안 물을 자주 마셔요. 건조해서 목마른 걸 잘 못 느껴요."] ] } ], text: ["물과 간식, 선크림, 바람막이 준비."],
+        ["물", "걷는 동안 물을 자주 마셔요. 건조해서 목마른 걸 잘 못 느껴요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-190"] }], park: "데스밸리 공원 안" },
       links: [["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },
     { type: "photos", label: "사진", items: [

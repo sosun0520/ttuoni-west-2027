@@ -55,7 +55,9 @@ TRIP.days.d21 = {
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
         ["카멜 비치", "모래놀이를 하면 옷이 젖어요. 수건과 여벌 옷을 차에 둬요."],
-        ["옷", "바닷가 오후는 쌀쌀해요. 겉옷을 챙겨요."] ] } ], text: ["차 안에 짐이나 귀중품이 보이지 않도록 관리."],
+        ["옷", "바닷가 오후는 쌀쌀해요. 겉옷을 챙겨요."] ] },
+      { n: "주의", items: [
+        ["차 안", "짐이나 귀중품이 밖에서 보이지 않게 해요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-1", "CA-156", "US-101"] }] },
       links: [["도로 상태 · CA-1·156·US-101", "https://roads.dot.ca.gov/roadscell.php?roadnumber=1+156+101"], ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"]] },
     { type: "photos", label: "사진", items: [
