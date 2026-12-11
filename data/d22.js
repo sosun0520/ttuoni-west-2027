@@ -10,11 +10,10 @@ TRIP.days.d22 = {
     { t: "13:10–13:40", place: "stanford", desc: "메인 쿼드와 메모리얼 교회를 걷고 후버 타워를 밖에서 봐요 · 후버 타워 전망대는 1월 25일까지 닫혀 있어 올라갈 수 없어요" },
     { t: "13:45–14:00", place: "paloalto", desc: "학교·주택가·생활권을 차로 짧게 둘러봐요" },
     { t: "14:00–15:10", title: "피츠제럴드 이동", desc: "운전·주차 예상" },
-    { t: "15:10–16:15", place: "fitzgerald", desc: "사이프러스 숲 산책·물이 빠지며 드러난 조간대 관찰 · 08:00–17:00 운영 · 저조 16:51(약 −0.48m) · 겨울 오후에 드는 큰 썰물이라 바위 웅덩이가 넓게 드러나 불가사리·말미잘·게를 보기 좋아요 · 16:15 출발 · 파도가 높거나 아이들이 피곤하면 생략하고 서퍼스 비치로" },
-    { t: "16:15–16:35", title: "서퍼스 비치 이동", desc: "주차·간식" },
-    { t: "16:35–17:25", place: "surfers", desc: "해안 산책·가족사진·17:23 전후 일몰 · 강풍·폭우 시 생략" },
-    { t: "17:25–17:50", title: "필러 포인트 항구 이동", desc: "예상 이동시간" },
-    { t: "17:50–18:50", place: "pillarpoint", title: "항구 해산물 저녁", desc: "식사 후 숙소 복귀" }
+    { t: "15:10–16:45", place: "fitzgerald", desc: "사이프러스 숲 산책·물이 빠지며 드러난 조간대 관찰 · 저조 16:51(약 −0.48m) · 겨울 오후에 드는 큰 썰물이라 바위 웅덩이가 넓게 드러나 불가사리·말미잘·게를 보기 좋아요 · 겨울에는 17:00에 문을 닫아서 16:45에 주차장으로 걸어 나와요" },
+    { t: "16:50–17:00", title: "필러 포인트 항구 이동", desc: "차로 약 10분" },
+    { t: "17:00–17:30", place: "pillarpoint", title: "항구 산책·일몰", desc: "방파제 쪽에서 17:23 전후 바다 위로 지는 해를 봐요 · 바람이 세면 차 안이나 식당에서 봐요" },
+    { t: "17:30–18:30", place: "pillarpoint", title: "항구 해산물 저녁", desc: "식사 후 숙소 복귀" }
   ],
   legs: [
     { from: "losaltos", to: "losaltosdt", mode: "운전", time: "가까움" },
@@ -22,23 +21,22 @@ TRIP.days.d22 = {
     { from: "google", to: "stanford", mode: "운전", time: "약 20분", basis: "12:50 → 13:10" },
     { from: "stanford", to: "paloalto", mode: "운전", time: "약 5분", basis: "13:40 → 13:45" },
     { from: "paloalto", to: "fitzgerald", mode: "운전", time: "약 1시간 10분", basis: "14:00 → 15:10 · 주차 포함" },
-    { from: "fitzgerald", to: "surfers", mode: "운전", time: "약 20분", basis: "16:15 → 16:35" },
-    { from: "surfers", to: "pillarpoint", mode: "운전", time: "약 25분", basis: "17:25 → 17:50" }
+    { from: "fitzgerald", to: "pillarpoint", mode: "운전", time: "약 10분", basis: "16:50 → 17:00" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Altos+CA&destination=Pillar+Point+Harbor+CA&waypoints=Downtown+Los+Altos%7CGoogle+Visitor+Experience+Mountain+View%7CStanford+Main+Quad%7CPalo+Alto+CA%7CFitzgerald+Marine+Reserve%7CSurfers+Beach+El+Granada&travelmode=driving",
-  path: [[37.3685,-122.0976],[37.3794,-122.1141],[37.39,-122.09],[37.4114,-122.0772],[37.43,-122.11],[37.4274,-122.1697],[37.4419,-122.1430],[37.43,-122.20],[37.47,-122.28],[37.53,-122.34],[37.50,-122.40],[37.47,-122.43],[37.50,-122.48],[37.5226,-122.5153],[37.50,-122.48],[37.4941,-122.4703],[37.5020,-122.4820]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Altos+CA&destination=Pillar+Point+Harbor+CA&waypoints=Downtown+Los+Altos%7CGoogle+Visitor+Experience+Mountain+View%7CStanford+Main+Quad%7CPalo+Alto+CA%7CFitzgerald+Marine+Reserve&travelmode=driving",
+  path: [[37.3685,-122.0976],[37.3794,-122.1141],[37.39,-122.09],[37.4114,-122.0772],[37.43,-122.11],[37.4274,-122.1697],[37.4419,-122.1430],[37.43,-122.20],[37.47,-122.28],[37.53,-122.34],[37.50,-122.40],[37.47,-122.43],[37.50,-122.48],[37.5226,-122.5153],[37.51,-122.50],[37.5020,-122.4820]],
   sections: [
-    { type: "parking", label: "주차", lots: [{ g: "구글 방문자센터", k: "가까운 곳 · 무료", n: "Shoreline Lot C", fee: "무료", d: "꽉 차면 Alta Garage도 무료", q: "Shoreline Amphitheatre Parking Lot C, Mountain View, CA" }, { g: "스탠퍼드 대학교", k: "가까운 곳", n: "오벌 주변 방문자 주차", fee: "시간당 약 $4.46", d: "ParkMobile 앱이나 전화로 주차 구역 번호를 넣고 결제해요", q: "The Oval, Stanford, CA" }, { g: "피츠제럴드 해양보호구역", k: "가까운 곳 · 무료", n: "피츠제럴드 방문자 주차장", fee: "무료", q: "Fitzgerald Marine Reserve, 200 Nevada Ave, Moss Beach, CA" }, { g: "하프문 베이", k: "가까운 곳 · 무료", n: "서퍼스 비치 주차", fee: "무료", d: "현장 주차 표지판을 보고 세워요", q: "Surfer's Beach, Half Moon Bay, CA" }, { g: "하프문 베이", k: "가까운 곳 · 무료", n: "필러 포인트 항구 주차장", fee: "무료", q: "Pillar Point Harbor Parking, Half Moon Bay, CA" }] },
+    { type: "parking", label: "주차", lots: [{ g: "구글 방문자센터", k: "가까운 곳 · 무료", n: "Shoreline Lot C", fee: "무료", d: "꽉 차면 Alta Garage도 무료", q: "Shoreline Amphitheatre Parking Lot C, Mountain View, CA" }, { g: "스탠퍼드 대학교", k: "가까운 곳", n: "오벌 주변 방문자 주차", fee: "시간당 약 $4.46", d: "ParkMobile 앱이나 전화로 주차 구역 번호를 넣고 결제해요", q: "The Oval, Stanford, CA" }, { g: "피츠제럴드 해양보호구역", k: "가까운 곳 · 무료", n: "피츠제럴드 방문자 주차장", fee: "무료", q: "Fitzgerald Marine Reserve, 200 Nevada Ave, Moss Beach, CA" }, { g: "하프문 베이", k: "가까운 곳 · 무료", n: "필러 포인트 항구 주차장", fee: "무료", q: "Pillar Point Harbor Parking, Half Moon Bay, CA" }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "11:20–12:50 · 구글 방문자센터", items: [
         { name: "Google Café", photo: "images/food-googlecafe.webp", alt: "구글 스토어·카페 입구의 바람개비 조형물", rating: "4.3", ratingSrc: "구글", meta: "구글 방문자센터 안 · 2000 N Shoreline Blvd · 금요일 09:00–18:00", desc: ["메뉴가 자주 바뀌어요"], menu: "https://visit.withgoogle.com/plan-your-visit/", map: "https://www.google.com/maps/dir/?api=1&destination=Google+Visitor+Experience%2C+2000+N+Shoreline+Blvd%2C+Mountain+View%2C+CA" }
       ] },
-      { tag: "저녁", detail: "17:50 · 필러 포인트 항구", items: [
+      { tag: "저녁", detail: "17:30 · 필러 포인트 항구", items: [
         { name: "Barbara’s Fishtrap", photo: "images/food-fishtrap.webp", alt: "Barbara’s Fishtrap 피시앤칩스", rating: "4.5", ratingSrc: "구글", meta: "필러 포인트 항구 · 281 Capistrano Rd · 해산물 · 금요일 11:00–15:00, 16:00–21:00", desc: ["클램 차우더(빵 그릇 $13.95), 피시앤칩스 $19.95"], menu: "https://www.barbarasfishtrap.com/menu", map: "https://www.google.com/maps/dir/?api=1&destination=Barbara%27s+Fishtrap+Princeton" }
       ] }
     ] },
     { type: "map", label: "지도",
-      original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 팔로알토 → 피츠제럴드 → 서퍼스 비치 → 필러 포인트 항구" } },
+      original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 팔로알토 → 스탠퍼드 → 팔로알토 → 피츠제럴드 → 필러 포인트 항구" } },
     { type: "guide", label: "관람 안내", cards: [
       { n: "구글 방문자센터", items: [
         ["볼거리", "구글 본사 옆에 있는 방문자센터예요. 지붕이 용 비늘 같은 태양광 패널로 덮여 있어요."],
