@@ -6,7 +6,7 @@
    LAYOUT  402px 세로 한 열. 넓은 화면은 일정|지도 두 열, A3 가로 인쇄는 A안|B안|지도 세 열. */
 :root{color-scheme:light dark;
   --bg:light-dark(#f8f7f5,#15130f);--card:light-dark(#fff,#201d18);--ink:light-dark(#1b2a33,#f1ece4);
-  --mut:light-dark(#5f6b72,#aaa298);--line:light-dark(#d9d6d0,#36312a);--band:light-dark(#eeedea,#0c0b09);
+  --mut:light-dark(#5f6b72,#aaa298);--line:light-dark(#d9d6d0,#36312a);--hair:light-dark(#e4e1dc,#2e2a24);--band:light-dark(#eeedea,#0c0b09);
   --red:light-dark(#c42a2f,#ff6b6b);--green:light-dark(#17703f,#5fd08f);--greenbg:light-dark(#e3f3e9,#173825);
   --yel:light-dark(#f6cc3c,#e9bd2a);--blue:light-dark(#2459c4,#7ea5ff);--bluebg:light-dark(#e6eeff,#1b2746);
   --amb:light-dark(#9a5a00,#ffb85c);--ambbg:light-dark(#fff3df,#3a2a12);
@@ -22,8 +22,8 @@ button{font:inherit;color:inherit}
 
 /* 날짜 구분 띠와 날짜 머리 */
 .day{position:relative;background:var(--bg)}
-.day-gap{height:44px;background:var(--band);border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);margin-bottom:10px}
-.daybar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:.5px solid var(--line);padding-top:env(safe-area-inset-top)}
+.day-gap{height:44px;background:var(--band);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:10px}
+.daybar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top)}
 .row1{display:flex;align-items:center;gap:8px;padding:6px 10px 4px}
 .dategroup{flex:1;min-width:0;display:flex;align-items:center;gap:0;height:44px;border:.5px solid var(--line);background:var(--card);border-radius:22px;overflow:hidden}
 .arrow{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;border-radius:22px}
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .plan.single{border-left-color:light-dark(#b9b5ae,#5a5650)}
 .plan h3.plan-h{display:none;margin:0 0 6px;font-size:17px}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:6.7em minmax(0,1fr);gap:0 10px;padding:11px 0 11px 10px;border-bottom:.5px solid var(--line);scroll-margin-top:110px}
+.tl li{display:grid;grid-template-columns:6.7em minmax(0,1fr);gap:0 10px;padding:11px 0 11px 10px;border-bottom:1px solid var(--hair);scroll-margin-top:110px}
 .tl li:last-child{border-bottom:0}
 .tm{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px;padding-top:1px}
 .tm small{display:block;font-weight:500;font-size:12.5px;color:var(--mut)}
@@ -107,7 +107,7 @@ button{font:inherit;color:inherit}
 .svg-ter{paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:3px;stroke-linejoin:round}
 .svg-num{font:800 11px/1 "Pretendard Variable",Pretendard,-apple-system,sans-serif;fill:#fff}
 .legs{list-style:none;margin:0;padding:0 14px 6px}
-.legs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:.5px solid var(--line);font-size:14.5px}
+.legs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--hair);font-size:14.5px}
 .legs li:first-child{border-top:0}
 .legs .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
 .legs .t{font-weight:700}.legs small{display:block;color:var(--mut);font-size:12.5px}
@@ -138,7 +138,7 @@ details.orig p{margin:0;padding:8px 14px 12px;font-size:13px;color:var(--mut)}
 
 .txt p{margin:0 0 8px;font-size:15.5px}
 .lots{list-style:none;margin:0 0 10px;padding:0}
-.lots li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--line)}
+.lots li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
 .lots li:last-child{border-bottom:0}
 .lots li[hidden]{display:none}
 .lots .lt{flex:1;min-width:0}
@@ -175,7 +175,7 @@ details.orig p{margin:0;padding:8px 14px 12px;font-size:13px;color:var(--mut)}
 /* 티켓 화면 */
 .ticket{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none;padding-bottom:env(safe-area-inset-bottom)}
 .ticket.open{display:block}
-.tk-top{position:sticky;top:0;background:var(--bg);border-bottom:.5px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;align-items:center;gap:8px}
+.tk-top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--hair);padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;align-items:center;gap:8px}
 .tk-top a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:12px;border:.5px solid var(--line);font-weight:700;background:var(--card)}
 .tk-body{padding:18px 16px 40px;max-width:720px;margin:0 auto}
 .tk-body h1{font-size:30px;margin:0;line-height:1.15}
@@ -240,7 +240,7 @@ a.badge{text-decoration:none}
 .rb-route+.rb-route{margin-top:8px}
 .rb-lbl{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:1px 7px;margin-bottom:4px}
 .roadbox ul{list-style:none;margin:0;padding:0}
-.roadbox li{display:grid;grid-template-columns:10px 5.6em minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;font-size:14px;line-height:1.45;border-top:.5px solid var(--line)}
+.roadbox li{display:grid;grid-template-columns:10px 5.6em minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;font-size:14px;line-height:1.45;border-top:1px solid var(--hair)}
 .roadbox li:first-child{border-top:0}
 .roadbox li i{width:8px;height:8px;border-radius:50%;background:var(--line);margin-top:calc(.725em - 4px)}
 .roadbox li.ok i{background:var(--green)}.roadbox li.warn i{background:var(--A)}
@@ -343,7 +343,7 @@ a.badge{text-decoration:none}
 .tsum a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:14px;background:var(--card);border:.5px solid var(--line);font-size:13px;color:var(--mut);font-weight:600}
 .tsum a b{font-size:22px;color:var(--ink);line-height:1.1}
 .tsum a.warn{background:light-dark(#fbe9dd,#3a2518);border-color:transparent;color:light-dark(#c8612a,#f3a26f)}.tsum a.warn b{color:inherit}
-.frow{padding:11px 0;border-bottom:.5px solid var(--line)}.frow b{font-size:15.5px}.frow small{display:block;color:var(--mut);font-size:13px;margin-top:1px}.frow p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.frow{padding:11px 0;border-bottom:1px solid var(--hair)}.frow b{font-size:15.5px}.frow small{display:block;color:var(--mut);font-size:13px;margin-top:1px}.frow p{margin:4px 0 0;font-size:14px;color:var(--mut)}
 .mrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:.5px solid var(--line);margin-bottom:8px}
 .mrow>span:nth-child(2){flex:1;min-width:0}.mrow b{display:block;font-size:15px}.mrow small{color:var(--mut);font-size:13px}.mgo{font-size:13.5px;font-weight:700;color:var(--mut);white-space:nowrap}
 .mico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-size:19px;background:color-mix(in srgb,var(--bc) 16%,var(--card));box-shadow:inset 0 0 0 2px var(--bc)}
@@ -434,7 +434,7 @@ a.badge{text-decoration:none}
 .gcard{background:var(--card);border:.5px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin-bottom:10px}
 .gcard h3{margin:0 0 6px;font-size:17px;font-weight:800}
 .gcard dl{display:grid;grid-template-columns:64px minmax(0,1fr);margin:0}
-.gcard dt,.gcard dd{padding:9px 0;border-top:.5px solid var(--line);margin:0;line-height:1.5}
+.gcard dt,.gcard dd{padding:9px 0;border-top:1px solid var(--hair);margin:0;line-height:1.5}
 .gcard dt{font-size:13px;font-weight:700;color:var(--mut);padding-top:10.5px}
 .gcard dd{font-size:15px}
 .gcard dl>:nth-child(1),.gcard dl>:nth-child(2){border-top:0}
@@ -459,7 +459,7 @@ a.badge{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.dexbook .medal.got .disc::after{animation:none}}
 .qrpriv{margin:0 0 12px}
 .books{background:var(--card);border:.5px solid var(--line);border-radius:14px;padding:0 14px}
-.brow{border-top:.5px solid var(--line)}.brow:first-child{border-top:0}
+.brow{border-top:1px solid var(--hair)}.brow:first-child{border-top:0}
 .brow summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none}.brow summary::-webkit-details-marker{display:none}
 .brow summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
 .brow[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
@@ -477,7 +477,7 @@ body.canback .arrow{width:34px}body.canback .datebtn{font-size:16px}body.canback
 .ovmap{border-radius:16px;overflow:hidden;border:.5px solid var(--line);background:var(--card)}.ovmap svg{display:block;width:100%;height:auto;margin:0;border-radius:0}
 .ovpin{cursor:pointer}.svg-when{font:600 9.5px/1 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;fill:var(--mut)}
 .ovlist{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--card);border:.5px solid var(--line);overflow:hidden}
-.ovlist li+li{border-top:.5px solid var(--line)}
+.ovlist li+li{border-top:1px solid var(--hair)}
 .ovlist a{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;min-height:52px}
 .ovlist a:active{background:var(--band)}
 .ovd{flex:none;width:62px;font-size:14px;color:var(--mut)}.ovd b{color:var(--ink);font-size:16px;font-weight:800}
@@ -522,3 +522,7 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .fbar .c{font-size:13px;font-weight:800;color:var(--mut);text-align:center;padding:0 4px;letter-spacing:.02em}
 @media screen{.day-inner{padding-bottom:100px}}
 @media print{.fbar{display:none!important}}
+/* 메뉴·패스를 오른쪽 위로 (사용자 2026-12-11) */
+.row1 .dategroup{order:1}.row1 .ticketbtn{order:2}.row1 .menubtn{order:3}
+.sheet.menu .panel{left:auto;right:0;border-radius:20px 0 0 20px}
+@keyframes menuin{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
