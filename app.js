@@ -23,6 +23,7 @@ const badges = r => {
   if (b && b.status === "booked") h += `<span class="badge b-booked">예매 완료</span>`;
   if (r.mission) h += `<a class="badge b-mission" href="#badges" data-badge="${esc(r.mission)}">${T.badges[r.mission]?.kind === "mission" ? "어린이 미션" : "배지 미션"} ›</a>`;
   if (r.kidsMenu) h += `<span class="badge b-kids">키즈메뉴</span>`;
+  if (/체크아웃/.test(r.desc || "") && !/체크아웃/.test(r.title || "")) h += `<span class="badge b-co">체크아웃</span>`;
   return h;
 };
 const titleOf = r => r.title ?? ((T.places[r.place].full || T.places[r.place].name) + (r.act ? " " + r.act : ""));
@@ -212,7 +213,7 @@ function dayHTML(day) {
       <button class="arrow" data-go="${next?.[0] || ""}" ${next && T.days[next[0]] ? "" : "disabled"} aria-label="다음 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <a class="ticketbtn" href="#passes${day.id.slice(1)}">패스</a></div>
       <nav class="tabs${order.length > 6 ? " many" : ""}" aria-label="${md(day.date)} 섹션">${order.map(l => `<a href="#${tabIds[l]}" data-to="${tabIds[l]}">${esc(l)}</a>`).join("")}</nav></header>
-    <figure class="cover">${img(day.cover.src, day.cover.alt)}<figcaption><p class="dno">DAY ${String(day.no).padStart(2, "0")} · ${md(day.date)} ${esc(day.dow)}</p><h1>${esc(day.title)}</h1></figcaption></figure>
+    <figure class="cover">${img(day.cover.src, day.cover.alt)}<figcaption><p class="dno">DAY ${String(day.no).padStart(2, "0")} · ${md(day.date)} ${esc(day.dow)}${(T.checkout || []).includes(day.id) ? `<span class="badge b-co">체크아웃</span>` : ""}</p><h1>${esc(day.title)}</h1></figcaption></figure>
     <div class="day-inner"><div class="col-main">${main.join("")}</div><div class="col-side">${side.join("")}</div></div></article>`;
 }
 
@@ -236,7 +237,7 @@ function overviewHTML() {
     s += `<a href="#${q.day}" data-day-link="${q.day}" class="ovpin"><circle cx="${x}" cy="${y}" r="5.5" fill="var(--ink)" stroke="#fff" stroke-width="2"/><text class="svg-lab" x="${lx}" y="${ly}" text-anchor="${an}">${esc(q.name)}</text><text class="svg-when" x="${lx}" y="${ly + 12}" text-anchor="${an}">${esc(q.when)}</text></a>`;
   }
   s += `<g transform="translate(${pr.W - 22},24)"><path d="M0,-12 L5,5 L0,2 L-5,5Z" fill="var(--ink)"/><text class="svg-lab" y="18" text-anchor="middle">N</text></g></svg>`;
-  const list = T.calendar.map(([id, iso, dw]) => { const d = T.days[id]; return `<li><a href="#${id}" data-day-link="${id}"><span class="ovd"><b>${md(iso)}</b> ${esc(dw)}</span><span class="ovm">${esc(T.moves?.[id] || d?.title || "")}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`; }).join("");
+  const list = T.calendar.map(([id, iso, dw]) => { const d = T.days[id]; return `<li><a href="#${id}" data-day-link="${id}"><span class="ovd"><b>${md(iso)}</b> ${esc(dw)}</span><span class="ovm">${esc(T.moves?.[id] || d?.title || "")}${(T.checkout || []).includes(id) ? ` <span class="badge b-co">체크아웃</span>` : ""}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`; }).join("");
   return `<article class="day ov" id="trip" data-day="trip"><div class="day-gap" aria-hidden="true"></div>
     <header class="daybar"><div class="row1"><button class="backbtn" data-histback aria-label="뒤로 가기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3L2.5 8 7 13M3 8h10.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dategroup">
       <button class="arrow" disabled aria-label="이전 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

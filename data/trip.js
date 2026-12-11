@@ -45,6 +45,8 @@ TRIP.c3pass = {
   steps: ["C3 CityPASS 구매 (공식 또는 KKday 쿠폰 확인)", "온이 과학 아카데미 개별권 구매", "익스플로라토리움 1/24 입장 시간 예약", "블루앤골드 1/24 크루즈 시간 예약"],
   links: [["공식 구매", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]]
 };
+/* 숙소 체크아웃하는 날 */
+TRIP.checkout = ["d12", "d13", "d15", "d17", "d20", "d21", "d23", "d25"];
 /* 첫 화면(전체 일정): 날짜별 이동 한 줄과 전체 지도에 찍을 곳 */
 TRIP.moves = {
   d10: "SFO 도착 → 벌링게임", d11: "벌링게임 · 시차 적응", d12: "벌링게임 → 펠턴 → 베이커즈필드",

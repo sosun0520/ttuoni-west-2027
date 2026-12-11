@@ -484,3 +484,7 @@ body.canback .arrow{width:34px}body.canback .datebtn{font-size:16px}body.canback
 .ovm{flex:1;font-size:15px;font-weight:600;line-height:1.4}
 .ovlist .chev{flex:none;width:14px;height:14px;color:var(--mut)}
 @media print{.ovhead{padding:0 0 4mm}.ovlist a{min-height:0;padding:5px 10px}.ovlist .chev{display:none}.day.ov .day-inner{grid-template-columns:1.5fr 1fr}}
+/* 체크아웃 딱지 */
+.b-co{--st-k:light-dark(#6b3fa0,#c7a6f0);--st-t:light-dark(#efe7f8,#2c2140)}
+.cover .dno .b-co{margin-left:8px;vertical-align:1px;--st-t:#fff;--st-k:#6b3fa0}
+.ovm .b-co{height:21px;font-size:11.5px;padding:0 8px;vertical-align:2px}
