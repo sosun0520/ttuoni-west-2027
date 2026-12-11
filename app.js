@@ -218,6 +218,12 @@ function dayHTML(day) {
 
 
 /* ---------- 첫 화면: 전체 경로 지도 + 날짜별 이동 ---------- */
+function sumHTML() {
+  const S = T.summary; if (!S) return "";
+  const n = S.stays.reduce((t, x) => t + x[1], 0), cities = [...new Set(S.stays.map(x => x[0]))];
+  const tile = (v, u, l) => `<div><b>${v}<small>${u}</small></b><span>${l}</span></div>`;
+  return `<div class="ovsum">${tile(`${n}박 ${n + 1}`, "일", "여행 기간")}${tile((S.kmApprox ? "<small>약</small>" : "") + S.km, "km", "운전 거리")}${tile(S.sights.length, "곳", "구경하는 곳")}${tile(cities.length, "곳", "자는 도시")}</div><p class="ovstay">${S.stays.map(([c, k]) => `<span>${esc(c)} <b>${k}박</b></span>`).join("")}</p>`;
+}
 function overviewHTML() {
   const O = T.overview, pr = projector(O.bounds), P = pr.p;
   let s = `<svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="전체 여행 경로 지도"><rect width="${pr.W}" height="${pr.H}" fill="var(--land)"/><image href="${O.src}" x="0" y="0" width="${pr.W}" height="${pr.H}" preserveAspectRatio="none"/>`;
@@ -243,7 +249,7 @@ function overviewHTML() {
       <span class="datebtn"><span class="dt">전체 일정</span></span>
       <button class="arrow" data-go="${loaded[0][0]}" aria-label="다음 날짜"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></header>
     <div class="ovhead"><p class="dno">2027. 1. 10 – 1. 25 · 16일</p><h1>뚜오니네 미국서부여행</h1></div>
-    <div class="day-inner"><div class="col-main"><section class="sec" id="trip-map" data-tab="전체"><h2>전체 지도</h2><div class="mapcard ovmap">${s}</div></section></div>
+    <div class="day-inner"><div class="col-main"><section class="sec" id="trip-map" data-tab="전체"><h2>전체 지도</h2>${sumHTML()}<div class="mapcard ovmap">${s}</div></section></div>
     <div class="col-side"><section class="sec" id="trip-list" data-tab="날짜"><h2>날짜별 이동</h2><ol class="ovlist">${list}</ol></section></div></div></article>`;
 }
 
