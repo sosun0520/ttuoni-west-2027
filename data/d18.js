@@ -25,7 +25,7 @@ TRIP.days.d18 = {
     { t: "18:00", place: "la", title: "숙소에서 저녁" }
   ],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "Blue Structure 주차장", fee: "하루 $20 (시간 상관없이 한 번)", d: "3855 S Figueroa St", q: "Exposition Park Blue Structure, 3855 S Figueroa St, Los Angeles, CA" }, { n: "NHM 주차장", fee: "하루 $20 (시간 상관없이 한 번)", d: "Blue Structure가 꽉 차면 여기로", q: "Natural History Museum of Los Angeles County Parking, Los Angeles, CA" }], text: ["공휴일에는 주차·입장 시간이 더 걸릴 수 있어요."] },
+    { type: "parking", label: "주차", lots: [{ g: "자연사박물관 · 과학박물관", k: "가까운 곳", n: "엑스포지션 파크 Blue Structure", fee: "하루 $20 (시간 상관없이 한 번)", d: "두 박물관 사이 · 3855 S Figueroa St · 꽉 차면 같은 요금의 Orange Structure(3975 Bill Robertson Ln)", q: "Exposition Park Blue Structure, 3855 S Figueroa St, Los Angeles, CA" }, { g: "자연사박물관 · 과학박물관", k: "무료", n: "공원 주변 LA시 거리 미터 칸", fee: "1/18은 무료 (마틴 루서 킹 데이라 시 미터 단속 없음)", d: "Vermont Ave나 Exposition Blvd 쪽 · 미터에 '휴일에도 단속' 표시가 있으면 돈을 내요 · 박물관까지 걸어서 10분 안팎", q: "S Vermont Ave & Exposition Blvd, Los Angeles, CA" }], text: ["공휴일에는 주차·입장 시간이 더 걸릴 수 있어요."] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "11:45–12:35 · 자연사박물관 안", items: [
         { name: "Neighborhood Grill", photo: "images/food-nhmgrill.webp", alt: "Neighborhood Grill 음식", rating: "3.6", ratingSrc: "구글",

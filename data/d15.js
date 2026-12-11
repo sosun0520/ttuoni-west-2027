@@ -23,7 +23,7 @@ TRIP.days.d15 = {
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Furnace+Creek+CA&waypoints=Pahrump+NV%7CAsh+Meadows+National+Wildlife+Refuge%7CDantes+View+CA%7CZabriskie+Point&travelmode=driving",
   path: [[36.1126,-115.1767],[36.06,-115.30],[36.08,-115.55],[36.15,-115.80],[36.2083,-115.9839],[36.30,-116.12],[36.4240,-116.3220],[36.30,-116.41],[36.33,-116.55],[36.37,-116.66],[36.30,-116.70],[36.2203,-116.7258],[36.30,-116.70],[36.37,-116.66],[36.4204,-116.8102],[36.457,-116.866]],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "애시 메도스 방문자센터 주차장", fee: "무료", d: "산책로가 주차장 앞에서 바로 시작해요", q: "Ash Meadows National Wildlife Refuge Visitor Center, Amargosa Valley, NV" }, { n: "단테스 뷰 주차장", fee: "데스밸리 입장료 $30 (차 1대, 7일)", d: "이 입장료 한 번으로 데스밸리 안 주차장은 모두 이용해요", q: "Dantes View, Death Valley, CA" }, { n: "자브리스키 포인트 주차장", fee: "입장료에 포함", q: "Zabriskie Point Parking, Death Valley, CA" }] },
+    { type: "parking", label: "주차", lots: [{ g: "애시 메도스", k: "가까운 곳 · 무료", n: "애시 메도스 방문자센터 주차장", fee: "무료", d: "산책로가 주차장 앞에서 바로 시작해요", q: "Ash Meadows National Wildlife Refuge Visitor Center, Amargosa Valley, NV" }, { g: "데스밸리", k: "가까운 곳", n: "단테스 뷰 주차장", fee: "데스밸리 입장료 $30 (차 1대, 7일)", d: "이 입장료 한 번으로 데스밸리 안 주차장은 모두 이용해요", q: "Dantes View, Death Valley, CA" }, { g: "데스밸리", k: "가까운 곳", n: "자브리스키 포인트 주차장", fee: "입장료에 포함", q: "Zabriskie Point Parking, Death Valley, CA" }, { g: "데스밸리", n: "근처 무료 주차 없음", d: "공원 안은 입장료 하나로 따로 주차비가 없어요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "10:45 · 파럼프 포장", items: [
         { name: "O Happy Bread Pahrump", photo: "images/food-ohappy.webp", alt: "O Happy Bread 파럼프의 베이커리 메뉴", rating: "4.6", ratingSrc: "트립어드바이저",

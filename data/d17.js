@@ -57,7 +57,7 @@ TRIP.days.d17 = {
     ]
   },
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "파더 크롤리 전망대 주차장", fee: "입장료에 포함", d: "A안", q: "Father Crowley Vista Point, CA-190, CA", opt: "A" }, { n: "앨라배마 힐스 주차", fee: "무료", d: "A안 · 무비 로드의 지정 주차 구역에 세워요", q: "Alabama Hills Movie Road, Lone Pine, CA", opt: "A" }, { n: "Saigon Flavor 주차장", fee: "무료 (식당 손님)", d: "B안 · 리지크레스트 점심", q: "Saigon Flavor, Ridgecrest, CA", opt: "B" }, { n: "레드록 캐니언 방문자센터 주차장", fee: "하루 $6", d: "두 코스 모두 들러요", q: "Red Rock Canyon State Park Visitor Center, Cantil, CA" }] },
+    { type: "parking", label: "주차", lots: [{ g: "데스밸리 서쪽", k: "가까운 곳", n: "파더 크롤리 전망대 주차장", fee: "입장료에 포함", d: "A안", q: "Father Crowley Vista Point, CA-190, CA", opt: "A" }, { g: "론파인", k: "가까운 곳 · 무료", n: "앨라배마 힐스 주차", fee: "무료", d: "A안 · 무비 로드의 지정 주차 구역에 세워요", q: "Alabama Hills Movie Road, Lone Pine, CA", opt: "A" }, { g: "리지크레스트", k: "가까운 곳 · 무료", n: "Saigon Flavor 주차장", fee: "무료 (식당 손님)", d: "B안 · 점심", q: "Saigon Flavor, Ridgecrest, CA", opt: "B" }, { g: "레드록 캐니언", k: "가까운 곳", n: "레드록 캐니언 방문자센터 주차장", fee: "하루 $6", d: "두 코스 모두 들러요", q: "Red Rock Canyon State Park Visitor Center, Cantil, CA" }, { g: "레드록 캐니언", n: "근처 무료 주차 없음", d: "공원 안은 모두 하루 이용료를 내요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", opt: "A", detail: "A안 · 론파인", empty: "아직 정하지 않았어요." },
       { tag: "점심", opt: "B", detail: "B안 · 리지크레스트", items: [

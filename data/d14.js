@@ -27,7 +27,7 @@ TRIP.days.d14 = {
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Hoover+Dam+Parking+Garage%7CLake+Mead+Visitor+Center",
   path: [[36.1126,-115.1767],[36.08,-115.12],[36.04,-115.03],[35.99,-114.93],[35.975,-114.85],[36.0130,-114.7990],[36.005,-114.76],[36.0160,-114.7377],[36.005,-114.76],[36.0130,-114.7990],[35.975,-114.85],[35.99,-114.93],[36.04,-115.03],[36.08,-115.12],[36.1212,-115.1697]],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "후버댐 주차장", fee: "$10", d: "네바다 쪽 방문자센터 옆 주차 건물", q: "Hoover Dam Parking Garage, Boulder City, NV" }, { n: "미드호 방문자센터 주차장", fee: "무료", q: "Lake Mead Visitor Center, 601 Lakeshore Rd, Boulder City, NV" }, { n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "미드호에서 돌아와 세워 두고, 저녁·O쇼까지 걸어서 다녀요", q: "Bellagio Self Parking, Las Vegas, NV" }] },
+    { type: "parking", label: "주차", lots: [{ g: "후버댐", k: "가까운 곳", n: "후버댐 주차장", fee: "$10", d: "네바다 쪽 방문자센터 바로 옆 주차 건물", q: "Hoover Dam Parking Garage, Boulder City, NV" }, { g: "후버댐", k: "무료", n: "애리조나 쪽 13번·14번 주차장", fee: "무료", d: "댐 건너 애리조나 쪽 언덕 위라 댐을 걸어서 건너와요", q: "Hoover Dam Arizona Parking Lot 13" }, { g: "미드호 방문자센터", k: "가까운 곳 · 무료", n: "미드호 방문자센터 주차장", fee: "무료", q: "Lake Mead Visitor Center, 601 Lakeshore Rd, Boulder City, NV" }, { g: "숙소 · 스트립", k: "가까운 곳", n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "미드호에서 돌아와 세워 두고, 저녁·O쇼까지 걸어서 다녀요", q: "Bellagio Self Parking, Las Vegas, NV" }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "14:00–14:45 · 베네시안", items: [
         { name: "BRERA Osteria Las Vegas", photo: "images/food-brera.webp", alt: "BRERA Osteria 라스베이거스 매장", rating: "4.5", ratingSrc: "오픈테이블",

@@ -22,7 +22,7 @@ TRIP.days.d24 = {
     { t: "20:00", title: "귀국 준비", desc: "캐리어 정리·여권·항공권·렌터카 유류 반납 조건 확인" }
   ],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "PIER 39 Garage", fee: "1시간에 $10 · 일요일 하루 최대 $60", d: "24시간 열어요", q: "PIER 39 Garage, 172 Beach St, San Francisco, CA" }, { n: "Waterfront Plaza Garage", fee: "주말 12시간까지 $20.99", d: "주말 08:00–19:00", q: "Waterfront Plaza Garage, 80 Francisco St, San Francisco, CA" }], text: ["한 번 주차한 뒤 걸어요. 저녁이 길어질 때는 PIER 39 Garage가 여유로워요."] },
+    { type: "parking", label: "주차", lots: [{ g: "피어 39 · 해양역사공원", k: "가까운 곳", n: "PIER 39 Garage", fee: "1시간에 $10 · 일요일 하루 최대 $60", d: "24시간 열어요", q: "PIER 39 Garage, 172 Beach St, San Francisco, CA" }, { g: "피어 39 · 해양역사공원", k: "더 싼 곳", n: "Waterfront Plaza Garage", fee: "주말 12시간까지 $20.99", d: "주말 08:00–19:00", q: "Waterfront Plaza Garage, 80 Francisco St, San Francisco, CA" }, { g: "피어 39 · 해양역사공원", n: "근처 무료 주차 없음", d: "주변 거리는 미터 칸이에요", nolink: true }], text: ["한 번 주차한 뒤 걸어요. 저녁이 길어질 때는 PIER 39 Garage가 여유로워요."] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "12:15–13:00 · 익스플로라토리움", items: [
         { name: "The Tinkering Table Restaurant", photo: "images/food-tinkering.webp", alt: "The Tinkering Table 메뉴", meta: "익스플로라토리움 안 · Pier 15 · 일요일 11:00–15:00 · 바다 전망", desc: ["골라 담는 볼, 멜트 샌드위치, 랩, 디저트"], menu: "https://www.exploratorium.edu/visit/restaurant-cafe", map: "https://www.google.com/maps/dir/?api=1&destination=Exploratorium+Pier+15+San+Francisco" }

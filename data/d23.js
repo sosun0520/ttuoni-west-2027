@@ -29,7 +29,7 @@ TRIP.days.d23 = {
     { t: "20:05 전후", q: "예상", place: "burlingame", title: "벌링게임 숙소 도착", desc: "저녁 후 주차장에서 렌터카 회수" }
   ],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "Music Concourse Garage", fee: "$35 (토요일 6시간 넘게 세우면 하루 최대 요금)", d: "과학 아카데미와 드영 미술관 사이 지하 · 09:20–15:55", q: "Music Concourse Garage, Golden Gate Park, San Francisco, CA" }, { n: "Japan Center Garage", fee: "1시간에 $3–5 · 하루 최대 $30", d: "낮 12–6시는 1시간 $5, 그 외 $3 · 저녁 먹고 같은 곳에서 차를 찾아요", q: "Japan Center Garage, 1610 Geary Blvd, San Francisco, CA" }] },
+    { type: "parking", label: "주차", lots: [{ g: "과학 아카데미 · 드영", k: "가까운 곳", n: "Music Concourse Garage", fee: "$35 (토요일 6시간 넘게 세우면 하루 최대 요금)", d: "과학 아카데미와 드영 미술관 사이 지하 · 09:20–15:55", q: "Music Concourse Garage, Golden Gate Park, San Francisco, CA" }, { g: "과학 아카데미 · 드영", n: "근처 무료 주차 없음", d: "2027년 1월 1일부터 골든게이트 공원 안 거리 주차도 유료예요 · 아카데미 근처는 주말 1시간 $4", nolink: true }, { g: "재팬타운", k: "가까운 곳", n: "Japan Center Garage", fee: "1시간에 $3–5 · 하루 최대 $30", d: "낮 12–6시는 1시간 $5, 그 외 $3 · 저녁 먹고 같은 곳에서 차를 찾아요", q: "Japan Center Garage, 1610 Geary Blvd, San Francisco, CA" }, { g: "재팬타운", n: "근처 무료 주차 없음", d: "주변 거리는 미터 칸이에요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "12:15–13:05 · 과학 아카데미", items: [
         { name: "Academy Café", photo: "images/food-academycafe.webp", alt: "Academy Café 실내", meta: "과학 아카데미 안 · 점심 11:00–16:00", desc: ["피자·버거, 채식 메뉴, 바로 사 가는 간편식"], menu: "https://www.calacademy.org/dining", map: "https://www.google.com/maps/dir/?api=1&destination=California+Academy+of+Sciences" }

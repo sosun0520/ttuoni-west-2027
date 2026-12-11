@@ -48,7 +48,7 @@ TRIP.days.d12 = {
     ]
   },
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "헨리 코웰 공원 주차장", fee: "$10 (공원 하루 이용료)", d: "기차를 타도 차는 여기 그대로 두고, 바로 옆 로어링 캠프역까지 걸어가요 (약 0.7km, 10–15분)", q: "Henry Cowell Redwoods State Park Main Parking, 101 N Big Trees Park Rd, Felton, CA" }], text: ["베이커즈필드는 숙소 주차."] },
+    { type: "parking", label: "주차", lots: [{ g: "헨리 코웰 레드우드 주립공원", k: "가까운 곳", n: "헨리 코웰 공원 주차장", fee: "$10 (공원 하루 이용료)", d: "기차를 타도 차는 여기 그대로 두고, 바로 옆 로어링 캠프역까지 걸어가요 (약 0.7km, 10–15분)", q: "Henry Cowell Redwoods State Park Main Parking, 101 N Big Trees Park Rd, Felton, CA" }, { g: "헨리 코웰 레드우드 주립공원", n: "근처 무료 주차 없음", d: "공원 안 주차장은 모두 하루 이용료를 내요", nolink: true }], text: ["베이커즈필드는 숙소 주차."] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "펠턴", items: [
         { name: "Rocky’s Café", photo: "images/food-rockys.webp", alt: "Rocky’s Café 실내", rating: "4.5", ratingSrc: "Restaurantji",
