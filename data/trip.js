@@ -29,8 +29,8 @@ TRIP.bookings = {
   deyoung:  { status: "free", title: "드영 미술관 하몬 전망대", slot: "토 09:30–16:30 운영", note: "무료 · 티켓 불필요. 9층 전망대만 올라가고 미술관 전시는 보지 않아요." },
   cablecar: { status: "free", title: "케이블카 박물관", note: "무료 · 예약 불필요. 케이블카는 편도 운임 별도, 사전 예약 불필요." },
   maritime: { status: "free", title: "해양역사공원 방문자센터", slot: "10:15 방문 목표", note: "무료 · 예약 불필요 · 주니어 레인저 활동지 지참." },
-  explora:  { status: "planned", title: "익스플로라토리움", slot: "12:00 일반 입장 목표 · C3 CityPASS 사용", note: "C3 CityPASS 구매 완료. CityPASS 앱이나 my.citypass.com에서 1/24 입장 시간을 예약해야 해요. 온이는 무료(3세 이하).", link: ["입장 안내", "https://www.exploratorium.edu/visit"] },
-  cruise:   { status: "planned", title: "블루앤골드 플리트 · 샌프란시스코 베이 크루즈", slot: "15:00 출항 목표 · Pier 39 West Marina(Gate 3·4)", note: "C3 CityPASS 구매 완료. CityPASS 앱이나 my.citypass.com에서 탑승 시간을 예약해야 하고, 1/24 출항 시간을 확인해 시간을 맞춰요. 약 60분 · 출항 15분 전까지 도착. 온이는 무료.", link: ["운항 시간표", "https://blueandgoldfleet.com/schedule/"] },
+  explora:  { qr: [["images/qr/explora-1.png", "표 1"], ["images/qr/explora-2.png", "표 2"], ["images/qr/explora-3.png", "표 3"]], status: "booked", title: "익스플로라토리움", slot: "1/24 일요일 · 하루 종일 입장 가능 · 12:00 개관", people: "3매 · 성인 2 · 어린이 1(서빈) · 온이 무료", note: "C3 CityPASS로 예약 완료. 매표소를 지나 바로 있는 입구에서 이 QR을 보여 줘요.", link: ["입장 안내", "https://www.exploratorium.edu/visit"] },
+  cruise:   { qr: [["images/qr/cruise-1.png", "표 1"], ["images/qr/cruise-2.png", "표 2"], ["images/qr/cruise-3.png", "표 3"]], status: "booked", title: "블루앤골드 플리트 · 샌프란시스코 베이 크루즈", slot: "1/24 15:30 출항 · Pier 39 West Marina(Gate 3·4)", people: "3매 · 성인 2 · 어린이 1(서빈) · 온이 무료", note: "C3 CityPASS로 예약 완료. 피어 39 탑승 줄에서 이 QR을 보여 줘요. 약 60분 · 좋은 자리를 잡으려면 출항 15분 전까지 도착. 시간 변경·취소는 하루 전까지만 돼요.", link: ["운항 시간표", "https://blueandgoldfleet.com/schedule/"] },
   keOut:    { qr: [["images/qr/ke-yoonsun.webp", "엄마"], ["images/qr/ke-seobin.webp", "서빈"], ["images/qr/ke-seoon.webp", "온이"]], status: "booked", title: "대한항공 KE 024", slot: "1/25 11:45 SFO 출발 → 1/26 17:40 인천 T2", note: "SFO 국제선 A 출발 · 각 공항 현지 시각 · 비행시간 12시간 55분" }
 };
 TRIP.days = TRIP.days || {};
@@ -42,7 +42,6 @@ TRIP.c3pass = {
   slot: "KKday 예매 · 1/23 첫 사용, 그날부터 9일간",
   people: "3매 · 성인 2(엄마·아빠) · 어린이 1(서빈)",
   note: "1/23 과학 아카데미 · 1/24 익스플로라토리움 · 1/24 블루앤골드 베이 크루즈. 입장할 때 휴대폰 바우처 QR과 여권을 함께 보여 줘요. 온이는 익스플로라토리움·크루즈 무료이고, 아카데미 표는 따로 사 두었어요.",
-  steps: ["CityPASS 앱이나 my.citypass.com에서 표 불러오기", "익스플로라토리움 1/24 입장 시간 예약", "블루앤골드 1/24 크루즈 시간 예약"],
   links: [["예약 관리", "https://my.citypass.com"]]
 };
 /* 숙소 체크아웃하는 날 */
