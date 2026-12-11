@@ -568,6 +568,6 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .ovsum b small{font-size:12px;font-weight:700;margin:0 1px}
 .ovsum span{display:block;margin-top:3px;font-size:11.5px;color:var(--mut);font-weight:600}
 .ovstay{display:flex;flex-wrap:wrap;gap:4px 0;margin:0 2px 12px;font-size:13px;color:var(--mut);line-height:1.5}
-.ovstay span+span::before{content:"→";margin:0 6px;color:var(--line)}
+.ovstay span+span::before{content:"→";margin:0 6px;color:var(--ink);font-weight:700}
 .ovstay b{color:var(--ink);font-weight:700}
 .ovtext{margin:0 2px 8px;font-size:16px;line-height:1.65;color:var(--ink)}.ovtext b{font-weight:800}
