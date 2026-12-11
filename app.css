@@ -513,3 +513,10 @@ span.datebtn{cursor:default}
 .mdays{overflow:auto;flex:1;min-height:0}
 .mlinks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mlinks a{justify-content:center}
 body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
+/* 아래 양쪽 날짜 넘기기 버튼 */
+.dategroup .arrow{display:none}.dategroup{justify-content:center}
+.fnav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:52px;padding:0 18px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;display:flex;align-items:center;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.22);-webkit-tap-highlight-color:transparent}
+.fnav.l{left:14px}.fnav.r{right:14px}.fnav small{font-weight:500;opacity:.75;font-size:13px}
+.fnav:active{transform:scale(.96)}
+@media screen{.day-inner{padding-bottom:96px}}
+@media print{.fnavs{display:none!important}}

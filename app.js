@@ -384,6 +384,7 @@ function showDay(id) {
   const el = document.getElementById(id);
   if (prev && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate?.([{ transform: `translateX(${dayIdx(id) > dayIdx(prev) ? 28 : -28}px)`, opacity: .35 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
   el.querySelector(".daybar").dataset.cur = "";
+  drawFnav(id);
   return true;
 }
 function jump(id, smooth = true) {
@@ -412,6 +413,13 @@ let settle; addEventListener("scroll", () => { if (spyLock) { clearTimeout(settl
 const ro = new ResizeObserver(() => spy()); ro.observe(root);
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") spy(); }, true);
 
+/* 아래 양쪽 날짜 넘기기 버튼 (사용자 선택 A안, 2026-12-11) */
+const fnav = document.createElement("div"); fnav.className = "fnavs"; document.body.append(fnav);
+function drawFnav(id) {
+  const i = dayIdx(id), btn = (to, side, label, dw) => `<a class="fnav ${side}" href="#${to}" data-go="${to}" aria-label="${side === "l" ? "이전" : "다음"} 날짜 ${esc(label)}">${side === "l" ? "‹&nbsp; " : ""}${esc(label)}${dw ? ` <small>${esc(dw)}</small>` : ""}${side === "r" ? " &nbsp;›" : ""}</a>`;
+  const prev = id === "trip" ? null : i > 0 ? T.calendar[i - 1] : null, next = id === "trip" ? loaded[0] : T.calendar[i + 1];
+  fnav.innerHTML = (prev && T.days[prev[0]] ? btn(prev[0], "l", md(prev[1]), prev[2]) : id !== "trip" && i === 0 && T.overview ? btn("trip", "l", "전체", "") : "") + (next && T.days[next[0]] ? btn(next[0], "r", md(next[1]), next[2]) : "");
+}
 const sheet = document.getElementById("datesheet");
 const openSheet = on => { sheet.classList.toggle("open", on); if (on) sheet.querySelector('[aria-current=true],a:not(.off)')?.focus(); };
 let savedY = null, lastDay = loaded[0][0], pendingBadge = null;
