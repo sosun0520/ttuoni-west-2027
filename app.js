@@ -326,8 +326,8 @@ function badgesHTML(dayId) {
 function sheetHTML() {
   const co = id => (T.checkout || []).includes(id) ? `<span class="badge b-co">체크아웃</span>` : "";
   return `<div class="sheet menu" id="datesheet" role="dialog" aria-modal="true" aria-label="날짜 메뉴"><div class="scrim" data-close></div><nav class="panel"><div class="mhead"><b>뚜오니네 미국서부여행</b><button class="mclose" data-close aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    ${T.overview ? `<a href="#trip" data-day-link="trip" class="mtop">전체 일정 · 지도</a>` : ""}
-    <div class="mdays">${T.calendar.map(([id, iso, dw, city]) => `<a href="#${id}" class="${T.days[id] ? "" : "off"}" data-day-link="${id}"><span class="dd">${md(iso)}</span><span class="dw">${dw}</span><span class="mv">${esc(T.moves?.[id] || city)}${co(id)}</span></a>`).join("")}</div>
+    ${T.overview ? `<a href="#trip" data-day-link="trip" class="mtop"><span class="me" aria-hidden="true">🗺️</span>전체 일정 · 지도</a>` : ""}
+    <div class="mdays">${T.calendar.map(([id, iso, dw, city]) => `<a href="#${id}" class="${T.days[id] ? "" : "off"}" data-day-link="${id}"><span class="dd">${md(iso)}</span><span class="dw">${dw}</span><span class="mv">${esc(T.moves?.[id] || city)}</span></a>`).join("")}</div>
     <div class="mlinks"><a href="#tickets" data-close>전체 티켓</a><a href="#badges" data-close>배지 도감</a></div></nav></div>`;
 }
 
