@@ -37,6 +37,9 @@ TRIP.days.d20 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
+      { n: "코끼리물범 해변", items: [
+        ["볼거리", "수컷은 코가 코끼리 코처럼 늘어져 있고 몸무게가 2톤 가까이 돼요. 1월에는 새끼를 낳는 때라 아기 물범이 많아요."],
+        ["아이와", "물범이 모래를 등에 끼얹는 모습을 찾아봐요. 햇볕을 가리고 몸을 식히는 거예요. 물속에서는 1시간 넘게 숨을 참을 수 있어요."] ] },
       { n: "샌타바버라 씨 센터", items: [
         ["볼거리", "부두 끝 바다 위 건물이라 창밖이 바로 바다예요. 상어·가오리·불가사리를 가까이 봐요."],
         ["아이와", "터치풀에서는 손가락 두 개로 살살 만져요. 온이는 엄마와 함께 낮은 수조부터 봐요."],
@@ -45,7 +48,13 @@ TRIP.days.d20 = {
     { type: "map", label: "지도",
       links: [["방문자센터 생략 · 관찰 해변으로 길찾기", "https://www.google.com/maps/dir/?api=1&origin=Santa+Maria+CA&destination=Elephant+Seal+Vista+Point+San+Simeon+CA&travelmode=driving"], ["방문자센터·해변 위치", "https://elephantseal.org/locations/"]],
       original: { src: "images/d20-map-original.webp", alt: "LA → 스턴스 워프 → 샌타마리아 → 방문자센터 → 관찰 해변 → 파소로블스 → 몬터레이" } },
-    { type: "prep", label: "준비·주의", text: [],
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["관찰", "쌍안경이 있으면 코끼리물범 얼굴까지 보여요."],
+        ["옷", "바닷가 바람이 차요. 겉옷과 모자를 챙겨요."],
+        ["차", "긴 해안 운전이라 멀미약과 간식을 챙겨요."] ] },
+      { n: "주의", items: [
+        ["코끼리물범", "관찰 데크와 울타리 밖에서만 봐요. 해변으로 내려가거나 가까이 가면 안 돼요."] ] } ], text: [],
       roads: { routes: [{ hw: ["US-101", "CA-1", "CA-46"] }] },
       links: [["도로 상태 · US-101·CA-1·46", "https://roads.dot.ca.gov/roadscell.php?roadnumber=101+1+46"], ["씨 센터 운영·요금", "https://www.sbnature.org/visit/hours"], ["어린이 활동", "https://elephantseal.org/kids-zone/"], ["코끼리물범 실시간 웹캠", "https://elephantseal.org/live-view/"]] },
     { type: "cost", label: "예상 비용", text: ["씨 센터 가족 4인 $60 예상(성인 $17×2, 어린이 $13×2). 코끼리물범 방문자센터·해변 관찰 무료. 부두 초과 주차·주유·식비 별도."] },

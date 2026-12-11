@@ -49,7 +49,12 @@ TRIP.days.d19 = {
     ] },
     { type: "map", label: "지도",
       original: { src: "images/d19-map-original.webp", alt: "게티 센터 → 그리피스 천문대 직행" } },
-    { type: "prep", label: "준비·주의", text: [],
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["저녁까지", "천문대에서 밤까지 머물러요. 두꺼운 겉옷과 아이들 간식을 챙겨요."],
+        ["게티", "미술관 안 사진은 플래시만 끄면 찍을 수 있어요."] ] },
+      { n: "주의", items: [
+        ["천문대 주차", "오후에는 주차장이 금방 차요. 늦으면 아래쪽 길가에 세우고 걸어 올라가요."] ] } ], text: [],
       links: [["게티 관람·예약", "https://www.getty.edu/visit/center/"], ["테슬라 코일 시연", "https://griffithobservatory.lacity.gov/exhibits/wilder-hall-of-the-eye/tesla-coil/"], ["자이스 망원경", "https://griffithobservatory.lacity.gov/exhibits/telescopes/zeiss-telescopes/"]] },
     { type: "cost", label: "예상 비용", text: ["게티 4인 입장·트램 무료, 주차 $25 예상. 그리피스 일반 전시·테슬라 코일·망원경 무료. 그리피스 주차·식비 별도."] },
     { type: "photos", label: "사진", items: [

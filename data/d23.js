@@ -53,7 +53,10 @@ TRIP.days.d23 = {
         ["볼거리", "케이블을 감는 커다란 바퀴들이 실제로 돌아가는 모습과, 지하에서 케이블이 들어오는 곳"],
         ["다음 이동", "California & Powell까지 걸어서 8–12분 → Van Ness 방향 케이블카 8–12분 → 재팬타운까지 걸어서 18–25분"] ] }
     ] },
-    { type: "prep", label: "준비·주의", text: ["체크아웃 전에 캐리어 4개의 크기·수량과 오후 회수 시각을 기준으로 보관처를 정해요. 아카데미 로비에 관람 중 이용하는 수하물 락커($20, 카드 결제)가 있어요. 대형 캐리어 수용 여부·빈자리는 미확정이에요. 오후까지 맡기려면 숙소의 사전 짐 보관 또는 재팬타운 인근 별도 보관을 먼저 확인해요. 여권·귀중품은 휴대하고 차 안에 짐을 보이게 두지 않아요."],
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["케이블카", "요금은 MuniMobile 앱이나 현금으로 내요."],
+        ["옷", "샌프란시스코는 바람이 세고 저녁엔 추워요. 겉옷을 챙겨요."] ] } ], text: ["체크아웃 전에 캐리어 4개의 크기·수량과 오후 회수 시각을 기준으로 보관처를 정해요. 아카데미 로비에 관람 중 이용하는 수하물 락커($20, 카드 결제)가 있어요. 대형 캐리어 수용 여부·빈자리는 미확정이에요. 오후까지 맡기려면 숙소의 사전 짐 보관 또는 재팬타운 인근 별도 보관을 먼저 확인해요. 여권·귀중품은 휴대하고 차 안에 짐을 보이게 두지 않아요."],
       links: [["과학 아카데미 입장·운영시간", "https://www.calacademy.org/hours-admission"], ["1/23 아카데미 공식 달력", "https://calendar.calacademy.org/day/2027-01-23"], ["드영 미술관 운영시간", "https://www.famsf.org/visit/tickets-hours-2"], ["C3 CityPASS", "https://www.citypass.com/san-francisco-c3"], ["케이블카 박물관", "https://www.cablecarmuseum.org/info.html"], ["California Street 운행 안내", "https://www.sfmta.com/getting-around/muni/cable-cars"], ["2027년 케이블카 요금", "https://www.sfmta.com/notices/muni-fare-changes-effective-jan-4-2027"], ["아카데미 보관함", "https://docent.calacademy.org/reopening"]] },
     { type: "cost", label: "예상 비용", text: ["과학 아카데미는 엄마·아빠·서빈 C3 CityPASS(패스 화면 참고), 온이 개별권 $39. 드영 전망대·케이블카 박물관 무료. 2027년 1월 4일 개정 요금 기준 케이블카 편도 $12 × 3명 = $36, 온이는 무료. 오전 주차 약 $35, 오후 주차 약 $14–17 예상. 택시·식비·선택 짐 보관료 별도."] },
     { type: "photos", label: "사진", items: [

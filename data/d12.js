@@ -75,7 +75,19 @@ TRIP.days.d12 = {
     { type: "map", label: "지도",
       images: [{ opt: "B", title: "펠턴 확대", src: "images/d12-map-felton.webp", alt: "펠턴 안의 산책로·로어링 캠프·식당 위치", cap: "② 헨리 코웰 산책 → ③ 로어링 캠프 기차 → ④ 펠턴 점심" }, { opt: "A", title: "펠턴 확대", src: "images/d12-map-felton-b.webp", alt: "펠턴 안의 산책로·식당 위치", cap: "② 헨리 코웰 산책 → ③ 펠턴 점심" }],
       original: { src: "images/d12-map-original.webp", alt: "벌링게임 → 펠턴 → 로스바뇨스 → 베이커즈필드 운전 동선" } },
-    { type: "prep", label: "준비·주의", text: ["출발 전 산타크루즈 산길(CA-17)과 I-5 도로 상태 확인."],
+    { type: "guide", label: "관람 안내", cards: [
+      { n: "헨리 코웰 레드우드", items: [
+        ["볼거리", "코스트 레드우드는 세계에서 가장 키가 큰 나무예요. The Giant는 높이가 약 82m, 둘레가 5m가 넘어요."],
+        ["아이와", "Fremont Tree는 밑동 속이 비어 있어서 안을 들여다볼 수 있어요. 나무를 안아 보며 몇 명이 손을 잡아야 하는지 세어 봐요."],
+        ["동선", "레드우드 그로브 순환로는 약 1.3km 평평한 흙길이라 천천히 한 바퀴 돌아요."] ] }
+    ] },
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["옷", "레드우드 숲은 그늘지고 축축해서 쌀쌀해요. 겉옷과 운동화를 챙겨요."],
+        ["배지", "주니어 레인저 책자를 꼭 챙겨요."],
+        ["차 안", "5시간 넘게 달리는 날이라 간식, 물, 아이들 놀거리를 손닿는 곳에 둬요."] ] },
+      { n: "주의", items: [
+        ["멀미", "CA-17 산길은 굽이가 많아요. 멀미약은 출발 30분 전에 먹여요."] ] } ], text: ["출발 전 산타크루즈 산길(CA-17)과 I-5 도로 상태 확인."],
       roads: { routes: [{ hw: ["CA-17", "CA-9", "CA-1", "CA-152", "I-5", "CA-58"] }] },
       links: [["도로 상태 · CA-17·9·1·152·I-5·58", "https://roads.dot.ca.gov/roadscell.php?roadnumber=17+9+1+152+5+58"]] },
     { type: "photos", label: "사진", items: [

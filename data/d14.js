@@ -15,7 +15,7 @@ TRIP.days.d14 = {
     { t: "15:00–17:15", title: "스트립 호텔 도보 투어", desc: "윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
     { t: "17:15–18:00", title: "저녁", desc: "Noodles Bellagio · 대기 시 호텔 안에서 간단히 식사" },
     { t: "18:00", title: "O쇼 입장 준비", desc: "벨라지오 O Theatre" },
-    { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18", fixed: true, booking: "oshow" },
+    { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18 · 공연장 규정상 만 5세 미만은 입장할 수 없어요", fixed: true, booking: "oshow" },
     { t: "공연 후", title: "벨라지오 분수쇼·야경", desc: "날씨·분수 운영 확인 · 끝나면 바로 숙소로" }
   ],
   legs: [
@@ -41,6 +41,15 @@ TRIP.days.d14 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
+      { n: "미드호", items: [
+        ["볼거리", "후버댐이 콜로라도강을 막아서 생긴 호수예요. 미국에서 물을 가장 많이 담을 수 있는 인공 호수예요."],
+        ["아이와", "방문자센터 전시에서 사막에 사는 동물과 호수의 물이 어디로 가는지 찾아봐요."] ] },
+      { n: "스트립", items: [
+        ["볼거리", "베네시안 안에는 이탈리아 베네치아처럼 운하와 곤돌라가 있고, 천장은 하늘처럼 칠해져 있어요."],
+        ["아이와", "벨라지오 온실은 계절마다 꽃과 장식이 바뀌어요. 이번엔 어떤 동물 장식이 있는지 찾아봐요."] ] },
+      { n: "O쇼 · 분수쇼", items: [
+        ["볼거리", "O쇼 무대는 커다란 수영장이에요. 물이 무대가 됐다가 순식간에 바닥이 돼요."],
+        ["아이와", "벨라지오 분수는 밤에 15분마다 음악에 맞춰 춤춰요. 물줄기가 얼마나 높이 올라가는지 봐요."] ] },
       { n: "후버댐", items: [
         ["볼거리", "발전소 투어는 엘리베이터로 협곡 바위 안까지 내려가 거대한 발전기들을 바로 위에서 봐요."],
         ["아이와", "댐 위 두 탑의 시계가 1시간 차이가 나요. 네바다와 애리조나 시간이 달라서예요. 주 경계선을 한 발씩 걸쳐 서 보기."],
@@ -49,7 +58,13 @@ TRIP.days.d14 = {
     { type: "map", label: "지도",
       links: [["스트립 도보 구간 참고", "https://whatsonvegas.com/strip-hotels-in-order/"]],
       original: { src: "images/d14-map-original.webp", alt: "벨라지오 → 후버댐 → 미드호 방문자센터 → 베네시안" } },
-    { type: "prep", label: "준비·주의", text: [],
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["O쇼", "배낭과 쇼핑백은 들고 들어갈 수 없어요. 가로 23cm쯤 되는 작은 가방만 들어가요."],
+        ["후버댐", "보안검색이 있어서 가방은 작게, 칼이나 날붙이는 빼고 가요."],
+        ["오후 도보", "스트립을 2시간 넘게 걸어요. 유모차와 편한 신발을 챙겨요."] ] },
+      { n: "주의", items: [
+        ["O쇼 입장", "문은 공연 30분 전에 열려요. 공연이 시작되면 문이 닫혀 중간 쉬는 때까지 들어갈 수 없어요."] ] } ], text: [],
       links: [["후버댐 투어·포함 시설", "https://www.usbr.gov/lc/hooverdam/service/index.html"], ["후버댐 주차·보안검색", "https://www.usbr.gov/lc/hooverdam/service/directions.html"], ["미드호 방문자센터", "https://www.nps.gov/lake/planyourvisit/visitorcenters.htm"]] },
     { type: "photos", label: "사진", items: [
       { src: "images/p-hoover.webp", cap: "후버댐", info: "https://en.wikipedia.org/wiki/Hoover_Dam", url: "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg" },

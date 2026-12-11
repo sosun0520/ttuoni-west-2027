@@ -41,6 +41,9 @@ TRIP.days.d21 = {
       { tag: "저녁", detail: "18:40 전후 · 길로이", note: "길로이 휴식 때 간식이나 저녁을 먹어요." }
     ] },
     { type: "guide", label: "관람 안내", cards: [
+      { n: "카멜 마을 · 카멜 비치", items: [
+        ["볼거리", "동화책에 나올 법한 뾰족 지붕 오두막집이 골목마다 숨어 있어요."],
+        ["아이와", "하얀 모래 해변이라 모래놀이하기 좋아요. 강아지와 산책 나온 사람이 많아요."] ] },
       { n: "몬터레이 베이 수족관", items: [
         ["볼거리", "해달 수조, 2층 높이 켈프 숲, 큰 창으로 보는 Open Sea, 빛나는 해파리 전시"],
         ["아이와", "새로 연 가족 전시관 Ocean in Motion은 2–6세 눈높이라 온이가 아프리카펭귄을 보고 물놀이하며 쉬어 가기 좋아요. 가오리 터치풀에서는 손바닥을 펴고 살살 만져요."],
@@ -49,7 +52,10 @@ TRIP.days.d21 = {
     { type: "map", label: "지도",
       links: [["수족관 → 카멜 마을 · 운전 약 30분", "https://www.google.com/maps/dir/?api=1&origin=Monterey+Bay+Aquarium&destination=Sunset+Center+North+Lot%2C+Carmel-by-the-Sea&travelmode=driving"], ["카멜 마을 → 카멜 비치 도보", "https://www.google.com/maps/dir/?api=1&origin=Ocean+Avenue+and+San+Carlos+Street%2C+Carmel-by-the-Sea&destination=Carmel+Beach%2C+Carmel-by-the-Sea&travelmode=walking"]],
       original: { src: "images/d21-map-original.webp", alt: "수족관 → 카멜 마을 → 카멜 비치 → 길로이 → 팔로알토" } },
-    { type: "prep", label: "준비·주의", text: ["차 안에 짐이나 귀중품이 보이지 않도록 관리."],
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["카멜 비치", "모래놀이를 하면 옷이 젖어요. 수건과 여벌 옷을 차에 둬요."],
+        ["옷", "바닷가 오후는 쌀쌀해요. 겉옷을 챙겨요."] ] } ], text: ["차 안에 짐이나 귀중품이 보이지 않도록 관리."],
       roads: { routes: [{ hw: ["CA-1", "CA-156", "US-101"] }] },
       links: [["도로 상태 · CA-1·156·US-101", "https://roads.dot.ca.gov/roadscell.php?roadnumber=1+156+101"], ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"]] },
     { type: "photos", label: "사진", items: [

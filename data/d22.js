@@ -37,7 +37,21 @@ TRIP.days.d22 = {
     ] },
     { type: "map", label: "지도",
       original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 팔로알토 → 피츠제럴드 → 서퍼스 비치 → 필러 포인트 항구" } },
-    { type: "prep", label: "준비·주의", text: [],
+    { type: "guide", label: "관람 안내", cards: [
+      { n: "구글 방문자센터", items: [
+        ["볼거리", "구글 본사 옆에 있는 방문자센터예요. 지붕이 용 비늘 같은 태양광 패널로 덮여 있어요."],
+        ["아이와", "구글 스토어에서 안드로이드 캐릭터 기념품을 구경해요."] ] },
+      { n: "피츠제럴드 해양보호구역", items: [
+        ["볼거리", "썰물 때 드러나는 바위 웅덩이에 불가사리, 말미잘, 게, 소라게가 살아요."],
+        ["아이와", "말미잘을 손가락으로 살짝 건드리면 오므라들어요. 멀리 바위 위에서 쉬는 물범도 찾아봐요."] ] }
+    ] },
+    { type: "prep", label: "준비·주의", cards: [
+      { n: "준비물", items: [
+        ["피츠제럴드", "바위가 젖어 미끄러워요. 물에 젖어도 되는 운동화와 여벌 양말을 챙겨요."],
+        ["옷", "해안은 바람이 세요. 겉옷과 모자를 챙겨요."] ] },
+      { n: "주의", items: [
+        ["조간대", "생물은 살짝 만져 보기만 하고 가져가지 않아요. 뒤집은 돌은 원래대로 돌려놓아요."],
+        ["파도", "바닷가에서는 파도에 등을 돌리지 않아요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-92", "CA-1"] }] },
       links: [["도로 상태 · CA-92·1", "https://roads.dot.ca.gov/roadscell.php?roadnumber=92+1"], ["보호구역 운영시간", "https://www.smcgov.org/parks/fitzgerald-marine-reserve-hours"], ["1/22 조수 예보", "https://greattides.com/california/half-moon-bay/?tide=2027-01-22"]] },
     { type: "cost", label: "예상 비용", text: ["구글 입장·주차 무료. 해안 주차비는 이용 주차장의 현장 요금표 기준. 가족 식비 별도."] },
