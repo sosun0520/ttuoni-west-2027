@@ -17,6 +17,7 @@ TRIP.places = {
   baker:      { name: "베이커", en: "Baker", ll: [35.2656, -116.0744], side: "w" },
   sevenmagic: { name: "세븐 매직 마운틴스", en: "Seven Magic Mountains", ll: [35.8385, -115.2715], side: "w" },
   palazzo:    { name: "팔라조", en: "The Palazzo", ll: [36.1240, -115.1680], side: "e" },
+  fashionshow:{ name: "패션쇼 몰", en: "Fashion Show Las Vegas", ll: [36.1276, -115.1700], side: "w" },
   bellagio:   { name: "벨라지오", en: "Bellagio", ll: [36.1126, -115.1767], side: "w" },
   hoover:     { name: "후버댐", en: "Hoover Dam", ll: [36.0160, -114.7377], side: "s" },
   lakemeadvc: { name: "미드호 방문자센터", en: "Lake Mead Visitor Center", ll: [36.0130, -114.7990], side: "s" },

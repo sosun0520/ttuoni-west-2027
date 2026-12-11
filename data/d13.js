@@ -9,34 +9,34 @@ TRIP.days.d13 = {
     { t: "12:10–13:25", place: "calico", title: "캘리코 관광·점심", desc: "메인 거리와 Calico House Restaurant · 테하차피 루프에서 차로 약 2시간 20분 · 늦어지면 바스토에서 점심만 먹고 라스베이거스로" },
     { t: "14:35–14:55", place: "baker", title: "베이커 외계인 가게·휴식", desc: "Alien Fresh Jerky · 화장실·간식" },
     { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 전시 연장·현장 접근 확인 시 방문", fixed: true },
-    { t: "17:10–17:30", place: "palazzo", title: "팔라조 주차·촬영 지점 이동", desc: "라스베이거스 도착 목표. 셀프 주차 후 Sands Ave를 따라 걸어요." },
-    { t: "17:30–18:10", title: "스피어 외관 야경·가족사진", desc: "해가 16:47에 져서 17:30이면 완전히 어두워 외벽 영상이 가장 선명해요. · Sands Ave × Koval Ln 인근의 열린 보도에서 외벽 LED를 보고 가족사진 촬영. 도착이 늦거나 아이들이 피곤하면 관람 시간을 줄여요. · 외벽 영상은 고정 시간표가 없어 당일 영상·보행로 통제 확인 · 예약 없이 관람" },
-    { t: "18:10–18:25", title: "팔라조 쪽으로 걷기", desc: "Sands Ave를 따라 식사 장소로 이동." },
-    { t: "18:25–19:25", title: "저녁 식사", desc: "팔라조 인근에서 식사." },
-    { t: "19:25 이후", title: "숙소 이동·체크인", desc: "팔라조 주차장에서 차를 찾아 벨라지오로 이동 · 숙소 주차장에 주차." }
+    { t: "17:10–17:35", place: "fashionshow", title: "패션쇼 몰 주차·촬영 지점으로 걷기", desc: "라스베이거스 도착 목표. 북쪽·남쪽 주차 건물에 무료로 세우고 Spring Mountain Rd에서 Sands Ave로 이어서 걸어요 · 약 1.5km, 20–25분" },
+    { t: "17:35–18:10", title: "스피어 외관 야경·가족사진", desc: "해가 16:47에 져서 17:30이면 완전히 어두워 외벽 영상이 가장 선명해요. · Sands Ave × Koval Ln 인근의 열린 보도에서 외벽 LED를 보고 가족사진 촬영. 도착이 늦거나 아이들이 피곤하면 관람 시간을 줄여요. · 외벽 영상은 고정 시간표가 없어 당일 영상·보행로 통제 확인 · 예약 없이 관람" },
+    { t: "18:10–18:35", title: "패션쇼 몰 쪽으로 걷기", desc: "Sands Ave를 따라 식사 장소로 이동 · 약 20–25분" },
+    { t: "18:35–19:30", title: "저녁 식사", desc: "패션쇼 몰 안이나 근처에서 식사" },
+    { t: "19:30 이후", title: "숙소 이동·체크인", desc: "패션쇼 몰 주차장에서 차를 찾아 벨라지오로 이동 · 무료 주차는 21:00까지라 그 전에 나가요 · 숙소 주차장에 주차" }
   ],
   legs: [
     { from: "bakersfield", to: "tehachapi", mode: "운전", time: "약 44분" },
     { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:50 출발 → 12:10" },
     { from: "calico", to: "baker", mode: "운전", time: "약 1시간 10분" },
     { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분", basis: "전시 연장이 확인되지 않으면 생략" },
-    { from: "sevenmagic", to: "palazzo", mode: "운전", time: "약 34분" }
+    { from: "sevenmagic", to: "fashionshow", mode: "운전", time: "약 35분" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=The+Palazzo+Self+Parking+Las+Vegas&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains",
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=Fashion+Show+Las+Vegas+North+Parking+Garage&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains",
   facts: [["라스베이거스 도착", "17:10 목표"]],
   path: [[35.3733,-119.0187],[35.30,-118.85],[35.22,-118.65],[35.2009,-118.5380],[35.13,-118.45],[35.05,-118.17],[34.98,-117.80],[34.90,-117.40],[34.90,-117.02],[34.9486,-116.8647],[34.90,-116.80],[35.03,-116.55],[35.2656,-116.0744],[35.42,-115.75],[35.61,-115.39],[35.78,-115.32],[35.8385,-115.2715],[35.98,-115.19],[36.124,-115.168]],
   sections: [
-    { type: "parking", label: "주차", lots: [{ n: "캘리코 입구 주차장", fee: "주차비 없음 · 입장료 어른 $8, 서빈 $5, 온이 무료", q: "Calico Ghost Town, 36600 Ghost Town Rd, Yermo, CA" }, { n: "팔라조 셀프 주차장", fee: "수요일이라 하루 $20 (금–일은 $25)", d: "Sands Ave 쪽 입구로 들어가요", q: "The Palazzo Self Parking Garage, Sands Ave, Las Vegas, NV" }, { n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "숙소 · 체크인하고 세워요", q: "Bellagio Self Parking, Las Vegas, NV" }], text: ["주차 후 거리 출구 → Sands Ave 보도 동쪽 → Koval Ln 교차로. 현장 통제 시 열린 보도 이용."] },
+    { type: "parking", label: "주차", lots: [{ n: "캘리코 입구 주차장", fee: "주차비 없음 · 입장료 어른 $8, 서빈 $5, 온이 무료", q: "Calico Ghost Town, 36600 Ghost Town Rd, Yermo, CA" }, { n: "패션쇼 몰 북쪽·남쪽 주차 건물", fee: "무료 · 21:00 이후와 행사가 있는 날은 유료", d: "Mel Torme Way나 Sammy Davis Jr Dr 쪽 입구로 들어가요", q: "Fashion Show Las Vegas North Parking Garage, Las Vegas, NV" }, { n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "숙소 · 체크인하고 세워요", q: "Bellagio Self Parking, Las Vegas, NV" }], text: ["주차 후 Las Vegas Blvd 쪽으로 나와 Spring Mountain Rd 보도를 따라 동쪽으로 걸으면 Sands Ave로 이어지고, Koval Ln 교차로까지 가요. 공사나 통제가 있으면 열린 보도로 돌아가요."] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "12:00 전후 · 캘리코", items: [
         { name: "Calico House Restaurant", photo: "images/food-calicohouse.webp", alt: "Calico House Restaurant 외관", rating: "3.8", ratingSrc: "트립어드바이저",
           meta: "캘리코 유령마을 내부 · 미국식 가정식", desc: ["은광을 본 뒤 차를 다시 타지 않고 마을 안에서 식사하기 좋아요.", "아이와 함께 앉을 자리가 필요하면 입장할 때 하이체어가 있는지 물어보세요."],
           menu: "https://calicohouserestaurant.com/menu-2", map: "https://www.google.com/maps/dir/?api=1&destination=Calico+House+Restaurant" }
       ] },
-      { tag: "저녁", detail: "18:25 · 팔라조 인근", note: "팔라조 인근에서 식사해요." }
+      { tag: "저녁", detail: "18:35 · 패션쇼 몰 인근", note: "패션쇼 몰 안이나 근처에서 식사해요." }
     ] },
     { type: "map", label: "지도",
-      links: [["주차장 → 촬영 지점 도보", "https://www.google.com/maps/dir/?api=1&origin=The+Palazzo+Self+Parking%2C+Las+Vegas%2C+NV&destination=Sands+Ave+%26+Koval+Ln%2C+Las+Vegas%2C+NV&travelmode=walking"], ["스피어 외벽 실시간 영상", "https://www.thesphere.com/xo-stream"]],
+      links: [["주차장 → 촬영 지점 도보", "https://www.google.com/maps/dir/?api=1&origin=Fashion+Show+Las+Vegas%2C+NV&destination=Sands+Ave+%26+Koval+Ln%2C+Las+Vegas%2C+NV&travelmode=walking"], ["스피어 외벽 실시간 영상", "https://www.thesphere.com/xo-stream"]],
       original: { src: "images/d13-map-original.webp", alt: "베이커즈필드 → 테하차피 루프 → 캘리코 → 베이커 → 세븐 매직 마운틴스 → 라스베이거스" } },
     { type: "prep", label: "준비·주의", text: [],
       roads: { routes: [{ hw: ["CA-58", "I-15"] }] },
@@ -58,6 +58,6 @@ TRIP.days.d13 = {
     ],
     labels: [["모하비 사막", 35.35, -117.30]],
     north: "bl",
-    side: { bakersfield: "n", tehachapi: "s", calico: "s", baker: "w", sevenmagic: "w", palazzo: "w" }
+    side: { bakersfield: "n", tehachapi: "s", calico: "s", baker: "w", sevenmagic: "w", fashionshow: "w" }
   }
 };

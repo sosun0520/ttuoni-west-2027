@@ -221,13 +221,15 @@ function dayHTML(day) {
 function overviewHTML() {
   const O = T.overview, pr = projector(O.bounds), P = pr.p;
   let s = `<svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="전체 여행 경로 지도"><rect width="${pr.W}" height="${pr.H}" fill="var(--land)"/><image href="${O.src}" x="0" y="0" width="${pr.W}" height="${pr.H}" preserveAspectRatio="none"/>`;
+  /* 도시 사이 이동만 한 줄로 이어서 그린다(당일 왕복·시내 이동은 빼서 꼬리·끊김이 없게) */
+  const all = [];
   for (const [id] of T.calendar) {
-    const d = T.days[id]; if (!d || !d.map) continue;
-    const o = plansOf(d)[0], pts = (o.path || stopsOf(o, d).map(k => T.places[k].ll)).map(P);
-    if (pts.length < 2) continue;
-    const pl = pts.map(p => p.join(",")).join(" ");
-    s += `<polyline points="${pl}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="${pl}" fill="none" stroke="var(--A)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const d = T.days[id]; if (!d || !d.map || (O.skip || []).includes(id)) continue;
+    const o = plansOf(d)[0], st = stopsOf(o, d).filter(k => T.places[k]);
+    all.push(T.places[st[0]].ll, ...((O.paths || {})[id] || o.path || st.map(k => T.places[k].ll)), T.places[st[st.length - 1]].ll);
   }
+  const pl = all.map(P).map(p => p.join(",")).join(" ");
+  s += `<polyline points="${pl}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="${pl}" fill="none" stroke="var(--A)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   for (const q of O.pins) {
     const [x, y] = P(T.places[q.at].ll), sd = q.side || "e";
     const lx = sd === "w" ? x - 9 : sd === "e" ? x + 9 : x, ly = sd === "n" ? y - 18 : sd === "s" ? y + 16 : y - 3, an = sd === "w" ? "end" : sd === "e" ? "start" : "middle";
