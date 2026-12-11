@@ -578,3 +578,11 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .qrlock svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .qrlock b{font-size:12.5px;font-weight:600;line-height:1.25;padding:0 6px}
 .wl-code .qrlock{z-index:1}.wl-code .qrlock svg{width:44px;height:44px;stroke-width:1.4}.wl-code .qrlock b{font-size:16px}
+/* 메뉴 날짜 목록: 오른쪽 > 화살표 + 줄 사이 구분선 + 누를 때 회색 */
+.sheet.menu .mdays a{grid-template-columns:3.2em 1.6em minmax(0,1fr) 14px;border-radius:0;min-height:52px;-webkit-tap-highlight-color:transparent;transition:background-color .12s}
+.sheet.menu .mdays a::after{content:"";width:8px;height:8px;border-right:1.8px solid var(--mut);border-top:1.8px solid var(--mut);opacity:.6;transform:rotate(45deg);justify-self:end;margin-right:3px}
+.sheet.menu .mdays a+a{border-top:1px solid var(--hair)}
+.sheet.menu .mdays a:active{background:light-dark(#ececec,#2a2a2a);transition:none}
+.sheet.menu .mdays a[aria-current=true],.sheet.menu .mdays a:active{border-radius:12px;border-top-color:transparent}
+.sheet.menu .mdays a[aria-current=true]+a,.sheet.menu .mdays a:active+a{border-top-color:transparent}
+.sheet.menu .mdays a[aria-current=true]::after{border-color:currentColor;opacity:1}
