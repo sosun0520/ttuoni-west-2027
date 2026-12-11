@@ -17,9 +17,9 @@ TRIP.days.d13 = {
   ],
   legs: [
     { from: "bakersfield", to: "tehachapi", mode: "운전", time: "약 44분" },
-    { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 19분", basis: "09:50 출발 → 12:10" },
-    { from: "calico", to: "baker", mode: "운전", time: "약 1시간 11분" },
-    { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 28분", basis: "전시 연장이 확인되지 않으면 생략" },
+    { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:50 출발 → 12:10" },
+    { from: "calico", to: "baker", mode: "운전", time: "약 1시간 10분" },
+    { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분", basis: "전시 연장이 확인되지 않으면 생략" },
     { from: "sevenmagic", to: "palazzo", mode: "운전", time: "약 34분" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=The+Palazzo+Self+Parking+Las+Vegas&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains",

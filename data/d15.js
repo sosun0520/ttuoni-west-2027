@@ -15,7 +15,7 @@ TRIP.days.d15 = {
   ],
   legs: [
     { from: "bellagio", to: "pahrump", mode: "운전", time: "약 1시간 15분", basis: "09:30 → 10:45" },
-    { from: "pahrump", to: "ashmeadows", mode: "운전", time: "약 1시간 9분" },
+    { from: "pahrump", to: "ashmeadows", mode: "운전", time: "약 1시간 10분" },
     { from: "ashmeadows", to: "dantes", mode: "운전", time: "약 1시간 20분", basis: "13:20 → 14:40 · 도로 개방 시" },
     { from: "dantes", to: "zabriskie", mode: "운전", time: "약 51분" },
     { from: "zabriskie", to: "furnace", mode: "운전", time: "약 10분" }
