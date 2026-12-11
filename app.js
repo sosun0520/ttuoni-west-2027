@@ -182,7 +182,7 @@ function watchRoads() {
   }
 }
 const dirURL = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
-const lotsHTML = (lots, active) => { let g0 = null; return `<ul class="lots">${lots.map(l => { const oa = l.opt ? ` data-opt="${l.opt}" ${l.opt === active ? "" : "hidden"}` : ""; const gh = l.g && l.g !== g0 ? `<li class="lg"${oa}>${esc(l.g)}</li>` : ""; g0 = l.g || g0; return `${gh}<li${oa}${l.nolink ? ' class="none"' : ""}><div class="lt">${l.k ? `<i class="lk${/무료/.test(l.k) ? " free" : ""}">${esc(l.k)}</i>` : ""}<b>${esc(l.n)}</b>${l.fee ? `<em class="fee">${esc(l.fee)}</em>` : ""}${l.d ? `<span>${esc(l.d)}</span>` : ""}</div>${l.nolink ? "" : `<a href="${esc(dirURL(l.q))}" target="_blank" rel="noopener">길찾기 ↗</a>`}</li>`; }).join("")}</ul>`; };
+const lotsHTML = (lots, active) => { let g0 = null; return `<ul class="lots">${lots.map(l => { const oa = l.opt ? ` data-opt="${l.opt}" ${l.opt === active ? "" : "hidden"}` : ""; const gh = l.g && l.g !== g0 ? `<li class="lg"${oa}>${esc(l.g)}</li>` : ""; g0 = l.g || g0; return `${gh}<li${oa}${l.nolink ? ' class="none"' : ""}><div class="lt">${l.k ? `<i class="lk${/무료/.test(l.k) ? " free" : ""}">${esc(l.k)}</i>` : ""}<b>${esc(l.n)}</b>${l.fee ? `<em class="fee">${esc(l.fee)}</em>` : ""}${l.d ? `<span>${esc(l.d)}</span>` : ""}</div>${l.nolink ? "" : `<a href="${esc(dirURL(l.ll ? l.ll.join(",") : l.q))}" target="_blank" rel="noopener">길찾기 ↗</a>`}</li>`; }).join("")}</ul>`; };
 function sectionHTML(day, s, active) {
   const id = `${day.id}-${s.type}`;
   switch (s.type) {
