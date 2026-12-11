@@ -9,6 +9,7 @@ TRIP.places = {
   roaringcamp:{ name: "로어링 캠프", en: "Roaring Camp Railroads", ll: [37.0410, -122.0560], side: "e" },
   felton:     { name: "펠턴", en: "Felton", ll: [37.0518, -122.0731], side: "n" },
   losbanos:   { name: "로스바뇨스", en: "Los Banos", ll: [37.0583, -120.8499], side: "n" },
+  kettleman:  { name: "케틀먼 시티", en: "Kettleman City", ll: [36.0083, -119.9618], side: "e" },
   bakersfield:{ name: "베이커즈필드", en: "Bakersfield", ll: [35.3733, -119.0187], side: "s" },
   // 모하비·라스베이거스
   tehachapi:  { name: "테하차피 루프", en: "Tehachapi Loop", ll: [35.2009, -118.5380], side: "s" },
