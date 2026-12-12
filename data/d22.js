@@ -36,10 +36,10 @@ TRIP.days.d22 = {
     { type: "map", label: "지도",
       original: { src: "images/d22-map-original.webp", alt: "로스알토스 → 다운타운 → 구글 → 스탠퍼드 → 피츠제럴드 → 필러 포인트 항구" } },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "구글 방문자센터", items: [
+      { n: "구글 방문자센터", ko: ["구글플렉스", "https://ko.wikipedia.org/wiki/%EA%B5%AC%EA%B8%80%ED%94%8C%EB%A0%89%EC%8A%A4"], items: [
         ["볼거리", "구글 본사 옆에 있는 방문자센터예요. 지붕이 용 비늘 같은 태양광 패널로 덮여 있어요."],
         ["아이와", "구글 스토어에서 안드로이드 캐릭터 기념품을 구경해요."] ] },
-      { n: "스탠퍼드 대학교", items: [
+      { n: "스탠퍼드 대학교", ko: ["스탠퍼드 대학교", "https://ko.wikipedia.org/wiki/%EC%8A%A4%ED%83%A0%ED%8D%BC%EB%93%9C_%EB%8C%80%ED%95%99%EA%B5%90"], items: [
         ["볼거리", "1891년에 문을 연 대학이에요. 붉은 기와지붕과 둥근 아치 복도가 이어진 메인 쿼드 안쪽에, 앞면을 금빛 모자이크로 꾸민 메모리얼 교회가 있어요."],
         ["아이와", "후버 타워는 높이 약 87m 시계탑이에요. 메인 쿼드에서 타워 꼭대기가 보이는 자리를 찾아 가족사진을 찍어요."] ] },
       { n: "피츠제럴드 해양보호구역", items: [
@@ -57,7 +57,7 @@ TRIP.days.d22 = {
       links: [["도로 상태 · CA-92·1", "https://roads.dot.ca.gov/roadscell.php?roadnumber=92+1"], ["보호구역 운영시간", "https://www.smcgov.org/parks/fitzgerald-marine-reserve-hours"], ["1/22 조수 예보", "https://greattides.com/california/half-moon-bay/?tide=2027-01-22"]] },
     { type: "cost", label: "예상 비용", text: ["구글 입장·주차 무료. 해안 주차비는 이용 주차장의 현장 요금표 기준. 가족 식비 별도."] },
     { type: "photos", label: "사진", items: [
-      { src: "images/p-googleplex.webp", cap: "구글 본사 자전거", info: "https://en.wikipedia.org/wiki/Googleplex", url: "https://commons.wikimedia.org/wiki/File:Mountain_View_(CA,_USA),_Charleston_Road,_Google-Fahrr%C3%A4der_--_2022_--_2901.jpg" },
+      { src: "images/p-googleplex.webp", cap: "구글 본사 자전거", info: "https://ko.wikipedia.org/wiki/%EA%B5%AC%EA%B8%80%ED%94%8C%EB%A0%89%EC%8A%A4", url: "https://commons.wikimedia.org/wiki/File:Mountain_View_(CA,_USA),_Charleston_Road,_Google-Fahrr%C3%A4der_--_2022_--_2901.jpg" },
       { src: "images/d22-google.webp", cap: "구글 방문자센터", info: "https://visit.withgoogle.com/" },
       { src: "images/p-fitz.webp", cap: "피츠제럴드 해양보호구역", info: "https://en.wikipedia.org/wiki/Fitzgerald_Marine_Reserve", url: "https://commons.wikimedia.org/wiki/File:JV_Fitzgerald_Marine_Reserve_04_(11013086134).jpg" },
       { src: "images/d22-anemone.webp", cap: "피츠제럴드 · 조간대 말미잘", info: "https://en.wikipedia.org/wiki/Fitzgerald_Marine_Reserve" },

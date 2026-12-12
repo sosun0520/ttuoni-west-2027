@@ -37,7 +37,7 @@ TRIP.days.d18 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "우주항공센터 · 엔데버", items: [
+      { n: "우주항공센터 · 엔데버", ko: ["인데버 우주왕복선", "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8D%B0%EB%B2%84_%EC%9A%B0%EC%A3%BC%EC%99%95%EB%B3%B5%EC%84%A0"], items: [
         ["볼거리", "엔데버는 우주에 25번 다녀온 진짜 우주왕복선이에요. 발사하는 모습처럼 연료 탱크와 로켓을 붙여 세워 두었어요."],
         ["아이와", "왕복선 배 쪽에 붙은 검은 타일을 찾아봐요. 우주에서 돌아올 때 뜨거운 열을 막아 줘요."] ] },
       { n: "자연사박물관", items: [
@@ -71,7 +71,7 @@ TRIP.days.d18 = {
       { src: "images/d18-gems.webp", cap: "보석·광물관", info: "https://nhm.org/experience-nhm/exhibitions-natural-history-museum/gem-and-mineral-hall" },
       { src: "images/d18-dinoview.webp", cap: "공룡관 전경", info: "https://nhm.org/dig-september-2021" },
       { group: "캘리포니아 사이언스 센터" },
-      { src: "images/d18-endeavour.webp", cap: "엔데버", info: "https://en.wikipedia.org/wiki/Space_Shuttle_Endeavour" },
+      { src: "images/d18-endeavour.webp", cap: "엔데버", info: "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8D%B0%EB%B2%84_%EC%9A%B0%EC%A3%BC%EC%99%95%EB%B3%B5%EC%84%A0" },
       { src: "images/d18-tower.webp", cap: "런치타워", info: "https://californiasciencecenter.org/" },
       { src: "images/d18-747.webp", cap: "대한항공 항공관 · 보잉 747", info: "https://californiasciencecenter.org/" },
       { src: "images/d18-mars.webp", cap: "화성 탐사 · 퍼서비어런스 로버", info: "https://californiasciencecenter.org/" }

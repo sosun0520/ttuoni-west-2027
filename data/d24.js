@@ -50,7 +50,7 @@ TRIP.days.d24 = {
         ["볼거리", "Colored Shadows에서 손 그림자 색 바꾸기, 거울·착시 전시"],
         ["아이와", "서빈이는 Tinkering Studio에서 만들기, 온이는 엄마와 거울·착시 체험"],
         ["여유", "시간이 남으면 Living Systems에서 현미경으로 작은 생물 관찰"] ] },
-      { n: "피어 39 K Dock", items: [
+      { n: "피어 39 K Dock", ko: ["피어 39", "https://ko.wikipedia.org/wiki/%ED%94%BC%EC%96%B4_39"], items: [
         ["아이와", "바다사자는 앞발이 크고 귀가 바깥에 보여요. 전날까지 본 코끼리물범·해달과 다른 점을 찾아봐요."] ] }
     ] },
     { type: "prep", label: "준비·주의", cards: [

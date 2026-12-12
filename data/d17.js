@@ -81,7 +81,7 @@ TRIP.days.d17 = {
       { n: "파더 크롤리 전망대", items: [
         ["볼거리", "레인보우 캐니언이 내려다보이는 곳이에요. 협곡 벽이 여러 색 줄무늬로 쌓여 있어요."],
         ["아이와", "가끔 전투기가 협곡 사이로 낮게 날아가요. 소리가 크니 귀를 막을 준비를 해요."] ] },
-      { n: "휘트니산 · 앨라배마 힐스", items: [
+      { n: "휘트니산 · 앨라배마 힐스", ko: ["휘트니산", "https://ko.wikipedia.org/wiki/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%82%B0"], items: [
         ["볼거리", "휘트니산은 알래스카를 빼면 미국에서 가장 높은 산이에요. 높이가 약 4,421m예요."],
         ["아이와", "앨라배마 힐스는 둥근 바위 언덕이라 서부 영화를 많이 찍었어요. 바위 사이 아치 구멍 너머로 휘트니산을 찾아봐요."] ] },
       { n: "레드록 캐니언", items: [
@@ -107,7 +107,7 @@ TRIP.days.d17 = {
     { type: "photos", label: "사진", items: [
       { src: "images/p-crowley.webp", opt: "A", cap: "파더 크롤리 전망대", info: "https://www.nps.gov/places/father-crowley-vista-point-rainbow-canyon.htm", url: "https://commons.wikimedia.org/wiki/File:2013-09-20_17_27_07_Canyon_near_Father_Crowley_Point.JPG" },
       { src: "images/v-lonepine.webp", opt: "A", cap: "론파인", info: "https://en.wikipedia.org/wiki/Lone_Pine,_California", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VC_LonePine_ST_RF_722224619_1280x640.jpg" },
-      { src: "images/v-whitney.webp", opt: "A", cap: "휘트니산", info: "https://en.wikipedia.org/wiki/Mount_Whitney", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2022-04/VC_Mt-Whitney-gty-512474594_RF_1280x640.jpg" },
+      { src: "images/v-whitney.webp", opt: "A", cap: "휘트니산", info: "https://ko.wikipedia.org/wiki/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%82%B0", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2022-04/VC_Mt-Whitney-gty-512474594_RF_1280x640.jpg" },
       { src: "images/v-alabama.webp", opt: "A", cap: "앨라배마 힐스", info: "https://en.wikipedia.org/wiki/Alabama_Hills", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VC_OldHollywood_Module4_LonePine_Stock_RF_504471446_1280x640.jpg" },
       { src: "images/p-panamint.webp", opt: "B", cap: "파나민트 밸리", info: "https://en.wikipedia.org/wiki/Panamint_Valley", url: "https://commons.wikimedia.org/wiki/File:Death_Valley_exit_SR190_view_Panamint_Butt_flash_flood_2013.jpg" },
       { src: "images/v-trona.webp", opt: "B", cap: "트로나 피너클스", info: "https://en.wikipedia.org/wiki/Trona_Pinnacles", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_stop4_tronapinnacles_rf_1078271862.jpg" },

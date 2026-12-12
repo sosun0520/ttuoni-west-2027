@@ -1,7 +1,7 @@
 /* DAY 04 · 1/13 · 베이커즈필드 → 캘리코 → 라스베이거스 */
 TRIP.days.d13 = {
   id: "d13", no: 4, date: "2027-01-13", dow: "수요일", city: "라스베이거스", title: "베이커즈필드 → 캘리코 → 라스베이거스",
-  cover: { src: "images/v-strip.webp", alt: "해 질 녘 라스베이거스 스트립", url: "https://travelnevada.com/wp-content/uploads/2019/07/las-vegas-attractions.jpg", info: "https://en.wikipedia.org/wiki/Las_Vegas_Strip" },
+  cover: { src: "images/v-strip.webp", alt: "해 질 녘 라스베이거스 스트립", url: "https://travelnevada.com/wp-content/uploads/2019/07/las-vegas-attractions.jpg", info: "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%8A%A4%EB%B2%A0%EC%9D%B4%EA%B1%B0%EC%8A%A4_%EC%8A%A4%ED%8A%B8%EB%A6%BD" },
   rows: [
     { t: "08:00", title: "기상·조식", desc: "짐 정리와 체크아웃" },
     { t: "08:45", place: "bakersfield", act: "출발", desc: "CA-58 동쪽 방향" },
@@ -42,7 +42,7 @@ TRIP.days.d13 = {
       { n: "테하차피 루프", items: [
         ["볼거리", "긴 화물열차가 산을 한 바퀴 감아 오르면서 자기 기차 위를 지나가요. 세계에서 손꼽히는 기찻길 명소예요."],
         ["아이와", "기차 칸 수를 같이 세어 봐요. 100칸이 넘는 기차도 있어요."] ] },
-      { n: "캘리코", items: [
+      { n: "캘리코", ko: ["캘리코", "https://ko.wikipedia.org/wiki/%EC%BA%98%EB%A6%AC%EC%BD%94_%28%EC%BA%98%EB%A6%AC%ED%8F%AC%EB%8B%88%EC%95%84%EC%A3%BC%29"], items: [
         ["볼거리", "1880년대에 은을 캐던 광산 마을을 되살린 곳이에요. 나무 보도와 옛 가게가 늘어선 서부 영화 같은 거리예요."],
         ["아이와", "광산 굴과 옛날 학교, 보안관 사무실을 찾아봐요."] ] },
       { n: "베이커 대형 온도계", items: [
@@ -67,12 +67,12 @@ TRIP.days.d13 = {
       links: [["도로 상태 · CA-58·I-15", "https://roads.dot.ca.gov/roadscell.php?roadnumber=58+15"]] },
     { type: "photos", label: "사진", items: [
       { src: "images/p-tehachapi.webp", cap: "테하차피 루프", info: "https://en.wikipedia.org/wiki/Tehachapi_Loop", url: "https://commons.wikimedia.org/wiki/File:Tehachapi_Loop_(318837808).jpg" },
-      { src: "images/p-calico.webp", cap: "캘리코 고스트타운", info: "https://en.wikipedia.org/wiki/Calico,_San_Bernardino_County,_California", url: "https://commons.wikimedia.org/wiki/File:Calico_Ghost_Town2016_(5).JPG" },
+      { src: "images/p-calico.webp", cap: "캘리코 고스트타운", info: "https://ko.wikipedia.org/wiki/%EC%BA%98%EB%A6%AC%EC%BD%94_%28%EC%BA%98%EB%A6%AC%ED%8F%AC%EB%8B%88%EC%95%84%EC%A3%BC%29", url: "https://commons.wikimedia.org/wiki/File:Calico_Ghost_Town2016_(5).JPG" },
       { src: "images/p-baker.webp", cap: "베이커 대형 온도계", info: "https://en.wikipedia.org/wiki/Baker,_California", url: "https://commons.wikimedia.org/wiki/File:Baker_CA_-_World%27s_Tallest_Thermometer.jpg" },
       { src: "images/d13-alien.webp", cap: "베이커 · Alien Fresh Jerky", info: "https://alienfreshjerky.com/" },
       { src: "images/v-7magic.webp", cap: "세븐 매직 마운틴스", info: "https://en.wikipedia.org/wiki/Seven_Magic_Mountains", url: "https://sevenmagicmountains.com/wp-content/uploads/2015/12/7MM-3-web.jpg" },
       { src: "images/d13-sphere.webp", cap: "스피어 외관 야경", info: "https://www.thesphere.com/xo-stream" },
-      { src: "images/v-strip.webp", cap: "라스베이거스 스트립", info: "https://en.wikipedia.org/wiki/Las_Vegas_Strip", url: "https://travelnevada.com/wp-content/uploads/2019/07/las-vegas-attractions.jpg" }
+      { src: "images/v-strip.webp", cap: "라스베이거스 스트립", info: "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%8A%A4%EB%B2%A0%EC%9D%B4%EA%B1%B0%EC%8A%A4_%EC%8A%A4%ED%8A%B8%EB%A6%BD", url: "https://travelnevada.com/wp-content/uploads/2019/07/las-vegas-attractions.jpg" }
     ] }
   ],
   map: {

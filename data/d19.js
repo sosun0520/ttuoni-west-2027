@@ -1,7 +1,7 @@
 /* DAY 10 · 1/19 · 게티 센터 → 그리피스 천문대 */
 TRIP.days.d19 = {
   id: "d19", no: 10, date: "2027-01-19", dow: "화요일", city: "LA", title: "게티 센터 → 그리피스 천문대",
-  cover: { src: "images/v-griffith.webp", alt: "언덕 위 그리피스 천문대", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-07/VC_Griffith-Observatory_gty-1265230030-RF_1280x640.jpg", info: "https://en.wikipedia.org/wiki/Griffith_Observatory" },
+  cover: { src: "images/v-griffith.webp", alt: "언덕 위 그리피스 천문대", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-07/VC_Griffith-Observatory_gty-1265230030-RF_1280x640.jpg", info: "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4_%EC%B2%9C%EB%AC%B8%EB%8C%80" },
   rows: [
     { t: "08:30", title: "기상·조식", desc: "게티 센터로 이동" },
     { t: "09:45", q: "목표", place: "getty", title: "게티 센터 도착", desc: "주차·입장 준비", booking: "getty" },
@@ -38,11 +38,11 @@ TRIP.days.d19 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "게티 센터", items: [
+      { n: "게티 센터", ko: ["게티 센터", "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%8B%B0_%EC%84%BC%ED%84%B0"], items: [
         ["볼거리", "반 고흐 〈붓꽃〉, 정원 가운데 물 위의 진달래 미로, 남쪽 끝 선인장 정원에서 보는 LA 시내"],
         ["아이와", "Art Detective 카드에 나온 작품을 찾으면 하나씩 표시해요. 트램은 맨 앞 칸에 타면 경치가 잘 보여요."],
         ["사진", "하얀 돌 건물과 정원 계단 앞에서 가족사진"] ] },
-      { n: "그리피스 천문대", items: [
+      { n: "그리피스 천문대", ko: ["그리피스 천문대", "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4_%EC%B2%9C%EB%AC%B8%EB%8C%80"], items: [
         ["볼거리", "지구가 도는 것을 보여 주는 푸코의 진자, 번개 치는 테슬라 코일, 벽 한 면을 채운 우주 사진 The Big Picture"],
         ["아이와", "진자가 둥글게 세워 둔 핀을 쓰러뜨리는 순간을 기다려 봐요. 테슬라 코일은 소리가 커서 온이 귀를 막아 주면 좋아요."],
         ["사진", "해 질 녘 옥상 테라스에서 할리우드 사인과 LA 시내 불빛"] ] }
@@ -58,14 +58,14 @@ TRIP.days.d19 = {
       links: [["게티 관람·예약", "https://www.getty.edu/visit/center/"], ["테슬라 코일 시연", "https://griffithobservatory.lacity.gov/exhibits/wilder-hall-of-the-eye/tesla-coil/"], ["자이스 망원경", "https://griffithobservatory.lacity.gov/exhibits/telescopes/zeiss-telescopes/"]] },
     { type: "cost", label: "예상 비용", text: ["게티 4인 입장·트램 무료, 주차 $25 예상. 그리피스 일반 전시·테슬라 코일·망원경 무료. 그리피스 주차·식비 별도."] },
     { type: "photos", label: "사진", items: [
-      { src: "images/d19-tram.webp", cap: "게티 센터 트램", info: "https://en.wikipedia.org/wiki/Getty_Center" },
-      { src: "images/v-getty.webp", cap: "게티 센터 테라스", info: "https://en.wikipedia.org/wiki/Getty_Center", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/vc_spotlightthegettycenter_module3_dining_st_ed_336728354_1280x640.jpg" },
-      { src: "images/v-gettyaerial.webp", cap: "게티 센터", info: "https://en.wikipedia.org/wiki/Getty_Center", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-04/VC_Free-LA_Hero_Getty-Center_SUPPLIED_1280x640.jpg" },
-      { src: "images/p-gettygarden.webp", cap: "게티 센터 중앙 정원", info: "https://en.wikipedia.org/wiki/Getty_Center", url: "https://commons.wikimedia.org/wiki/File:Flickr_-_brewbooks_-_The_Central_Garden,_Getty_Center_(2).jpg" },
-      { src: "images/v-griffith.webp", cap: "그리피스 천문대", info: "https://en.wikipedia.org/wiki/Griffith_Observatory", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-07/VC_Griffith-Observatory_gty-1265230030-RF_1280x640.jpg" },
-      { src: "images/v-griffithdusk.webp", cap: "해 질 녘 그리피스 천문대", info: "https://en.wikipedia.org/wiki/Griffith_Observatory", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_LACity_T9_Pedro%20Szekely_5895986083_b3f08af4aa_o_1280x642_0.jpg" },
+      { src: "images/d19-tram.webp", cap: "게티 센터 트램", info: "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%8B%B0_%EC%84%BC%ED%84%B0" },
+      { src: "images/v-getty.webp", cap: "게티 센터 테라스", info: "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%8B%B0_%EC%84%BC%ED%84%B0", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/vc_spotlightthegettycenter_module3_dining_st_ed_336728354_1280x640.jpg" },
+      { src: "images/v-gettyaerial.webp", cap: "게티 센터", info: "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%8B%B0_%EC%84%BC%ED%84%B0", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-04/VC_Free-LA_Hero_Getty-Center_SUPPLIED_1280x640.jpg" },
+      { src: "images/p-gettygarden.webp", cap: "게티 센터 중앙 정원", info: "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%8B%B0_%EC%84%BC%ED%84%B0", url: "https://commons.wikimedia.org/wiki/File:Flickr_-_brewbooks_-_The_Central_Garden,_Getty_Center_(2).jpg" },
+      { src: "images/v-griffith.webp", cap: "그리피스 천문대", info: "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4_%EC%B2%9C%EB%AC%B8%EB%8C%80", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-07/VC_Griffith-Observatory_gty-1265230030-RF_1280x640.jpg" },
+      { src: "images/v-griffithdusk.webp", cap: "해 질 녘 그리피스 천문대", info: "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4_%EC%B2%9C%EB%AC%B8%EB%8C%80", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/VCW_D_LACity_T9_Pedro%20Szekely_5895986083_b3f08af4aa_o_1280x642_0.jpg" },
       { src: "images/p-hollywood.webp", cap: "할리우드 사인", info: "https://en.wikipedia.org/wiki/Hollywood_Sign", url: "https://commons.wikimedia.org/wiki/File:Hollywood_Sign_from_Griffith_Observatory.jpg" },
-      { src: "images/p-lanight.webp", cap: "그리피스에서 본 LA 야경", info: "https://en.wikipedia.org/wiki/Griffith_Observatory", url: "https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_from_the_Griffith_Observatory_(5435554460).jpg" }
+      { src: "images/p-lanight.webp", cap: "그리피스에서 본 LA 야경", info: "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%ED%94%BC%EC%8A%A4_%EC%B2%9C%EB%AC%B8%EB%8C%80", url: "https://commons.wikimedia.org/wiki/File:Downtown_Los_Angeles_from_the_Griffith_Observatory_(5435554460).jpg" }
     ] }
   ],
   map: {

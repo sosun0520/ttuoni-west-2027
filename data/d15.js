@@ -28,11 +28,11 @@ TRIP.days.d15 = {
         ["볼거리", "퍼피시는 손가락 한 마디만 한 작은 물고기예요. 이 사막의 따뜻한 샘에만 살아요. 샘물이 1년 내내 따뜻해서 겨울에도 헤엄치는 모습을 볼 수 있어요."],
         ["아이와", "크리스털 스프링 나무 데크 산책로에서 맑은 물속을 들여다보며 찾아요. 1월에는 은회색이에요. 수컷이 파랗게 빛나는 건 봄부터예요."],
         ["동선", "데블스 홀은 철망 너머 깊은 구멍이라 물고기가 거의 안 보여요. 크리스털 스프링에 시간을 더 써요."] ] },
-      { n: "단테스 뷰", items: [
+      { n: "단테스 뷰", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "해발 약 1,670m 전망대예요. 바로 아래 배드워터(해발 -86m)와 높이 차가 1.7km가 넘어요. 하얀 소금 평원과 맞은편 산줄기가 한눈에 보여요."],
         ["아이와", "차로 전망대 바로 앞까지 올라가서 거의 걷지 않아요. 다음 날 갈 배드워터 소금 평원을 위에서 미리 찾아봐요."],
         ["준비", "1월에는 바람이 세고 아래보다 꽤 추워요. 차에서 내리기 전에 겉옷을 챙겨요."] ] },
-      { n: "자브리스키 포인트", items: [
+      { n: "자브리스키 포인트", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "아주 오래전 호수 바닥에 쌓인 흙이 깎여서 생긴 주름진 언덕이에요. 해가 낮아지면 금빛과 주황빛으로 물들어요."],
         ["아이와", "주차장에서 포장된 오르막길로 5분쯤 걸으면 전망대예요. 유모차도 갈 수 있지만 경사가 조금 있어요."] ] }
     ] },
@@ -59,7 +59,7 @@ TRIP.days.d15 = {
       roads: { routes: [{ hw: ["CA-127", "CA-190"] }], park: "데스밸리 공원 안" },
       links: [["도로 상태 · CA-127·190", "https://roads.dot.ca.gov/roadscell.php?roadnumber=127+190"], ["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },
     { type: "photos", label: "사진", items: [
-      { src: "images/p-dvsign.webp", cap: "데스밸리 국립공원", info: "https://en.wikipedia.org/wiki/Death_Valley_National_Park", url: "https://commons.wikimedia.org/wiki/File:Death_Valley_National_Park_Entrance_2009-12-17_(01).jpg" },
+      { src: "images/p-dvsign.webp", cap: "데스밸리 국립공원", info: "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90", url: "https://commons.wikimedia.org/wiki/File:Death_Valley_National_Park_Entrance_2009-12-17_(01).jpg" },
       { src: "images/p-ash.webp", cap: "애시 메도스 오아시스", info: "https://en.wikipedia.org/wiki/Ash_Meadows_National_Wildlife_Refuge", url: "https://commons.wikimedia.org/wiki/File:Ash_Meadows_Crystal_Spring_1.jpg" },
       { src: "images/p-dantes.webp", cap: "단테스 뷰", info: "https://en.wikipedia.org/wiki/Dante%27s_View", url: "https://commons.wikimedia.org/wiki/File:Death_Valley_from_Dante%27s_View.jpg" },
       { src: "images/v-zabriskie.webp", cap: "자브리스키 포인트", info: "https://en.wikipedia.org/wiki/Zabriskie_Point", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/cn_blog_influencercontent_haleyplotkin_supplied_dl1a0782.jpg" },

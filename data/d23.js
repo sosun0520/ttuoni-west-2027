@@ -2,7 +2,7 @@
 TRIP.days.d23 = {
   id: "d23", no: 14, date: "2027-01-23", dow: "토요일", city: "샌프란시스코", title: "과학 아카데미 → 드영 전망대 → 케이블카 박물관 → 케이블카 → 재팬타운",
   passes: [TRIP.c3pass],
-  cover: { src: "images/v-cablecar.webp", alt: "언덕길을 오르는 케이블카", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-04/VC_San-Francisco_gty-2201055943-RF_1280x640.jpg", info: "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system" },
+  cover: { src: "images/v-cablecar.webp", alt: "언덕길을 오르는 케이블카", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-04/VC_San-Francisco_gty-2201055943-RF_1280x640.jpg", info: "https://ko.wikipedia.org/wiki/%EC%83%8C%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94_%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" },
   rows: [
     { t: "07:45", title: "기상·조식", desc: "체크아웃 · 짐 보관 준비" },
     { t: "08:30", place: "paloalto", title: "팔로알토권 출발", desc: "골든게이트 파크 이동 · 주차 후 입장" },
@@ -42,14 +42,14 @@ TRIP.days.d23 = {
       original_images: [{ src: "images/d23-map-original.webp", alt: "자가용·택시·도보·케이블카로 구분한 샌프란시스코 지도", legend: [["렌터카", "#2f6db5"], ["택시", "#c08a2d"], ["도보", "#16a36e"], ["케이블카", "#8a3fa0"]] }],
       links: [["아카데미 → 드영 미술관 도보", "https://www.google.com/maps/dir/?api=1&origin=California+Academy+of+Sciences&destination=de+Young+Museum&travelmode=walking"], ["주차장 → 박물관 길찾기", "https://www.google.com/maps/dir/?api=1&origin=Japan+Center+Garage+San+Francisco&destination=San+Francisco+Cable+Car+Museum"]] },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "캘리포니아 과학 아카데미", items: [
+      { n: "캘리포니아 과학 아카데미", ko: ["캘리포니아 과학 아카데미", "https://ko.wikipedia.org/wiki/%EC%BA%98%EB%A6%AC%ED%8F%AC%EB%8B%88%EC%95%84_%EA%B3%BC%ED%95%99_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8"], items: [
         ["아이와", "Timescapes는 만 4세부터 볼 수 있어요. 그동안 온이는 엄마와 Curiosity Grove에서 놀아요."],
         ["순서", "Junior Scientist Adventure 시간이 열대우림과 겹치면 열대우림을 먼저 봐요."],
         ["동선", "열대우림은 나선형으로 꼭대기까지 올라간 뒤 엘리베이터로 지하 수족관 터널로 내려와요."],
         ["볼거리", "리빙 루프에서는 풀과 꽃으로 덮인 둥근 지붕 언덕을 봐요."] ] },
       { n: "드영 미술관 하몬 전망대", items: [
         ["볼거리", "9층 유리창으로 골든게이트 파크와 시내, 멀리 태평양까지 한 바퀴 돌아보며 봐요."] ] },
-      { n: "케이블카 박물관", items: [
+      { n: "케이블카 박물관", ko: ["샌프란시스코 케이블카", "https://ko.wikipedia.org/wiki/%EC%83%8C%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94_%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4"], items: [
         ["볼거리", "케이블을 감는 커다란 바퀴들이 실제로 돌아가는 모습과, 지하에서 케이블이 들어오는 곳"],
         ["다음 이동", "California & Powell까지 걸어서 8–12분 → Van Ness 방향 케이블카 8–12분 → 재팬타운까지 걸어서 18–25분"] ] }
     ] },
@@ -70,7 +70,7 @@ TRIP.days.d23 = {
       { src: "images/p-livingroof.webp", cap: "리빙 루프", info: "https://www.calacademy.org/exhibits/living-roof", url: "https://commons.wikimedia.org/wiki/File:Living_Roof_-_California_Academy_of_Sciences.jpg" },
       { src: "images/v-deyoung.webp", cap: "드영 미술관", info: "https://en.wikipedia.org/wiki/De_Young_Museum", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-04/VC_San-Francisco_De-Young_SUPPLIED_1280x640.jpg" },
       { src: "images/p-ccmuseum.webp", cap: "케이블카 박물관", info: "https://en.wikipedia.org/wiki/San_Francisco_Cable_Car_Museum", url: "https://commons.wikimedia.org/wiki/File:Cable_Car_Power_House_MC.jpg" },
-      { src: "images/v-cablecar.webp", cap: "케이블카", info: "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-04/VC_San-Francisco_gty-2201055943-RF_1280x640.jpg" },
+      { src: "images/v-cablecar.webp", cap: "케이블카", info: "https://ko.wikipedia.org/wiki/%EC%83%8C%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94_%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2026-04/VC_San-Francisco_gty-2201055943-RF_1280x640.jpg" },
       { src: "images/v-japantown.webp", cap: "재팬타운 평화탑", info: "https://en.wikipedia.org/wiki/Japantown,_San_Francisco", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/2024-01/VC_SEO_San-Francisco-Japantown_Hero_Northern-California-Cherry-Blossom-Festival_SUPPLIED_1280x640.jpg" }
     ] }
   ],

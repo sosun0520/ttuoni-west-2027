@@ -41,16 +41,16 @@ TRIP.days.d14 = {
       ] }
     ] },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "미드호", items: [
+      { n: "미드호", ko: ["미드호", "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%93%9C%ED%98%B8"], items: [
         ["볼거리", "후버댐이 콜로라도강을 막아서 생긴 호수예요. 미국에서 물을 가장 많이 담을 수 있는 인공 호수예요."],
         ["아이와", "방문자센터 전시에서 사막에 사는 동물과 호수의 물이 어디로 가는지 찾아봐요."] ] },
-      { n: "스트립", items: [
+      { n: "스트립", ko: ["라스베이거스 스트립", "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%8A%A4%EB%B2%A0%EC%9D%B4%EA%B1%B0%EC%8A%A4_%EC%8A%A4%ED%8A%B8%EB%A6%BD"], items: [
         ["볼거리", "베네시안 안에는 이탈리아 베네치아처럼 운하와 곤돌라가 있고, 천장은 하늘처럼 칠해져 있어요."],
         ["아이와", "벨라지오 온실은 계절마다 꽃과 장식이 바뀌어요. 이번엔 어떤 동물 장식이 있는지 찾아봐요."] ] },
       { n: "O쇼 · 분수쇼", items: [
         ["볼거리", "O쇼 무대는 커다란 수영장이에요. 물이 무대가 됐다가 순식간에 바닥이 돼요."],
         ["아이와", "벨라지오 분수는 밤에 15분마다 음악에 맞춰 춤춰요. 물줄기가 얼마나 높이 올라가는지 봐요."] ] },
-      { n: "후버댐", items: [
+      { n: "후버댐", ko: ["후버 댐", "https://ko.wikipedia.org/wiki/%ED%9B%84%EB%B2%84_%EB%8C%90"], items: [
         ["볼거리", "발전소 투어는 엘리베이터로 협곡 바위 안까지 내려가 거대한 발전기들을 바로 위에서 봐요."],
         ["아이와", "댐 위 두 탑의 시계가 1시간 차이가 나요. 네바다와 애리조나 시간이 달라서예요. 주 경계선을 한 발씩 걸쳐 서 보기."],
         ["사진", "방문자센터 꼭대기 전망대에서 댐 아래쪽 강과 다리를 한 번에 담아요."] ] }
@@ -67,9 +67,9 @@ TRIP.days.d14 = {
         ["O쇼 입장", "문은 공연 30분 전에 열려요. 공연이 시작되면 문이 닫혀 중간 쉬는 때까지 들어갈 수 없어요."] ] } ], text: [],
       links: [["후버댐 투어·포함 시설", "https://www.usbr.gov/lc/hooverdam/service/index.html"], ["후버댐 주차·보안검색", "https://www.usbr.gov/lc/hooverdam/service/directions.html"], ["미드호 방문자센터", "https://www.nps.gov/lake/planyourvisit/visitorcenters.htm"]] },
     { type: "photos", label: "사진", items: [
-      { src: "images/p-hoover.webp", cap: "후버댐", info: "https://en.wikipedia.org/wiki/Hoover_Dam", url: "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg" },
-      { src: "images/d14-hoover.webp", cap: "후버댐 발전소 내부", info: "https://en.wikipedia.org/wiki/Hoover_Dam" },
-      { src: "images/p-lakemead.webp", cap: "미드호", info: "https://en.wikipedia.org/wiki/Lake_Mead", url: "https://commons.wikimedia.org/wiki/File:Sentinel_Island_in_Lake_Mead,_Lake_Mead_National_Recreation_Area,_Nevada.jpg" },
+      { src: "images/p-hoover.webp", cap: "후버댐", info: "https://ko.wikipedia.org/wiki/%ED%9B%84%EB%B2%84_%EB%8C%90", url: "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg" },
+      { src: "images/d14-hoover.webp", cap: "후버댐 발전소 내부", info: "https://ko.wikipedia.org/wiki/%ED%9B%84%EB%B2%84_%EB%8C%90" },
+      { src: "images/p-lakemead.webp", cap: "미드호", info: "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%93%9C%ED%98%B8", url: "https://commons.wikimedia.org/wiki/File:Sentinel_Island_in_Lake_Mead,_Lake_Mead_National_Recreation_Area,_Nevada.jpg" },
       { src: "images/v-gondola.webp", cap: "베네시안 곤돌라", info: "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas", url: "https://travelnevada.com/wp-content/uploads/2024/04/Gondola-Ride-at-the-Venetian-1024x576-1.jpg" },
       { src: "images/d14-wynn.webp", cap: "윈 호텔", info: "https://en.wikipedia.org/wiki/Wynn_Las_Vegas" },
       { src: "images/v-venetian.webp", cap: "베네시안 호텔", info: "https://en.wikipedia.org/wiki/The_Venetian_Las_Vegas", url: "https://www.venetianlasvegas.com/content/dam/vlvweb/towers/exterior-1_1200x800.jpg" },

@@ -28,16 +28,16 @@ TRIP.days.d16 = {
     { type: "map", label: "지도",
       original: { src: "images/d16-map-original.webp", alt: "퍼니스 크릭 → 배드워터 → 내추럴 브리지 → 아티스트 팔레트 → 퍼니스 크릭 → 메스키트 모래언덕" } },
     { type: "guide", label: "관람 안내", cards: [
-      { n: "배드워터", items: [
+      { n: "배드워터", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "북아메리카에서 가장 낮은 땅이에요. 바다보다 86m 낮아요."],
         ["아이와", "뒤쪽 절벽 높은 곳에 '바다 높이' 표지판이 있어요. 그만큼 아래에 서 있는 거예요. 소금 바닥의 육각형 무늬도 찾아봐요."] ] },
-      { n: "내추럴 브리지", items: [
+      { n: "내추럴 브리지", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "물이 바위를 깎아 만든 커다란 돌다리예요."],
         ["동선", "주차장에서 약 800m 자갈 오르막이에요. 다리까지 갔다가 돌아와요."] ] },
-      { n: "아티스트 팔레트", items: [
+      { n: "아티스트 팔레트", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "땅속 광물 때문에 언덕이 분홍, 초록, 보라, 노랑으로 물들어 물감 팔레트처럼 보여요."],
         ["아이와", "몇 가지 색이 보이는지 세어 봐요."] ] },
-      { n: "메스키트 모래언덕", items: [
+      { n: "메스키트 모래언덕", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "데스밸리에서 가장 찾기 쉬운 모래언덕이에요. 가장 높은 언덕은 30m쯤 돼요."],
         ["아이와", "모래 위 작은 동물 발자국을 찾아봐요. 해가 지면 별이 하나씩 나타나요."] ] }
     ] },
@@ -54,7 +54,7 @@ TRIP.days.d16 = {
       links: [["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },
     { type: "photos", label: "사진", items: [
       { src: "images/v-badwatersign.webp", cap: "배드워터 소금평원", info: "https://en.wikipedia.org/wiki/Badwater_Basin", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_stop8_badwaterbasin_rf_569184953.jpg" },
-      { src: "images/p-natbridge.webp", cap: "내추럴 브리지", info: "https://en.wikipedia.org/wiki/Death_Valley_National_Park", url: "https://commons.wikimedia.org/wiki/File:Natural_Bridge_Canyon_Death_Valley.jpg" },
+      { src: "images/p-natbridge.webp", cap: "내추럴 브리지", info: "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90", url: "https://commons.wikimedia.org/wiki/File:Natural_Bridge_Canyon_Death_Valley.jpg" },
       { src: "images/p-palette.webp", cap: "아티스트 팔레트", info: "https://en.wikipedia.org/wiki/Artists_Drive", url: "https://commons.wikimedia.org/wiki/File:Artists_Drive,_Death_Valley.jpg" },
       { src: "images/v-dunes2.webp", cap: "메스키트 모래언덕", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_stop5_mesquiteflatsanddunes_rm_737456697.jpg" },
       { src: "images/v-dunes.webp", cap: "메스키트 모래언덕", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg" },

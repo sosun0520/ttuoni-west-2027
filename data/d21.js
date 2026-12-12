@@ -1,7 +1,7 @@
 /* DAY 12 · 1/21 · 몬터레이 수족관 → 카멜 → 팔로알토 */
 TRIP.days.d21 = {
   id: "d21", no: 12, date: "2027-01-21", dow: "목요일", city: "몬터레이·카멜", title: "몬터레이 수족관 → 카멜 → 팔로알토",
-  cover: { src: "images/v-kelp.webp", alt: "몬터레이 수족관 켈프 숲", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium" },
+  cover: { src: "images/v-kelp.webp", alt: "몬터레이 수족관 켈프 숲", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80" },
   rows: [
     { t: "08:30–09:30", title: "기상·조식", desc: "체크아웃" },
     { t: "09:45", place: "aquarium", title: "수족관 도착", desc: "주차·입장 준비" },
@@ -44,7 +44,7 @@ TRIP.days.d21 = {
       { n: "카멜 마을 · 카멜 비치", items: [
         ["볼거리", "동화책에 나올 법한 뾰족 지붕 오두막집이 골목마다 숨어 있어요."],
         ["아이와", "하얀 모래 해변이라 모래놀이하기 좋아요. 강아지와 산책 나온 사람이 많아요."] ] },
-      { n: "몬터레이 베이 수족관", items: [
+      { n: "몬터레이 베이 수족관", ko: ["몬터레이 베이 수족관", "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80"], items: [
         ["볼거리", "해달 수조, 2층 높이 켈프 숲, 큰 창으로 보는 Open Sea, 빛나는 해파리 전시"],
         ["아이와", "새로 연 가족 전시관 Ocean in Motion은 2–6세 눈높이라 온이가 아프리카펭귄을 보고 물놀이하며 쉬어 가기 좋아요. 가오리 터치풀에서는 손바닥을 펴고 살살 만져요."],
         ["사진", "뒤쪽 바다 데크에서 몬터레이만을 배경으로 · 운이 좋으면 바다에서 노는 야생 해달도 보여요."] ] }
@@ -61,13 +61,13 @@ TRIP.days.d21 = {
       roads: { routes: [{ hw: ["CA-1", "CA-156", "US-101"] }] },
       links: [["도로 상태 · CA-1·156·US-101", "https://roads.dot.ca.gov/roadscell.php?roadnumber=1+156+101"], ["공식 프로그램 안내", "https://www.montereybayaquarium.org/visit/schedule"]] },
     { type: "photos", label: "사진", items: [
-      { src: "images/v-mbadeck.webp", cap: "몬터레이 베이 수족관", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/buildings/exteriors-and-tide-pool-deck/back-deck-TR19-0023.jpg" },
-      { src: "images/v-otters.webp", cap: "해달", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-spa-TR25-0694.jpg" },
-      { src: "images/v-otterpup.webp", cap: "해달", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-pup-surrogate-rw12-451.jpg" },
-      { src: "images/v-kelp.webp", cap: "켈프 숲", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg" },
-      { src: "images/v-sardines.webp", cap: "켈프 숲 · 정어리 떼", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://assets.montereybayaquarium.org/general/images/exhibits/kelp-forest/kelp-forest-sardines-tr17-0715.jpg" },
+      { src: "images/v-mbadeck.webp", cap: "몬터레이 베이 수족관", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/buildings/exteriors-and-tide-pool-deck/back-deck-TR19-0023.jpg" },
+      { src: "images/v-otters.webp", cap: "해달", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-spa-TR25-0694.jpg" },
+      { src: "images/v-otterpup.webp", cap: "해달", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/marine-mammals/sea-otter-pup-surrogate-rw12-451.jpg" },
+      { src: "images/v-kelp.webp", cap: "켈프 숲", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/exhibits/kelp-forest/kelp-forest-TR23-0521.jpeg" },
+      { src: "images/v-sardines.webp", cap: "켈프 숲 · 정어리 떼", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://assets.montereybayaquarium.org/general/images/exhibits/kelp-forest/kelp-forest-sardines-tr17-0715.jpg" },
       { src: "images/d21-opensea.webp", cap: "Open Sea 대형 수조", info: "https://www.montereybayaquarium.org/" },
-      { src: "images/v-jelly.webp", cap: "해파리 전시", info: "https://en.wikipedia.org/wiki/Monterey_Bay_Aquarium", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/invertebrates/moon-jelly-tr19-0303.jpg" },
+      { src: "images/v-jelly.webp", cap: "해파리 전시", info: "https://ko.wikipedia.org/wiki/%EB%AA%AC%ED%84%B0%EB%A0%88%EC%9D%B4_%EB%B2%A0%EC%9D%B4_%EC%88%98%EC%A1%B1%EA%B4%80", url: "https://d1v5k86lqgwnzg.cloudfront.net/assets/images/animals/invertebrates/moon-jelly-tr19-0303.jpg" },
       { src: "images/p-carmelcottage.webp", cap: "카멜 동화풍 오두막", info: "https://en.wikipedia.org/wiki/Carmel-by-the-Sea,_California", url: "https://commons.wikimedia.org/wiki/File:Carmel_Weavers_Studio_outside_entrance.jpg" },
       { src: "images/p-carmelbeach.webp", cap: "카멜 비치 일몰", info: "https://en.wikipedia.org/wiki/Carmel_Beach", url: "https://commons.wikimedia.org/wiki/File:-Lovebirds_on_Carmel_Beach,_at_sunset_(51540271068).jpg" }
     ] }
