@@ -8,7 +8,7 @@ TRIP.days.d13 = {
     { t: "09:30–09:50", place: "tehachapi", desc: "전망대에서 선로가 한 바퀴 감아 도는 모습 보고 사진 · 기차는 09:50까지만 기다려요. 넘기면 라스베이거스 17:10 도착이 어려워요. · 화물열차라 시간표는 없어요." },
     { t: "12:10–13:25", place: "calico", title: "캘리코 관광·점심", desc: "메인 거리와 Calico House Restaurant · 테하차피 루프에서 차로 약 2시간 20분 · 늦어지면 바스토에서 점심만 먹고 라스베이거스로" },
     { t: "14:35–14:55", place: "baker", title: "베이커 외계인 가게·휴식", desc: "Alien Fresh Jerky · 화장실·간식" },
-    { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 전시 연장·현장 접근 확인 시 방문", fixed: true },
+    { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 네바다 미술관 답장(12/11): 1/13까지 지금 자리에 그대로 있어요", fixed: true },
     { t: "17:10–17:35", place: "fashionshow", title: "패션쇼 몰 주차·촬영 지점으로 걷기", desc: "라스베이거스 도착 목표. 북쪽·남쪽 주차 건물에 무료로 세우고 Spring Mountain Rd에서 Sands Ave로 이어서 걸어요 · 약 1.5km, 20–25분" },
     { t: "17:35–18:10", title: "스피어 외관 야경·가족사진", desc: "해가 16:47에 져서 17:30이면 완전히 어두워 외벽 영상이 가장 선명해요. · Sands Ave × Koval Ln 인근의 열린 보도에서 외벽 LED를 보고 가족사진 촬영. 도착이 늦거나 아이들이 피곤하면 관람 시간을 줄여요. · 외벽 영상은 고정 시간표가 없어 당일 영상·보행로 통제 확인 · 예약 없이 관람" },
     { t: "18:10–18:35", title: "패션쇼 몰 쪽으로 걷기", desc: "Sands Ave를 따라 식사 장소로 이동 · 약 20–25분" },
@@ -19,7 +19,7 @@ TRIP.days.d13 = {
     { from: "bakersfield", to: "tehachapi", mode: "운전", time: "약 44분" },
     { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:50 출발 → 12:10" },
     { from: "calico", to: "baker", mode: "운전", time: "약 1시간 10분" },
-    { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분", basis: "전시 연장이 확인되지 않으면 생략" },
+    { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분" },
     { from: "sevenmagic", to: "fashionshow", mode: "운전", time: "약 35분" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=Fashion+Show+Las+Vegas+North+Parking+Garage&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains",
