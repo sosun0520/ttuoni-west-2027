@@ -586,3 +586,5 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .sheet.menu .mdays a[aria-current=true],.sheet.menu .mdays a:active{border-radius:12px;border-top-color:transparent}
 .sheet.menu .mdays a[aria-current=true]+a,.sheet.menu .mdays a:active+a{border-top-color:transparent}
 .sheet.menu .mdays a[aria-current=true]::after{border-color:currentColor;opacity:1}
+
+.bbody .qrrow .qrimg{height:150px;min-width:110px}.bbody .qrrow .qrimg img{object-fit:cover;object-position:top}
