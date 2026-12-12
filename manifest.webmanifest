@@ -1,0 +1,1 @@
+{"name": "뚜오니네 미국서부여행", "short_name": "서부여행", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f8f7f5", "theme_color": "#1b2a33", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
