@@ -11,7 +11,7 @@
 
   /* ---------- 저장 ---------- */
   const SKEY = "kids-radio-v1";
-  const S = Object.assign({ kid: "sb", tab: "radio", day: null, done: {}, stamps: {}, plates: {}, bingo: { sb: [], on: [] }, fav: {}, pos: {} }, JSON.parse(localStorage.getItem(SKEY) || "{}"));
+  const S = Object.assign({ kid: "sb", tab: "radio", day: null, done: {}, stamps: {}, plates: {}, bingo: { sb: [], on: [] }, fav: {}, pos: {}, mis: {} }, JSON.parse(localStorage.getItem(SKEY) || "{}"));
   const save = () => localStorage.setItem(SKEY, JSON.stringify(S));
 
   /* ---------- 날짜 ---------- */
@@ -55,7 +55,7 @@
     radio.stopSilently();
     sayDone = then || null;
     if (!f) { if (then) setTimeout(then, 300); return; }
-    au.src = f; au.currentTime = 0; au.play().catch(() => {});
+    au.src = f; au.currentTime = 0; au.play().catch(() => { if (sayDone === then && then) { sayDone = null; then(); } });
   }
   function hush() { sayDone = null; au.pause(); }
 
@@ -138,7 +138,7 @@
       document.querySelectorAll("#kid button").forEach((b) => b.classList.toggle("on", b.dataset.kid === S.kid));
       document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === S.tab));
       view.innerHTML = "";
-      ({ radio: this.radio, games: this.games, after: this.after, stamps: this.stamps })[S.tab].call(this);
+      (({ radio: this.radio, mission: this.mission, games: this.games, after: this.after, stamps: this.stamps })[S.tab] || this.radio).call(this);
     },
 
     /* 라디오 */
@@ -154,8 +154,9 @@
         const wrap = h(`<div class="oni"><div class="big ph" id="bigImg"><button class="play" id="pp" aria-label="재생"></button><h2 id="bigT"></h2><button class="moon" id="moon" aria-label="화면 어둡게">🌙</button></div><div class="thumbs" id="thumbs"></div></div>`);
         const th = $("#thumbs", wrap);
         list.forEach((it, i) => th.appendChild(h(`<button data-i="${i}" class="ph ${S.done[it.key] ? "done" : ""}" ${bg(it.img)}></button>`)));
+        if (K.extra[curDay]) th.appendChild(h(`<button class="enb" data-en="1"><div><i>🔤</i>영어</div></button>`));
         if (d.qon.length) th.appendChild(h(`<button class="qz" data-quiz="1"><div><i>🧩</i>그림 퀴즈</div></button>`));
-        th.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "on"); radio.play(+b.dataset.i); });
+        th.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "on"); if (b.dataset.en) return english.open(curDay); radio.play(+b.dataset.i); });
         $("#pp", wrap).onclick = () => radio.toggle();
         $("#moon", wrap).onclick = () => dark.open();
         pane.appendChild(wrap);
@@ -168,8 +169,9 @@
         const total = list.reduce((a, it) => a + audioDur(it.key), 0);
         eps.appendChild(h(`<h3>${isSleep ? "🌙 잠자리 이야기" : esc(d.title)} · ${list.length}편 · 약 ${Math.max(1, Math.round(total / 60))}분</h3>`));
         list.forEach((it, i) => eps.appendChild(h(`<button class="ch" data-i="${i}"><div class="n">${S.done[it.key] ? "✓" : i + 1}</div><div class="tx"><b>${esc(it.t)}</b><small>${esc(it.sub)}</small></div><div class="t">${fmt(audioDur(it.key))}</div></button>`)));
+        if (!isSleep && K.extra[curDay]) eps.appendChild(h(`<button class="ch en" data-en="1"><div class="n">🔤</div><div class="tx"><b>오늘의 영어 한 마디</b><small>${K.extra[curDay].en.map((w) => esc(w[0])).join(" · ")}</small></div><div class="t"></div></button>`));
         if (!isSleep && d.qsb.length) eps.appendChild(h(`<button class="ch quiz" data-quiz="1"><div class="n">🧩</div><div class="tx"><b>듣기 퀴즈 ${d.qsb.length}문제</b><small>다 맞히면 오늘의 도장을 받아요</small></div><div class="t">${S.stamps["sb:" + curDay] ? "🏅" : ""}</div></button>`));
-        eps.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "sb"); radio.play(+b.dataset.i); });
+        eps.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "sb"); if (b.dataset.en) return english.open(curDay); radio.play(+b.dataset.i); });
         $("#pp", wrap).onclick = () => radio.toggle();
         $("#b15", wrap).onclick = () => { if (radio.active) au.currentTime = Math.max(0, au.currentTime - 15); };
         $("#f15", wrap).onclick = () => { if (radio.active) au.currentTime = Math.min(au.duration || 0, au.currentTime + 15); };
@@ -202,6 +204,23 @@
       const dur = au.duration || audioDur(it.key) || 1;
       const bi = $("#barI"); if (bi) bi.style.width = (radio.active ? (au.currentTime / dur) * 100 : 0) + "%";
       const ta = $("#tA"); if (ta) ta.textContent = fmt(radio.active ? au.currentTime : 0);
+    },
+
+    /* 현장 미션 */
+    mission() {
+      const pane = h(`<section class="pane"></section>`);
+      if (curDay === "sleep") curDay = todayId();
+      pane.appendChild(dayStrip(curDay, (d) => { curDay = d; this.all(); }, false));
+      const x = K.extra[curDay]; const mk = `${S.kid}:${curDay}`; const got = S.mis[mk] || [];
+      const bar = h(`<div class="misbar">📍 ${esc(K.days[curDay].title)} · 도착하면 해 봐요 <span style="margin-left:auto">${"⭐".repeat(got.length)}${"☆".repeat(3 - got.length)}</span></div>`);
+      const g = h(`<div class="mis"></div>`);
+      x.mis.forEach(([m, e], i) => g.appendChild(h(`<button class="mc ${got.includes(i) ? "on" : ""}" data-i="${i}"><span class="sp" data-sp="${i}">🔊</span><i>${e}</i><div>${esc(m)}</div><div class="ck">${got.includes(i) ? "✓" : ""}</div></button>`)));
+      g.onclick = (e) => { const sp = e.target.closest("[data-sp]"); if (sp) return say(`mis.${curDay}.${sp.dataset.sp}`);
+        const b = e.target.closest(".mc"); if (!b) return; const i = +b.dataset.i; let arr = S.mis[mk] || [];
+        arr = arr.includes(i) ? arr.filter((v) => v !== i) : [...arr, i]; S.mis[mk] = arr; save();
+        if (arr.length === 3 && arr.includes(i)) { celebrate("⭐", "미션 완료!"); say("ui.misDone"); } else if (arr.includes(i)) ding();
+        this.all(); };
+      pane.append(bar, g); view.appendChild(pane);
     },
 
     /* 가족 게임 */
@@ -242,9 +261,10 @@
     stamps() {
       const n = DAYS.filter((d) => S.stamps[S.kid + ":" + d.id]).length, p = Object.keys(S.plates).length, heard = Object.keys(S.done).filter((k) => k.split(".")[1] === S.kid).length;
       const pane = h(`<section class="pane"><div class="book"><div class="bt"><small>TRAVEL RADIO · WEST 2027</small><h2>${S.kid === "on" ? "온이" : "서빈이"} 여행 도장 책</h2></div><div class="sgrid" id="sg"></div>
-        <div class="sum"><div>🏅 도장 ${n} / ${DAYS.length}</div><div>🚘 번호판 ${p} / 50</div><div>🎧 들은 이야기 ${heard}편</div><div id="recN">🎙️ 여행 일기 …</div></div></div></section>`);
+        <div class="sum"><div>🏅 도장 ${n} / ${DAYS.length}</div><div>🚘 번호판 ${p} / 50</div><div>🎧 들은 이야기 ${heard}편</div><div>⭐ 미션 ${Object.entries(S.mis).filter(([k]) => k.startsWith(S.kid + ":")).reduce((a, [, v]) => a + v.length, 0)}개</div><div id="recN">🎙️ 여행 일기 …</div></div></div></section>`);
       const sg = $("#sg", pane);
-      DAYS.forEach((d) => { const on = S.stamps[S.kid + ":" + d.id]; sg.appendChild(h(`<div class="sg ${on ? "on" : ""}"><div class="c">${on ? `<div><i>${ICON[d.id] || "⭐"}</i>${d.md}</div>` : "?"}</div><b>${esc(K.days[d.id].title)}</b></div>`)); });
+      DAYS.forEach((d) => { const on = S.stamps[S.kid + ":" + d.id]; sg.appendChild(h(`<div class="sg ${on ? "on" : ""}"><div class="c">${on ? `<div><i>${ICON[d.id] || "⭐"}</i>${d.md}</div>` : "?"}</div><b>${esc(K.days[d.id].title)}</b><span class="ms">${"⭐".repeat((S.mis[S.kid + ":" + d.id] || []).length)}</span></div>`)); });
+      const ab = h(`<button class="albtn">📖 여행 앨범 보기</button>`); ab.onclick = () => album.open(); $(".book", pane).appendChild(ab);
       view.appendChild(pane);
       rec.count().then((c) => { const el = $("#recN"); if (el) el.textContent = `🎙️ 여행 일기 ${c}개`; });
     },
@@ -316,6 +336,74 @@
         say("ui.quizDone");
       };
       say(kid === "on" ? "ui.quizOn" : "ui.quizSb", show);
+    },
+  };
+
+  /* ---------- 오늘의 영어 한 마디 ---------- */
+  const english = {
+    open(dayId) {
+      radio.stopSilently();
+      const words = K.extra[dayId].en; let i = 0, mr = null;
+      const head = openLayer("🔤 오늘의 영어 한 마디");
+      const dots = h(`<div class="dots"></div>`); head.appendChild(dots);
+      const body = h(`<div style="flex:1;min-height:0;display:flex;flex-direction:column"></div>`); layer.appendChild(body);
+      const show = () => {
+        const [en, ko, pic] = words[i];
+        dots.innerHTML = words.map((_, j) => `<i class="${j < i ? "f" : j === i ? "c" : ""}"></i>`).join("");
+        body.innerHTML = "";
+        const w = h(`<div class="word"><div class="pic ph" ${bg(pic)}></div><div class="wt"><b>${esc(en)}</b><span>${esc(ko)}</span>
+          <div class="btns"><button style="background:#e07a3f" id="wl">🔊 듣기</button><button style="background:#d9473b" id="wr">🎙️ 따라 말하기</button><button style="background:#2f6db5" id="wn">${i + 1 < words.length ? "➡️ 다음 단어" : "🎉 끝!"}</button></div></div></div>`);
+        body.appendChild(w);
+        $("#wl", w).onclick = () => say(`en.${dayId}.${i}`);
+        $("#wn", w).onclick = () => { if (i + 1 < words.length) { i++; show(); } else { fanfare(); layer.querySelector(".back").click(); } };
+        $("#wr", w).onclick = async (ev) => {
+          const btn = ev.currentTarget;
+          if (mr && mr.state === "recording") return mr.stop();
+          hush(); let stream;
+          try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { btn.textContent = "🎙️ 마이크 안 돼요"; return; }
+          const type = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "audio/webm"; const ch = [];
+          mr = new MediaRecorder(stream, { mimeType: type }); mr.ondataavailable = (e) => e.data.size && ch.push(e.data);
+          mr.onstop = () => { stream.getTracks().forEach((t) => t.stop()); btn.textContent = "🎙️ 따라 말하기"; au.src = URL.createObjectURL(new Blob(ch, { type })); au.play().catch(() => {}); };
+          mr.start(); btn.textContent = "⏹ 다 말했어요"; setTimeout(() => mr && mr.state === "recording" && mr.stop(), 6000);
+        };
+        if (i === 0 && !show.intro) { show.intro = 1; say("ui.enIntro", () => say(`en.${dayId}.0`)); } else say(`en.${dayId}.${i}`);
+      };
+      show();
+    },
+  };
+
+  /* ---------- 여행 앨범 ---------- */
+  const album = {
+    async open() {
+      hush(); radio.stopSilently();
+      const kid = S.kid, name = kid === "on" ? "온이" : "서빈이";
+      const recs = (await rec.all()).filter((r) => r.kid === kid);
+      const head = openLayer(`📖 ${name} 여행 앨범`);
+      const wrap = h(`<div class="album"></div>`); layer.appendChild(wrap);
+      const first = DAYS[0], last = DAYS[DAYS.length - 1];
+      wrap.appendChild(h(`<div class="page cover"><div><h3>TRAVEL ALBUM · WEST 2027</h3><h2>${name}의 미국 서부 여행</h2><div class="chip" style="display:inline-block;margin-top:10px">${first.md} – ${last.md} · 16일</div></div><div class="ph" ${bg("v-ggb")}></div></div>`));
+      DAYS.forEach((d) => {
+        const k = K.days[d.id], fav = S.fav[`${d.id}.${kid}`] || k.cover, st = S.stamps[`${kid}:${d.id}`], ms = (S.mis[`${kid}:${d.id}`] || []).length;
+        const label = S.fav[`${d.id}.${kid}`] ? ((k.after.pics.find((p) => p[0] === fav) || [])[1] || "") : "";
+        const pg = h(`<div class="page"><div class="ph" ${bg(fav)}></div><div class="side"><h3>${d.md} ${d.dow}요일 · ${esc(d.city)}</h3><h2>${esc(k.title)}</h2>
+          ${label ? `<div class="chip">★ 제일 좋았던 것: ${esc(label)}</div>` : ""}
+          <div class="row"><span class="chip ${st ? "ok" : ""}">${st ? "🏅 퀴즈 도장" : "퀴즈 도장 아직"}</span><span class="chip ${ms === 3 ? "ok" : ""}">${"⭐".repeat(ms) || "☆"} 미션 ${ms}/3</span></div>
+          <div class="row">${K.extra[d.id].en.map((w) => `<span class="chip">${esc(w[0])}</span>`).join("")}</div>
+          <div class="clips"></div></div></div>`);
+        const cl = pg.querySelector(".clips");
+        recs.filter((r) => r.day === d.id).forEach((r) => { const c = h(`<div class="clip"><button class="p">▶</button>목소리 일기 · ${fmt(r.dur)}</div>`);
+          c.querySelector(".p").onclick = () => { hush(); au.src = URL.createObjectURL(r.blob); au.play().catch(() => {}); }; cl.appendChild(c); });
+        wrap.appendChild(pg);
+      });
+      const nS = DAYS.filter((d) => S.stamps[`${kid}:${d.id}`]).length, nM = Object.entries(S.mis).filter(([k]) => k.startsWith(kid + ":")).reduce((a, [, v]) => a + v.length, 0);
+      wrap.appendChild(h(`<div class="page cover"><div><h3>THE END</h3><h2>정말 멋진 여행이었어!</h2><div class="row" style="justify-content:center;margin-top:16px"><span class="chip">🏅 도장 ${nS}개</span><span class="chip">⭐ 미션 ${nM}개</span><span class="chip">🎙️ 목소리 일기 ${recs.length}개</span><span class="chip">🚘 번호판 ${Object.keys(S.plates).length}개</span></div></div><div class="ph" ${bg("v-otterpup")}></div></div>`));
+      const nav = h(`<div class="anav"><button>◀</button><span></span><button>▶</button></div>`); layer.appendChild(nav);
+      const total = DAYS.length + 2, cur = () => Math.round(wrap.scrollLeft / (wrap.clientWidth + 20));
+      const upd = () => { nav.querySelector("span").textContent = `${cur() + 1} / ${total}`; };
+      const go = (n) => { wrap.scrollTo({ left: Math.max(0, Math.min(total - 1, n)) * (wrap.clientWidth + 20), behavior: "smooth" }); };
+      nav.children[0].onclick = () => go(cur() - 1); nav.children[2].onclick = () => go(cur() + 1);
+      wrap.addEventListener("scroll", upd); upd();
+      say("ui.album");
     },
   };
 
