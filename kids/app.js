@@ -12,6 +12,7 @@
   /* ---------- 저장 ---------- */
   const SKEY = "kids-radio-v1";
   const S = Object.assign({ kid: "sb", tab: "radio", day: null, done: {}, stamps: {}, plates: {}, bingo: { sb: [], on: [] }, fav: {}, pos: {}, mis: {} }, JSON.parse(localStorage.getItem(SKEY) || "{}"));
+  S.kid = "sb";
   const save = () => localStorage.setItem(SKEY, JSON.stringify(S));
 
   /* ---------- 날짜 ---------- */
@@ -65,7 +66,8 @@
     load(dayId, kid) {
       const d = K.days[dayId]; if (!d) return [];
       if (dayId === "sleep") return [];
-      return (kid === "on" ? d.on : d.sb).map((e, i) => ({ key: `${dayId}.${kid}.${i}`, t: e.t, sub: e.sub || "", img: e.img, day: dayId }));
+      // 녹음된 이야기만 보여 준다 (새 이야기는 녹음 뒤에 나타남)
+      return d.sb.map((e, i) => ({ key: `${dayId}.sb.${i}`, t: e.t, sub: e.sub || "", img: e.img, day: dayId })).filter((it) => audioDur(it.key) > 0);
     },
     setList(list) { this.list = list; },
     play(i) {
@@ -120,7 +122,6 @@
   function dayStrip(sel, onPick, withSleep) {
     const t = todayId();
     const el = h(`<div class="days"></div>`);
-    if (withSleep) el.appendChild(h(`<button data-d="sleep" class="${sel === "sleep" ? "on" : ""}"><b>🌙 잠자리</b><small>이야기 3편</small></button>`));
     DAYS.forEach((d) => {
       const st = S.stamps[S.kid + ":" + d.id] ? `<span class="st">🏅</span>` : "";
       el.appendChild(h(`<button data-d="${d.id}" class="${d.id === sel ? "on" : ""} ${d.date === todayStr() ? "today" : ""}">${st}<b>${d.md} ${d.dow}</b><small>${esc(K.days[d.id].title)}</small></button>`));
@@ -135,7 +136,6 @@
   const view = $("#view");
   const render = {
     all() {
-      document.querySelectorAll("#kid button").forEach((b) => b.classList.toggle("on", b.dataset.kid === S.kid));
       document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === S.tab));
       view.innerHTML = "";
       (({ radio: this.radio, mission: this.mission, games: this.games, after: this.after, stamps: this.stamps })[S.tab] || this.radio).call(this);
@@ -145,32 +145,22 @@
     radio() {
       const pane = h(`<section class="pane"></section>`);
       pane.appendChild(dayStrip(curDay, (d) => { curDay = d; S.day = d === todayId() ? null : d; save(); radio.stopSilently(); radio.idx = -1; this.all(); }, true));
-      const isSleep = curDay === "sleep";
-      const list = isSleep ? K.sleep.map((s, i) => ({ key: `sl.${i}`, t: s.t, sub: "잠자리 이야기", img: s.img, day: "sleep" })) : radio.load(curDay, S.kid);
+      if (curDay === "sleep" || !K.days[curDay]) curDay = todayId();
+      const list = radio.load(curDay, "sb");
       const sameList = radio.list.length === list.length && radio.list.every((x, i) => x.key === list[i].key);
       if (!sameList) { if (radio.active) radio.stopSilently(); radio.setList(list); radio.idx = -1; }
       const d = K.days[curDay];
-      if (S.kid === "on" && !isSleep) {
-        const wrap = h(`<div class="oni"><div class="big ph" id="bigImg"><button class="play" id="pp" aria-label="재생"></button><h2 id="bigT"></h2><button class="moon" id="moon" aria-label="화면 어둡게">🌙</button></div><div class="thumbs" id="thumbs"></div></div>`);
-        const th = $("#thumbs", wrap);
-        list.forEach((it, i) => th.appendChild(h(`<button data-i="${i}" class="ph ${S.done[it.key] ? "done" : ""}" ${bg(it.img)}></button>`)));
-        if (K.extra[curDay]) th.appendChild(h(`<button class="enb" data-en="1"><div><i>🔤</i>영어</div></button>`));
-        if (d.qon.length) th.appendChild(h(`<button class="qz" data-quiz="1"><div><i>🧩</i>그림 퀴즈</div></button>`));
-        th.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "on"); if (b.dataset.en) return english.open(curDay); radio.play(+b.dataset.i); });
-        $("#pp", wrap).onclick = () => radio.toggle();
-        $("#moon", wrap).onclick = () => dark.open();
-        pane.appendChild(wrap);
-      } else {
+      {
         const wrap = h(`<div class="radio"><div class="np"><div class="cover ph" id="cov"><span class="tag" id="tag"></span></div><h2 id="npT"></h2><div class="sub" id="npS"></div>
           <div class="prog"><div class="bar" id="bar"><i id="barI"></i></div></div><div class="times"><span id="tA">0:00</span><span id="tB">0:00</span></div>
           <div class="ctrl"><button class="s" id="b15">-15</button><button class="play" id="pp" aria-label="재생"></button><button class="s" id="f15">+15</button><button class="s" id="nx">⏭</button><button class="s moon" id="moon" aria-label="화면 어둡게">🌙</button></div></div>
           <div class="list" id="eps"></div></div>`);
         const eps = $("#eps", wrap);
         const total = list.reduce((a, it) => a + audioDur(it.key), 0);
-        eps.appendChild(h(`<h3>${isSleep ? "🌙 잠자리 이야기" : esc(d.title)} · ${list.length}편 · 약 ${Math.max(1, Math.round(total / 60))}분</h3>`));
+        eps.appendChild(h(`<h3>${esc(d.title)} · ${list.length}편 · 약 ${Math.max(1, Math.round(total / 60))}분</h3>`));
         list.forEach((it, i) => eps.appendChild(h(`<button class="ch" data-i="${i}"><div class="n">${S.done[it.key] ? "✓" : i + 1}</div><div class="tx"><b>${esc(it.t)}</b><small>${esc(it.sub)}</small></div><div class="t">${fmt(audioDur(it.key))}</div></button>`)));
-        if (!isSleep && K.extra[curDay]) eps.appendChild(h(`<button class="ch en" data-en="1"><div class="n">🔤</div><div class="tx"><b>오늘의 영어 한 마디</b><small>${K.extra[curDay].en.map((w) => esc(w[0])).join(" · ")}</small></div><div class="t"></div></button>`));
-        if (!isSleep && d.qsb.length) eps.appendChild(h(`<button class="ch quiz" data-quiz="1"><div class="n">🧩</div><div class="tx"><b>듣기 퀴즈 ${d.qsb.length}문제</b><small>다 맞히면 오늘의 도장을 받아요</small></div><div class="t">${S.stamps["sb:" + curDay] ? "🏅" : ""}</div></button>`));
+        if (K.extra[curDay]) eps.appendChild(h(`<button class="ch en" data-en="1"><div class="n">🔤</div><div class="tx"><b>오늘의 영어 한 마디</b><small>${K.extra[curDay].en.map((w) => esc(w[0])).join(" · ")}</small></div><div class="t"></div></button>`));
+        if (d.qsb.length) eps.appendChild(h(`<button class="ch quiz" data-quiz="1"><div class="n">🧩</div><div class="tx"><b>듣기 퀴즈 ${d.qsb.length}문제</b><small>다 맞히면 오늘의 도장을 받아요</small></div><div class="t">${S.stamps["sb:" + curDay] ? "🏅" : ""}</div></button>`));
         eps.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.quiz) return quiz.open(curDay, "sb"); if (b.dataset.en) return english.open(curDay); radio.play(+b.dataset.i); });
         $("#pp", wrap).onclick = () => radio.toggle();
         $("#b15", wrap).onclick = () => { if (radio.active) au.currentTime = Math.max(0, au.currentTime - 15); };
@@ -195,7 +185,7 @@
         const n = b.querySelector(".n"); if (n) n.textContent = S.done[k] ? "✓" : +b.dataset.i + 1;
       });
       if (!it) return;
-      const cov = $("#cov"); if (cov) { cov.style.backgroundImage = `url(${img(it.img)})`; $("#tag").textContent = it.day === "sleep" ? "🌙 잠자리 이야기" : `${dayInfo(it.day).md} · ${i + 1}편`; $("#npT").textContent = it.t; $("#npS").textContent = it.sub; $("#tB").textContent = fmt(audioDur(it.key)); }
+      const cov = $("#cov"); if (cov) { cov.style.backgroundImage = `url(${img(it.img)})`; $("#tag").textContent = `${dayInfo(it.day).md} · ${i + 1}편`; $("#npT").textContent = it.t; $("#npS").textContent = it.sub; $("#tB").textContent = fmt(audioDur(it.key)); }
       const big = $("#bigImg"); if (big) { big.style.backgroundImage = `url(${img(it.img)})`; $("#bigT").textContent = it.t; }
       this.progress();
     },
@@ -228,13 +218,11 @@
       const pane = h(`<section class="pane"><div class="gmenu">
         <button data-g="twenty" style="background:#2f6db5"><i>❓</i>스무고개<small>앱이 내는 문제 · 우리가 내는 문제</small></button>
         <button data-g="plates" style="background:#3a9b6a"><i>🚘</i>번호판 찾기<small>미국 50개 주 중 몇 개?</small></button>
-        <button data-g="bingo" style="background:#e07a3f"><i>🎯</i>창밖 빙고<small>${S.kid === "on" ? "온이는 9칸" : "서빈이는 16칸"}</small></button>
+        <button data-g="bingo" style="background:#e07a3f"><i>🎯</i>창밖 빙고<small>16칸</small></button>
         <button data-g="mimic" style="background:#9b6cd1"><i>🦦</i>흉내 내기<small>동물·탈것 흉내</small></button>
         <button data-g="wyr" style="background:#c27a2c"><i>🤔</i>둘 중에 고르기<small>너라면 어느 쪽?</small></button>
-        <button data-g="sleep" style="background:#34495e"><i>🌙</i>잠자리 이야기<small>차에서 눈 감고 듣기</small></button>
       </div></section>`);
       pane.addEventListener("click", (e) => { const b = e.target.closest("button[data-g]"); if (!b) return; const g = b.dataset.g;
-        if (g === "sleep") { curDay = "sleep"; S.tab = "radio"; save(); return render.all(); }
         games[g](); });
       view.appendChild(pane);
     },
@@ -565,7 +553,7 @@
   $("#dkExit").onclick = () => dark.close();
 
   /* ---------- 시작 ---------- */
-  $("#kid").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.dataset.kid === S.kid) return; S.kid = b.dataset.kid; save(); radio.stopSilently(); radio.idx = -1; render.all(); };
+  if ($("#kid")) $("#kid").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.dataset.kid === S.kid) return; S.kid = b.dataset.kid; save(); radio.stopSilently(); radio.idx = -1; render.all(); };
   $("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (S.tab !== b.dataset.tab) { S.tab = b.dataset.tab; save(); } render.all(); };
   // 하루가 바뀌면 오늘 날짜로 돌아간다
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !S.day && curDay !== "sleep" && curDay !== todayId() && !radio.playing()) { curDay = todayId(); render.all(); } });
