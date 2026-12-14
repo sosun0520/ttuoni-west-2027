@@ -34,9 +34,6 @@ TRIP.badges = {
     link: ["주니어 레인저 공식 안내", "https://www.nps.gov/safr/learn/kidsyouth/junior-ranger.htm"],
     download: ["5–8세 활동지 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"],
     steps: ["5–8세 활동지 ZIP 내려받기·압축 풀기", "PDF 출력·연필 챙기기", "한국에서 지도·항로·선수상 문제 작성", "방문일 운영시간·대체 과제·배지 창구 확인", "현장 제출·선서"] },
-  getty: { short: "게티", icon: "🎨", color: "#8a5aa8", kind: "mission", day: "d19", time: "10:20–11:10", title: "게티 Art Detective Cards", who: "서빈",
-    note: "미술관 입구 홀에서 무료 카드를 받아요",
-    steps: ["입구 홀에서 카드 받기", "미션 해 보기"] },
   academy: { short: "과학 아카데미", icon: "🔬", color: "#2a8a6a", kind: "mission", day: "d23", time: "09:40–10:15", title: "과학 아카데미 Junior Scientist Adventure", who: "서빈",
     note: "참여 방법·수료증 지급 여부는 안내데스크에 문의 · 11:15 East Garden 진행이라 열대우림과 겹쳐요",
     steps: ["안내데스크 문의"] }

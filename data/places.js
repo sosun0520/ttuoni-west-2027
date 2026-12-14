@@ -44,6 +44,7 @@ TRIP.places = {
   la:        { name: "LA", en: "Los Angeles", ll: [34.052, -118.244], side: "e" },
   // LA
   getty:     { name: "게티 센터", en: "Getty Center", ll: [34.0780, -118.4741], side: "s" },
+  santamonica: { name: "샌타모니카 부두", en: "Santa Monica Pier", ll: [34.0086, -118.4986], side: "n" },
   griffith:  { name: "그리피스 천문대", en: "Griffith Observatory", ll: [34.1184, -118.3004], side: "s" },
   // 해안
   stearns:   { name: "스턴스 워프", en: "Stearns Wharf", ll: [34.4100, -119.6857], side: "e" },
