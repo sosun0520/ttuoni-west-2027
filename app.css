@@ -574,8 +574,8 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 
 /* 공개용: 흐린 QR 위 안내 */
 .qrimg{position:relative}
-.qrlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink);pointer-events:none;text-align:center}
-.qrlock svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.qrlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none;text-align:center}
+.qrlock svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .qrlock b{font-size:12.5px;font-weight:600;line-height:1.25;padding:0 6px}
 .wl-code .qrlock{z-index:1}.wl-code .qrlock svg{width:44px;height:44px;stroke-width:1.4}.wl-code .qrlock b{font-size:16px}
 /* 메뉴 날짜 목록: 오른쪽 > 화살표 + 줄 사이 구분선 + 누를 때 회색 */
@@ -591,3 +591,6 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 
 .gcard .kolink{display:inline-block;margin-top:8px;font-size:13px;color:var(--B,#2f6db5);text-decoration:none;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;padding:3px 10px}
 @media print{.gcard .kolink{display:none}}
+
+/* 전체 일정(첫 페이지)은 1/25 아래 여백을 줄여요 */
+.day.ov.cur ~ .endpad { display: none; }
