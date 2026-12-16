@@ -4,9 +4,9 @@ TRIP.days.d16 = {
   cover: { src: "images/v-dunes.webp", alt: "메스키트 모래언덕의 아침", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes" },
   rows: [
     { t: "08:30–09:30", place: "furnace", title: "기상·조식", desc: "물과 활동지 준비" },
-    { t: "10:00–11:00", place: "badwater", desc: "가족 산책" },
+    { t: "10:00–11:00", place: "badwater", desc: "가족 산책 · 지금 소금 평원에 얕은 호수가 생겨 있어서, 육각형 소금 무늬는 못 볼 수도 있어요. 대신 물에 비친 산을 봐요" },
     { t: "11:20–12:20", place: "natbridge", desc: "비포장 진입로 개방 확인 · 배드워터에서 약 36분 · 늦어지면 산책 단축" },
-    { t: "12:20–13:10", place: "palette", desc: "이동 포함 · 일방통행 도로" },
+    { t: "12:20–13:10", place: "palette", desc: "이동 포함 · 일방통행 도로 · 아티스트 드라이브가 지금(12월) 닫혀 있어요. 그날 열렸을 때만 가고, 닫혀 있으면 퍼니스 크릭으로 바로 가서 점심을 당겨요" },
     { t: "13:30–14:20", place: "furnace", title: "점심", desc: "퍼니스 크릭" },
     { t: "14:30–15:00", title: "주니어 레인저", desc: "방문자센터에 활동지 제출·배지 수령 · 당일 배지 수령 확인 필요 · 활동지는 미리 마무리해 한 번에 제출", mission: "deva" },
     { t: "15:40–17:15", place: "mesquite", desc: "산책·일몰 약 16:57 관람" },
@@ -30,7 +30,7 @@ TRIP.days.d16 = {
     { type: "guide", label: "관람 안내", cards: [
       { n: "배드워터", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "북아메리카에서 가장 낮은 땅이에요. 바다보다 86m 낮아요."],
-        ["아이와", "뒤쪽 절벽 높은 곳에 '바다 높이' 표지판이 있어요. 그만큼 아래에 서 있는 거예요. 소금 바닥의 육각형 무늬도 찾아봐요."] ] },
+        ["아이와", "뒤쪽 절벽 높은 곳에 '바다 높이' 표지판이 있어요. 그만큼 아래에 서 있는 거예요. 소금 바닥의 육각형 무늬도 찾아봐요. 물이 차 있으면 무늬 대신 물에 비친 산을 봐요."] ] },
       { n: "내추럴 브리지", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "물이 바위를 깎아 만든 커다란 돌다리예요."],
         ["동선", "주차장에서 약 800m 자갈 오르막이에요. 다리까지 갔다가 돌아와요."] ] },
@@ -48,7 +48,7 @@ TRIP.days.d16 = {
         ["밤", "해가 지면 기온이 빠르게 떨어져요. 두꺼운 겉옷, 모자, 손전등을 챙겨요."],
         ["배지", "주니어 레인저 활동지를 끝내 두고 방문자센터에 가져가요."] ] },
       { n: "주의", items: [
-        ["도로", "아티스트 드라이브는 비 피해로 닫힌 적이 있어요. 그날 공원 안내에서 열렸는지 봐요."],
+        ["도로", "아티스트 드라이브와 단테스 뷰 가는 길이 12월 현재 닫혀 있어요. 그날 공원 안내에서 열렸는지 봐요."],
         ["물", "걷는 동안 물을 자주 마셔요. 건조해서 목마른 걸 잘 못 느껴요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-190"] }], park: "데스밸리 공원 안" },
       links: [["데스밸리 도로·시설 상태", "https://www.nps.gov/deva/planyourvisit/conditions.htm"], ["주니어 레인저 활동지·배지", "https://www.nps.gov/deva/learn/kidsyouth/junior-ranger.htm"]] },

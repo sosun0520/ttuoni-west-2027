@@ -29,7 +29,7 @@ TRIP.badges = {
     link: ["어린이 활동", "https://elephantseal.org/kids-zone/"],
     steps: ["활동책·스티커 회신 확인", "현장 문의"] },
   safr: { short: "해양역사공원", icon: "⛵", color: "#1f4e79", kind: "badge", day: "d24", time: "10:15–11:15", title: "해양역사공원 주니어 레인저", who: "서빈 (책자는 5–8세부터, 온이는 현장 확인)",
-    jr: { age: "책자는 5–8세·9–12세 (서빈은 5–8세용, 온이는 현장 확인)", how: "활동 4개를 하고(레인저 프로그램에 참석하면 2개로 대신) 레인저에게 내고 선서하면 배지를 받아요. 책자는 방문자센터나 해양박물관에서도 받을 수 있어요.", files: [["5–8세 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"], ["9–12세 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Acitvity_Booklet_English_Ages_9-12.zip"]] },
+    jr: { age: "책자는 5–8세·9–12세 (서빈은 5–8세용, 온이는 현장 확인)", how: "활동 4개를 하고(레인저 프로그램에 참석하면 2개로 대신) 레인저에게 내고 선서하면 배지를 받아요. 책자는 방문자센터나 해양박물관에서도 받을 수 있어요. 지금 부두가 공사 중이고 옛 배들이 다른 곳으로 옮겨 가서, 배를 보고 푸는 칸은 레인저에게 대신 할 과제를 물어봐요.", files: [["5–8세 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"], ["9–12세 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Acitvity_Booklet_English_Ages_9-12.zip"]] },
     note: "원칙은 활동 4개, 레인저 프로그램 참석 시 2개 대체 가능 · 완료 후 레인저에게 제출·선서·배지 요청",
     link: ["주니어 레인저 공식 안내", "https://www.nps.gov/safr/learn/kidsyouth/junior-ranger.htm"],
     download: ["5–8세 활동지 ZIP", "https://www.nps.gov/safr/learn/kidsyouth/upload/Jr_Ranger_Activity_Booklet_English_Ages_5-8.zip"],

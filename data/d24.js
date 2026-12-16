@@ -7,7 +7,7 @@ TRIP.days.d24 = {
     { t: "08:15–09:00", title: "기상·조식", desc: "귀국 짐은 숙소에 두기" },
     { t: "09:00", q: "목표", place: "burlingame", title: "벌링게임 출발", desc: "샌프란시스코 워터프런트까지 운전" },
     { t: "09:40–10:15", q: "예상", place: "wfgarage", title: "워터프런트 주차장 주차", desc: "Waterfront Plaza Garage에 주차하고 499 Jefferson St 방문자센터까지 걸어서 약 20분" },
-    { t: "10:15–11:15", q: "목표", place: "maritimevc", title: "해양역사공원 방문자센터", desc: "도착 즉시 서빈이 활동지·현장 대체 과제 확인. 완료 후 레인저에게 제출·선서·배지 요청", mission: "safr", booking: "maritime" },
+    { t: "10:15–11:15", q: "목표", place: "maritimevc", title: "해양역사공원 방문자센터", desc: "하이드 스트리트 부두가 공사 중이고 옛 배들은 다른 곳으로 옮겨 가서 배는 볼 수 없어요 · 배지는 방문자센터에서 받을 수 있어요 · 도착하면 배를 보고 푸는 칸 대신 할 과제를 레인저에게 먼저 물어보고, 끝나면 선서하고 배지를 받아요", mission: "safr", booking: "maritime" },
     { t: "11:15–12:00", title: "익스플로라토리움으로 이동", desc: "Pier 15까지 도보 · 정오 일반 입장" },
     { t: "12:00–12:45", place: "explora", title: "익스플로라토리움", desc: "Pier 15 입장 · 예약 QR을 입구에서 보여 줘요 · Colored Shadows와 거울·착시 우선", booking: "explora" },
     { t: "12:45–13:05", title: "점심", desc: "박물관 안 The Tinkering Table에서 간단히 · 오래 앉아 있지 않고 바로 체험으로 돌아가요" },
@@ -44,8 +44,8 @@ TRIP.days.d24 = {
       links: [["도보 길찾기 · 주차장부터 귀환까지", "https://www.google.com/maps/dir/?api=1&origin=PIER+39+Garage+San+Francisco&destination=PIER+39+Garage+San+Francisco&waypoints=499+Jefferson+Street+San+Francisco%7CExploratorium+Pier+15%7CBlue+%26+Gold+Fleet+Pier+39%7CPier+39+K+Dock&travelmode=walking"]] },
     { type: "guide", label: "관람 안내", cards: [
       { n: "해양역사공원 방문자센터", items: [
-        ["아이와", "주니어 레인저 책자를 먼저 받아요. 부두에서 본 물건·들은 소리, 배의 화물과 뱃머리 조각상 찾기가 들어 있어요."],
-        ["확인", "역사 선박에 못 들어가면 대신 할 수 있는 과제를 먼저 물어보고, 끝나면 레인저에게 선서하고 배지를 받아요."] ] },
+        ["아이와", "부두 공사로 옛 배들이 다른 곳으로 옮겨 가서 배를 직접 보며 푸는 칸은 할 수 없어요. 방문자센터 전시를 보며 풀 수 있는 쪽을 먼저 해요."],
+        ["확인", "배 관련 칸 대신 할 수 있는 과제를 레인저에게 먼저 물어보고, 끝나면 선서하고 배지를 받아요."] ] },
       { n: "익스플로라토리움", items: [
         ["볼거리", "Colored Shadows에서 손 그림자 색 바꾸기, 거울·착시 전시"],
         ["아이와", "서빈이는 Tinkering Studio에서 만들기, 온이는 엄마와 거울·착시 체험"],
@@ -55,7 +55,7 @@ TRIP.days.d24 = {
     ] },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
-        ["활동지", "한국에서 서빈이 5–8세용 공식 활동지를 내려받아 출력해요. 2쪽은 가고 싶은 국립공원 고르기·경로 그리기, 4쪽은 발클루사호의 세 항로 잇기, 5쪽은 내 배 이름과 뱃머리 장식 그리기예요. 관찰 칸은 현장에서 채워요."],
+        ["활동지", "한국에서 서빈이 5–8세용 공식 활동지를 내려받아 출력해요. 2쪽은 가고 싶은 국립공원 고르기·경로 그리기, 4쪽은 발클루사호의 세 항로 잇기, 5쪽은 내 배 이름과 뱃머리 장식 그리기예요. 배를 직접 보고 푸는 관찰 칸은 이번에는 할 수 없어서, 대신 할 과제를 현장에서 물어봐요."],
         ["크루즈", "배 위는 바닷바람이 아주 차요. 두꺼운 겉옷과 모자를 챙겨요."],
         ["배지", "해양역사공원 활동지를 챙겨요."],
         ["귀국 준비", "저녁에 짐을 싸야 해서 아침에 여권과 항공권을 한곳에 모아 둬요."] ] } ], text: [],
@@ -63,7 +63,6 @@ TRIP.days.d24 = {
     { type: "cost", label: "예상 비용", text: ["익스플로라토리움·크루즈는 엄마·아빠·서빈 C3 CityPASS, 온이는 두 곳 모두 무료예요. 주차·식비 별도.", "C3 CityPASS 예상 합계 $273.85(성인 2 $163.90 + 어린이 1 $64.95 + 구매 수수료 $6.00 + 온이 1/23 아카데미 개별권 $39.00). 기존 Go City 예상 $346보다 $72.15 적고, KKday 쿠폰을 쓰면 더 줄어요.", "익스플로라토리움과 크루즈는 패스 구매 후 날짜·시간 예약이 필요해요."],
       links: [["C3 CityPASS 공식", "https://www.citypass.com/san-francisco-c3"], ["KKday", "https://www.kkday.com/ko/product/28572-san-francisco-c3-citypass"], ["예약 관리", "https://my.citypass.com"]] },
     { type: "photos", label: "사진", items: [
-      { src: "images/p-hydepier.webp", cap: "하이드 스트리트 부두 · 범선 발클루서", info: "https://en.wikipedia.org/wiki/San_Francisco_Maritime_National_Historical_Park", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Hyde_Street_Pier,_%22Balclutha%22_--_2012_--_4183.jpg" },
       { src: "images/v-explora.webp", cap: "익스플로라토리움", info: "https://en.wikipedia.org/wiki/Exploratorium", url: "https://www.exploratorium.edu/sites/default/files/2023-08/Explo_Everyday-7_0.jpg" },
       { src: "images/d24-tinkering.webp", cap: "익스플로라토리움 · Tinkering Studio", info: "https://www.exploratorium.edu/tinkering" },
       { src: "images/d24-shadows.webp", cap: "Colored Shadows", info: "https://www.exploratorium.edu/exhibits/colored-shadows" },
