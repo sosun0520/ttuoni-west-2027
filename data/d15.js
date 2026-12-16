@@ -3,10 +3,10 @@ TRIP.days.d15 = {
   id: "d15", no: 6, date: "2027-01-15", dow: "금요일", city: "데스밸리", title: "라스베이거스 → 애시 메도스 → 데스밸리",
   cover: { src: "images/v-zabriskie.webp", alt: "해 뜨는 자브리스키 포인트", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/cn_blog_influencercontent_haleyplotkin_supplied_dl1a0782.jpg", info: "https://en.wikipedia.org/wiki/Zabriskie_Point" },
   rows: [
-    { t: "08:30", title: "기상·조식", desc: "체크아웃 준비" },
-    { t: "09:30", place: "bellagio", title: "라스베이거스 출발", desc: "벨라지오 숙소 주차장에서 출발" },
-    { t: "10:45–11:30", place: "pahrump", title: "파럼프 점심·주유", desc: "데스밸리 들어가기 전 마지막 큰 마을이에요. 데스밸리 안은 기름값이 훨씬 비싸고 식당이 거의 없어서, 여기서 기름을 가득 채우고 점심을 포장해요. 간식과 물도 넉넉히 사요." },
-    { t: "12:10–13:20", place: "ashmeadows", desc: "산책로에서 퍼피시 관찰 · 당일 배지 수령 확인 필요 · 활동지는 1/16에 한 번에 제출", mission: "ash" },
+    { t: "08:00", title: "기상·조식", desc: "체크아웃 준비" },
+    { t: "09:00", place: "bellagio", title: "라스베이거스 출발", desc: "벨라지오 숙소 주차장에서 출발" },
+    { t: "10:15–11:00", place: "pahrump", title: "파럼프 점심·주유", desc: "데스밸리 들어가기 전 마지막 큰 마을이에요. 데스밸리 안은 기름값이 훨씬 비싸고 식당이 거의 없어서, 여기서 기름을 가득 채우고 점심을 포장해요. 간식과 물도 넉넉히 사요." },
+    { t: "11:40–13:20", place: "ashmeadows", desc: "방문객 센터에서 무료 활동책을 받아 산책로에서 퍼피시를 보며 풀고, 다 풀면 방문객 센터에서 배지를 받아요 · 한국어로 써도 된다고 답장 받았어요 · 온이는 색칠 종이도 있어요 · 겨울비로 길이 막힐 수 있어 전날 확인", mission: "ash" },
     { t: "14:40–15:10", place: "dantes", desc: "도로 개방 시 방문 · 늦어지면 생략", fixed: true },
     { t: "15:50–16:50", place: "zabriskie", desc: "일몰 16:55 · 해가 낮아질수록 주름진 언덕이 금빛·주황빛으로 변해요." },
     { t: "17:10", place: "furnace", title: "체크인", desc: "퍼니스 크릭 · 자브리스키에서 약 10분" },
@@ -14,8 +14,8 @@ TRIP.days.d15 = {
     { t: "저녁 이후", title: "숙소 휴식", desc: "퍼니스 크릭에서 쉬고 다음 날 모래언덕에서 일몰과 별을 봐요." }
   ],
   legs: [
-    { from: "bellagio", to: "pahrump", mode: "운전", time: "약 1시간 15분", basis: "09:30 → 10:45" },
-    { from: "pahrump", to: "ashmeadows", mode: "운전", time: "약 1시간 10분" },
+    { from: "bellagio", to: "pahrump", mode: "운전", time: "약 1시간 15분", basis: "09:00 → 10:15" },
+    { from: "pahrump", to: "ashmeadows", mode: "운전", time: "약 40분", basis: "11:00 → 11:40" },
     { from: "ashmeadows", to: "dantes", mode: "운전", time: "약 1시간 20분", basis: "13:20 → 14:40 · 도로 개방 시" },
     { from: "dantes", to: "zabriskie", mode: "운전", time: "약 51분" },
     { from: "zabriskie", to: "furnace", mode: "운전", time: "약 10분" }
