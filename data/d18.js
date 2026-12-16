@@ -20,7 +20,7 @@ TRIP.days.d18 = {
     { t: "14:45–15:15", title: "Shuttle Gallery", desc: "조종석·로켓 전시" },
     { t: "15:15–15:55", title: "대한항공 항공관", desc: "보잉 747·항공 체험" },
     { t: "15:55–16:40", title: "우주 탐사관", desc: "화성 로버·탐사 체험" },
-    { t: "16:40–17:00", title: "자유 관람", desc: "시간이 남으면 GAME ON! 또는 Ecosystems · 범고래 특별전은 시간이 남을 때만" },
+    { t: "16:40–17:00", title: "자유 관람", desc: "시간이 남으면 GAME ON! 또는 Ecosystems" },
     { t: "17:00", title: "퇴장", desc: "주차장으로 이동" },
     { t: "18:00", place: "la", title: "숙소에서 저녁" }
   ],
@@ -61,7 +61,7 @@ TRIP.days.d18 = {
       { n: "주의", items: [
         ["예약 시간", "우주항공센터 입장은 13:00이에요. 점심을 늦게 시작하면 바로 넘어가요."] ] } ], text: [],
       links: [["Raw Beauty 전시 안내", "https://nhm.org/unearthed-rare-mineral-exhibition"]] },
-    { type: "cost", label: "예상 비용", text: ["결제 완료 $106 · 자연사박물관 일반입장 $50 + 우주항공센터 $16 + 발사 타워 $40. Raw Beauty는 일반입장에 포함. 주차·식비 별도. 범고래 특별전을 선택하면 가족 추가 요금 약 $46 예상."] },
+    { type: "cost", label: "예상 비용", text: ["결제 완료 $106 · 자연사박물관 일반입장 $50 + 우주항공센터 $16 + 발사 타워 $40. Raw Beauty는 일반입장에 포함. 주차·식비 별도. 자연사박물관 범고래 특별전(Orcas: Our Shared Future, 2027년 4월까지)은 따로 표를 사야 해요."] },
     { type: "photos", label: "사진", items: [
       { group: "LA 자연사박물관" },
       { src: "images/d18-naturelab.webp", cap: "Nature Lab", info: "https://nhm.org/experience-nhm/exhibitions-natural-history-museum/nature-lab" },

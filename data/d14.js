@@ -64,7 +64,7 @@ TRIP.days.d14 = {
         ["후버댐", "보안검색이 있어서 가방은 작게, 칼 같은 날카로운 물건은 빼고 가요."],
         ["오후 도보", "스트립을 2시간 넘게 걸어요. 유모차와 편한 신발을 챙겨요."] ] },
       { n: "주의", items: [
-        ["O쇼 입장", "문은 공연 30분 전에 열려요. 공연이 시작되면 문이 닫혀 중간 쉬는 때까지 들어갈 수 없어요."] ] } ], text: [],
+        ["O쇼 입장", "문은 공연 30분 전에 열려요. 공연은 쉬는 시간 없이 90분이에요. 시작하면 문이 닫히고, 늦으면 직원이 적당한 때 안내해 줄 때까지 기다려야 해요."] ] } ], text: [],
       links: [["후버댐 투어·포함 시설", "https://www.usbr.gov/lc/hooverdam/service/index.html"], ["후버댐 주차·보안검색", "https://www.usbr.gov/lc/hooverdam/service/directions.html"], ["미드호 방문자센터", "https://www.nps.gov/lake/planyourvisit/visitorcenters.htm"]] },
     { type: "photos", label: "사진", items: [
       { src: "images/p-hoover.webp", cap: "후버댐", info: "https://ko.wikipedia.org/wiki/%ED%9B%84%EB%B2%84_%EB%8C%90", url: "https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Black_Canyon_seen_from_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_panorama,_Arizona%E2%80%93Nevada.jpg" },
