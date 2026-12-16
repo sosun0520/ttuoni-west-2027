@@ -9,9 +9,9 @@ TRIP.days.d24 = {
     { t: "09:40–10:15", q: "예상", place: "wfgarage", title: "워터프런트 주차장 주차", desc: "Waterfront Plaza Garage에 주차하고 499 Jefferson St 방문자센터까지 걸어서 약 20분" },
     { t: "10:15–11:15", q: "목표", place: "maritimevc", title: "해양역사공원 방문자센터", desc: "도착 즉시 서빈이 활동지·현장 대체 과제 확인. 완료 후 레인저에게 제출·선서·배지 요청", mission: "safr", booking: "maritime" },
     { t: "11:15–12:00", title: "익스플로라토리움으로 이동", desc: "Pier 15까지 도보 · 정오 일반 입장" },
-    { t: "12:00–12:15", place: "explora", title: "익스플로라토리움", desc: "Pier 15 입장 · 예약 QR을 입구에서 보여 줘요 · Colored Shadows와 거울·착시 우선", booking: "explora" },
-    { t: "12:15–13:00", title: "점심", desc: "박물관 내 The Tinkering Table Restaurant" },
-    { t: "13:00–14:30", title: "추가 과학 체험", desc: "Tinkering Studio 만들기·공학 우선. 여유 시 Living Systems 현미경 관찰" },
+    { t: "12:00–12:45", place: "explora", title: "익스플로라토리움", desc: "Pier 15 입장 · 예약 QR을 입구에서 보여 줘요 · Colored Shadows와 거울·착시 우선", booking: "explora" },
+    { t: "12:45–13:05", title: "점심", desc: "박물관 안 The Tinkering Table에서 간단히 · 오래 앉아 있지 않고 바로 체험으로 돌아가요" },
+    { t: "13:05–14:30", title: "추가 과학 체험", desc: "Tinkering Studio 만들기·공학 우선. 여유 시 Living Systems 현미경 관찰" },
     { t: "14:30–15:00", title: "탑승장 이동", desc: "Pier 15 → 피어 39 서쪽 마리나 블루앤골드 탑승장(Gate 3·4)까지 걸어서 25–30분 · 15:00까지 도착해서 줄 서기", link: ["탑승장 길찾기", "https://www.google.com/maps/search/?api=1&query=Blue+%26+Gold+Fleet+Pier+39+San+Francisco"] },
     { t: "15:30–16:30", q: "목표", place: "pier39", title: "금문교 크루즈", desc: "블루앤골드 플리트 베이 크루즈 · Pier 39 출발, 약 60분 · 금문교 아래 통과, 알카트라즈섬 외관 관람", booking: "cruise" },
     { t: "16:30–17:30", title: "피어 39 바다사자·노을", desc: "배에서 내려 K Dock으로 바로 걸어가요 · 해 지는 시간 약 17:25 · 아이들 컨디션에 따라 쉬어 가요." },
@@ -23,7 +23,7 @@ TRIP.days.d24 = {
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "피어 39 · 해양역사공원", k: "가까운 곳", n: "PIER 39 Garage", fee: "1시간에 $10 · 일요일 하루 최대 $60", d: "24시간 열어요", q: "PIER 39 Garage, 172 Beach St, San Francisco, CA" }, { g: "피어 39 · 해양역사공원", k: "더 싼 곳", n: "Waterfront Plaza Garage", fee: "주말 12시간까지 $20.99", d: "주말 08:00–19:00", q: "Waterfront Plaza Garage, 80 Francisco St, San Francisco, CA" }, { g: "피어 39 · 해양역사공원", n: "근처 무료 주차 없음", d: "주변 거리는 미터 칸이에요", nolink: true }], text: ["한 번 주차한 뒤 걸어요. 저녁이 길어질 때는 PIER 39 Garage가 여유로워요."] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", detail: "12:15–13:00 · 익스플로라토리움", items: [
+      { tag: "점심", detail: "12:45–13:05 · 익스플로라토리움", items: [
         { name: "The Tinkering Table Restaurant", photo: "images/food-tinkering.webp", alt: "The Tinkering Table 메뉴", meta: "익스플로라토리움 안 · Pier 15 · 일요일 11:00–15:00 · 바다 전망", desc: ["골라 담는 볼, 멜트 샌드위치, 랩, 디저트"], menu: "https://www.exploratorium.edu/visit/restaurant-cafe", map: "https://www.google.com/maps/dir/?api=1&destination=Exploratorium+Pier+15+San+Francisco" }
       ] },
       { tag: "저녁", detail: "17:30 · 후보 3곳", items: [
