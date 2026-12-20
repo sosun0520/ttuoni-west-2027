@@ -218,11 +218,6 @@ img { display: block; }
   .qbox { font-size: 26px; }
 }
 
-/* 영어 한 마디 */
-.ch.en { background: rgba(47,109,181,.2); }
-.ch.en .n { background: var(--bl); }
-.thumbs .enb { background: var(--bl); display: grid; place-items: center; font-size: 26px; font-family: Jua; }
-.thumbs .enb i { font-style: normal; font-size: 52px; display: block; }
 .word { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .word .pic { border-radius: 32px; }
 .word .wt { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
