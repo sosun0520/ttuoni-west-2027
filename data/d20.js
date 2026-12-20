@@ -12,18 +12,18 @@ TRIP.days.d20 = {
     { t: "13:50–14:15", place: "pismo", title: "피스모 제왕나비 숲", desc: "1월은 제왕나비가 유칼립투스 가지에 모여 매달려 있는 때예요. 요즘은 수가 줄어 수백 마리 정도이고 해마다 달라요. 해가 들면 날아올라요 · 입장 무료 · 주차 자리가 적어요" },
     { t: "15:15–15:25", place: "esealvc", desc: "무료 종이 활동책을 받아요(마지막 쪽이 수료증) · 늦어지면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
     { t: "15:25–15:40", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
-    { t: "15:40–16:25", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표", booking: "eseal" },
-    { t: "17:20–17:30", place: "pasorobles", title: "파소로블스 휴식", desc: "화장실과 주유만 하고 바로 출발해요 · 해가 17:20쯤 져서 공원은 들르지 않아요" },
+    { t: "15:40–17:00", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표 · 해 질 무렵까지 넉넉히 봐요", booking: "eseal" },
+    { t: "17:55–18:05", place: "pasorobles", title: "파소로블스 휴식", desc: "화장실과 주유만 하고 바로 출발해요 · 이미 어두워서 공원은 들르지 않아요" },
     { t: "필요시", place: "kingcity", title: "킹시티", desc: "아이들 컨디션에 따라 선택 휴식" },
-    { t: "19:30 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
+    { t: "20:05 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
   ],
   legs: [
     { from: "la", to: "stearns", mode: "운전", time: "약 2시간 30분", basis: "08:15 → 10:45" },
     { from: "stearns", to: "pismo", mode: "운전", time: "약 1시간 35분", basis: "12:15 → 13:50" },
     { from: "pismo", to: "esealvc", mode: "운전", time: "약 1시간", basis: "14:15 → 15:15" },
     { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:25 → 15:40" },
-    { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "16:25 → 17:20 · CA-46" },
-    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "17:30 → 19:30 · US-101" }
+    { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "17:00 → 17:55 · CA-46" },
+    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "18:05 → 20:05 · US-101" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CPismo+State+Beach+Monarch+Butterfly+Grove%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
   path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.05,-120.58],[35.1293,-120.6316],[35.15,-120.63],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],

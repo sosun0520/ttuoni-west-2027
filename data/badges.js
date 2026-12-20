@@ -23,7 +23,7 @@ TRIP.badges = {
     jr: { age: "7–12세 (서빈) · 온이는 색칠 그림", how: "방문자센터가 열려 있을 때 혼자 풀어 보는 주니어 레인저 책자를 받을 수 있어요. 다 풀면 그 자리에서 선서하고 배지를 받아요. 미리 내려받을 책자는 없어요.", files: [["색칠 그림 · 붉은 절벽", "https://redrockrrcia.org/wp-content/uploads/2020/12/Red-Cliffs-Coloring.pdf"], ["색칠 그림 · 터크스 터번", "https://redrockrrcia.org/wp-content/uploads/2020/12/Turks-Turban-Coloring.pdf"]], chip: "현장에서 받아요", mail: [["images/mail/redrock.webp", "레드록에 보낸 메일"]] },
     note: "방문자센터에서 책자를 받아 풀고 선서하면 배지를 받아요 · 예약 없음",
     steps: ["온이 색칠 그림 출력", "방문자센터에서 책자 받기", "풀고 선서하기"] },
-  eseal: { short: "코끼리물범", icon: "🦭", color: "#5f7a8c", kind: "badge", day: "d20", time: "15:15–16:25", title: "코끼리물범 BFF 수료증", who: "서빈·온이",
+  eseal: { short: "코끼리물범", icon: "🦭", color: "#5f7a8c", kind: "badge", day: "d20", time: "15:15–17:00", title: "코끼리물범 BFF 수료증", who: "서빈·온이",
     jr: { age: "공지된 나이 없음", how: "Adventure Guide 활동책을 하고 BFF 약속(선서)을 하면, 마지막 쪽 수료증에 서명을 받아요. 종이 활동책은 방문자센터에서 무료로 받을 수 있어요.", files: [["활동책 PDF", "https://elephantseal.org/wp-content/uploads/2026/06/FES-Adventure-Guide-English_FINAL.pdf"]], onsite: "방문자센터(250 San Simeon Ave)에서 종이 활동책 무료", mail: [["images/mail/eseal.webp", "코끼리물범 친구들과 주고받은 메일"]] },
     note: "활동책을 하고 BFF 약속을 하면 마지막 쪽 수료증에 서명 받기 · 예약 없음",
     link: ["어린이 활동", "https://elephantseal.org/kids-zone/"],
