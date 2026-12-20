@@ -527,4 +527,33 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !S.day && curDay !== "sleep" && curDay !== todayId() && !radio.playing()) { curDay = todayId(); render.all(); } });
   render.all();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  /* 오프라인 저장: 소리 파일(내용 해시 이름)을 하나씩 받아 kids-audio에 넣는다. 와이파이에서 앱을 켜 두면 100%까지 채운다. */
+  (async () => {
+    if (!("caches" in window) || location.protocol !== "https:" || !window.K || !K.audio) return;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    const list = [...new Set(Object.values(K.audio).map((v) => `audio/${v[0]}.mp3`))];
+    const c = await caches.open("kids-audio");
+    const have = new Set((await c.keys()).map((r) => r.url));
+    const todo = list.filter((f) => !have.has(new URL(f, location.href).href));
+    const badge = h(`<span class="offl"></span>`); $("#top").appendChild(badge);
+    let done = list.length - todo.length, fail = 0, i = 0;
+    const show = () => {
+      if (done < list.length) badge.textContent = `⬇️ 오프라인 저장 ${Math.floor((done * 100) / list.length)}%`;
+      else if (fail) badge.textContent = `⚠️ ${fail}개 못 받음 · 와이파이에서 다시 열어 주세요`;
+      else { badge.textContent = "✓ 오프라인 준비 완료"; setTimeout(() => badge.remove(), 4000); }
+    };
+    show();
+    const work = async () => {
+      while (i < todo.length) {
+        const f = todo[i++]; let ok = false;
+        for (let t = 0; t < 4 && !ok; t++) {
+          try { const r = await fetch(f, { cache: "no-cache" }); if (r.ok && r.status === 200) { await c.put(f, r); ok = true; } } catch (e) {}
+          if (!ok) await new Promise((s) => setTimeout(s, 2000 * (t + 1)));
+        }
+        if (!ok) fail++;
+        done++; show();
+      }
+    };
+    await Promise.all([work(), work(), work()]);
+  })();
 })();
