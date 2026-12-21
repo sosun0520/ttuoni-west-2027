@@ -373,7 +373,11 @@
       say("ui.twIntro");
     },
     twentyApp(body) {
-      let order = K.twenty.map((_, i) => i).sort(() => Math.random() - 0.5), oi = 0;
+      /* 여행지 문제(d가 있는 것)는 그곳에 가는 날부터 나온다. 가기 전에는 미리 알려 주지 않는다. */
+      const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const visit = (d) => { const c = (window.KCAL || []).find((x) => x.id === d); return c ? c.date : "9999"; };
+      const open = K.twenty.map((_, i) => i).filter((i) => !K.twenty[i].d || visit(K.twenty[i].d) <= today);
+      let order = open.sort(() => Math.random() - 0.5), oi = 0;
       const run = () => {
         const ti = order[oi % order.length], t = K.twenty[ti]; let hn = 0;
         body.innerHTML = "";
