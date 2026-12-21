@@ -373,17 +373,30 @@
       say("ui.twIntro");
     },
     twentyApp(body) {
-      /* 여행지 문제(d가 있는 것)는 그곳에 가는 날부터 나온다. 가기 전에는 미리 알려 주지 않는다. */
+      /* 순서: ① 지난 날 못 맞힌 그날 문제 → ② 오늘 문제 → ③ 나머지(곤충·물고기를 중간중간 섞어서) → ④ 이미 맞힌 문제.
+         d = 여행지 문제(그날 전에는 아예 안 나옴), day = 그날과 관계있는 문제(언제든 나오지만 그날 먼저). 정답 공개를 누르면 맞힌 것으로 저장. */
       const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       const visit = (d) => { const c = (window.KCAL || []).find((x) => x.id === d); return c ? c.date : "9999"; };
+      S.tw = S.tw || {};
+      const mix = (a) => a.sort(() => Math.random() - 0.5);
+      const when = (i) => { const x = K.twenty[i]; return x.d || x.day ? visit(x.d || x.day) : null; };
       const open = K.twenty.map((_, i) => i).filter((i) => !K.twenty[i].d || visit(K.twenty[i].d) <= today);
-      let order = open.sort(() => Math.random() - 0.5), oi = 0;
+      const todo = open.filter((i) => !S.tw[i]), solved = mix(open.filter((i) => S.tw[i]));
+      const past = todo.filter((i) => when(i) && when(i) < today).sort((x, y) => when(x).localeCompare(when(y)));
+      const now1 = mix(todo.filter((i) => when(i) === today));
+      const rest = todo.filter((i) => !past.includes(i) && !now1.includes(i));
+      const crit = mix(rest.filter((i) => K.twenty[i].k)), other = mix(rest.filter((i) => !K.twenty[i].k)), merged = [];
+      while (crit.length || other.length) { for (let n = 0; n < 2 && other.length; n++) merged.push(other.shift()); if (crit.length) merged.push(crit.shift()); }
+      const order = [...past, ...now1, ...merged, ...solved];
+      let oi = 0;
       const run = () => {
         const ti = order[oi % order.length], t = K.twenty[ti]; let hn = 0;
         body.innerHTML = "";
         const hints = h(`<div class="hints"></div>`);
         const btns = h(`<div class="btns"><button style="background:#2f6db5" id="nh">💡 다음 힌트</button><button style="background:#9b6cd1" id="rv">🎉 정답 공개</button></div>`);
         body.append(hints, btns);
+        const w = when(ti);
+        if (!S.tw[ti] && w && w <= today) hints.appendChild(h(`<div class="hint"><b>${w === today ? "📍 오늘의 문제" : "⏪ 지난번에 못 맞힌 문제"}</b></div>`));
         const addHint = () => {
           hints.querySelectorAll(".new").forEach((x) => x.classList.remove("new"));
           hints.appendChild(h(`<div class="hint new"><b>힌트 ${hn + 1}</b>${esc(t.h[hn])}</div>`)); hints.scrollTop = 1e6;
@@ -396,6 +409,7 @@
           body.appendChild(h(`<div class="reveal ${t.img ? "ph" : ""}" ${bg(t.img)}>${t.img ? "" : t.emoji || "⭐"}<h3>${esc(t.a)}</h3></div>`));
           const nb = h(`<div class="btns"><button style="background:#e07a3f">➡️ 다음 문제</button></div>`); body.appendChild(nb);
           nb.firstChild.onclick = () => { oi++; run(); };
+          if (!S.tw[ti]) { S.tw[ti] = today; save(); }
           fanfare(); say(`tw.${ti}.a`);
         };
         addHint();
