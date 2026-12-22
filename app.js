@@ -5,6 +5,7 @@ const T = window.TRIP;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const md = iso => { const [, m, d] = iso.split("-"); return `${+m}/${+d}`; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const pdfLabel = (l, u) => /\.pdf($|[?#])/i.test(u) ? (/보기$/.test(l) ? l : l + " 보기") : l;
 const STATUS = { booked: "예매 완료", onsite: "현장 구매", target: "목표 시간", pending: "확인 중", planned: "구매 예정", free: "무료·예약 없음", none: "예약 없음", unverified: "확인 필요" };
 /* 모든 날짜 공통 섹션 순서: 일정 다음 */
 const SECTION_ORDER = ["map", "guide", "prep", "parking", "meals", "cost", "photos"];
@@ -316,7 +317,7 @@ function badgeCard(id, b) {
     <h3>${esc(b.title)}</h3><p class="bwho">${esc(b.who)}</p><p>${esc(b.note)}</p>
     <ul class="steps">${b.steps.map((t, i) => `<li><label><input type="checkbox" data-step="${id}:${i}" ${store.get(`badge:${id}:${i}`) === "1" ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
     ${b.kind === "badge" ? `<label class="gotbtn"><input type="checkbox" data-got="${id}" ${got ? "checked" : ""}><span>실제 배지 받음</span></label>` : ""}
-    <div class="where">${(() => { const dl = b.download || b.jr?.files?.[0]; return dl ? `<a href="${esc(dl[1])}" target="_blank" rel="noopener">${esc(dl[0])} ↓</a>` : ""; })()}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
+    <div class="where">${(() => { const dl = b.download || b.jr?.files?.[0]; return dl ? `<a href="${esc(dl[1])}" target="_blank" rel="noopener">${esc(pdfLabel(dl[0], dl[1]))}${/\.zip($|[?#])/i.test(dl[1]) ? " ↓" : " ↗"}</a>` : ""; })()}${b.link ? `<a href="${esc(b.link[1])}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a>` : ""}${goto}</div></article>`;
 }
 const medal = (id, b, n) => { const got = store.get(`badge:${id}:got`) === "1"; return `<a class="medal${got ? " got" : ""}${b.kind === "mission" ? " mis" : ""}" href="#badges" data-badge="${id}" style="--bc:${b.color || "#9a7400"}"><span class="disc"><span class="em">${b.icon || "⭐"}</span>${got ? "" : `<span class="q" aria-hidden="true">?</span>`}</span><small class="no">No.${String(n).padStart(2, "0")}</small><b>${esc(b.short || b.title)}</b></a>`; };
 function badgesHTML(dayId) {
@@ -325,7 +326,7 @@ function badgesHTML(dayId) {
   return `<div class="tk-top"><a href="#${dayId}" data-back>‹ 일정으로</a>${tkTabs(dayId.slice(1), "b")}</div><div class="tk-body">
     <div class="dexbook"><div class="hd"><span class="em" aria-hidden="true">🧭</span><div class="k">BADGE BOOK · WEST 2027</div><h1>서빈이 배지 도감</h1><p class="sub">미국 서부에서 모으는 배지 ${bad.length}종</p></div><div class="dex">${bad.map(([id, b], i) => medal(id, b, i + 1)).join("")}</div></div>
     <h2 class="bgroup">어린이 미션</h2><div class="dexbook"><div class="dex">${mis.map(([id, b], i) => medal(id, b, bad.length + i + 1)).join("")}</div></div>
-    <h2 class="bgroup">레인저 책자</h2><div class="books">${bad.filter(([, b]) => b.jr).map(([id, b]) => { const c = cal(b.day), j = b.jr; return `<details class="brow"><summary><span class="mico" style="--bc:${b.color || "#9a7400"}">${b.icon || "⭐"}</span><span class="bt"><b>${esc(b.short || b.title)}</b><small>${md(c[1])} ${c[2]}</small></span><span class="bst${j.files.length && !j.chip ? " has" : ""}">${esc(j.chip || (j.files.length ? "책자 있음" : j.onsite || ""))}</span></summary><div class="bbody"><p><em>나이</em>${esc(j.age)}</p><p><em>받는 법</em>${esc(j.how)}</p>${j.files.length ? `<div class="bfiles">${j.files.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↓</a>`).join("")}</div>` : ""}${j.mail ? `<p class="bmailh"><em>주고받은 메일</em></p>${qrSlot({ qr: j.mail, title: (b.short || b.title) + " 레인저 메일" }, "", { open: true })}` : ""}</div></details>`; }).join("")}</div>
+    <h2 class="bgroup">레인저 책자</h2><div class="books">${bad.filter(([, b]) => b.jr).map(([id, b]) => { const c = cal(b.day), j = b.jr; return `<details class="brow"><summary><span class="mico" style="--bc:${b.color || "#9a7400"}">${b.icon || "⭐"}</span><span class="bt"><b>${esc(b.short || b.title)}</b><small>${md(c[1])} ${c[2]}</small></span><span class="bst${j.files.length && !j.chip ? " has" : ""}">${esc(j.chip || (j.files.length ? "책자 있음" : j.onsite || ""))}</span></summary><div class="bbody"><p><em>나이</em>${esc(j.age)}</p><p><em>받는 법</em>${esc(j.how)}</p>${j.files.length ? `<div class="bfiles">${j.files.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(pdfLabel(l, u))}${/\.zip($|[?#])/i.test(u) ? " ↓" : " ↗"}</a>`).join("")}</div>` : ""}${j.mail ? `<p class="bmailh"><em>주고받은 메일</em></p>${qrSlot({ qr: j.mail, title: (b.short || b.title) + " 레인저 메일" }, "", { open: true })}` : ""}</div></details>`; }).join("")}</div>
     <h2 class="bgroup">준비할 것</h2>${bad.map(([id, b]) => badgeCard(id, b)).join("")}${mis.map(([id, b]) => badgeCard(id, b)).join("")}</div>`;
 }
 

@@ -464,7 +464,7 @@ a.badge{text-decoration:none}
 .brow summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}
 .brow[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .brow .mico{flex:none}.brow .bt{flex:1;min-width:0;display:flex;flex-direction:column}.brow .bt b{font-size:15px}.brow .bt small{font-size:12.5px;color:var(--mut)}
-.brow .bst{flex:none;font-size:12.5px;color:var(--mut)}.brow .bst.has{color:var(--green);font-weight:600}
+.brow .bt b{white-space:nowrap}.brow .bst{flex:0 1 auto;max-width:46%;font-size:12.5px;color:var(--mut);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brow .bst.has{color:var(--green);font-weight:600}
 .bbody{padding:0 0 12px 46px}.bbody p{margin:0 0 6px;font-size:14px;line-height:1.5}.bbody em{font-style:normal;font-weight:700;margin-right:8px;color:var(--mut);font-size:12.5px}
 .bfiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bfiles a{font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px;border:1px solid light-dark(#cdc8bf,#56524c);background:var(--card)}
 .backbtn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:.5px solid var(--line);background:var(--card);color:var(--ink);align-items:center;justify-content:center;padding:0}
