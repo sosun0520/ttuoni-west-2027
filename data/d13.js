@@ -38,7 +38,7 @@ TRIP.days.d13 = {
       ] },
       { tag: "저녁", detail: "18:50–19:35 · 차이나타운", label: "확정", items: [
         { name: "무봉리 순댓국 (Moobongri Soondae)", photo: "images/food-moobongri.webp", alt: "무봉리 순댓국 갈비탕", rating: "4.5", ratingSrc: "옐프",
-          meta: "라스베이거스 차이나타운 · 3385 S Decatur Blvd · 한식 순댓국 · 매일 10:00–22:40", desc: ["순댓국과 갈비탕 같은 뜨끈한 국밥집이에요. 갈비탕 $24.99"],
+          meta: "라스베이거스 차이나타운 · 3385 S Decatur Blvd · 한식 순댓국 · 매일 10:00–22:40", desc: ["순댓국과 갈비탕 같은 뜨끈한 국밥집이에요.", "배달앱 가격 갈비탕 $31.75, 순댓국 $24.15 (매장 가격은 다를 수 있어요)"],
           how: "매장 식사", rec: "순댓국, 갈비탕", kidsRec: "갈비탕",
           order: "https://www.doordash.com/store/24410306/",
           menu: "https://www.yelp.com/menu/moobongri-soondae-las-vegas", map: "https://www.google.com/maps/dir/?api=1&destination=Moobongri+Soondae+3385+S+Decatur+Blvd+Las+Vegas+NV" }

@@ -60,14 +60,14 @@ TRIP.days.d17 = {
     { type: "parking", label: "주차", lots: [{ g: "데스밸리 서쪽", k: "가까운 곳", n: "파더 크롤리 전망대 주차장", fee: "입장료에 포함", d: "A안", q: "Father Crowley Vista Point, CA-190, CA", opt: "A" }, { g: "론파인", k: "가까운 곳 · 무료", n: "앨라배마 힐스 주차", fee: "무료", d: "A안 · 무비 로드의 지정 주차 구역에 세워요", q: "Alabama Hills Movie Road, Lone Pine, CA", opt: "A" }, { g: "리지크레스트", k: "가까운 곳 · 무료", n: "Saigon Flavor 주차장", fee: "무료 (식당 손님)", d: "B안 · 점심", q: "Saigon Flavor, Ridgecrest, CA", opt: "B" }, { g: "레드록 캐니언", k: "가까운 곳", n: "레드록 캐니언 방문자센터 주차장", fee: "하루 $6", d: "두 코스 모두 들러요", q: "Red Rock Canyon State Park Visitor Center, Cantil, CA" }, { g: "레드록 캐니언", n: "근처 무료 주차 없음", d: "공원 안은 모두 하루 이용료를 내요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", opt: "A", detail: "A안 · 론파인 · 11:30–12:20", label: "1순위", items: [
-        { id: "alabamacafe", name: "Alabama Hills Cafe & Bakery", how: "매장 식사", meta: "론파인", map: "https://www.google.com/maps/dir/?api=1&destination=Alabama+Hills+Cafe+%26+Bakery+Lone+Pine+CA" }
+        { id: "alabamacafe", name: "Alabama Hills Cafe & Bakery", photo: "images/food-alabama.webp", alt: "Alabama Hills Cafe 음식", rating: "4.5", ratingSrc: "원더로그", how: "매장 식사", meta: "론파인 · 111 W Post St · 아침·점심 · 05:00–15:00 · 수요일 휴무", desc: ["직접 굽는 빵으로 만든 샌드위치와 샐러드"], menu: "https://www.alabamahillscafe.com/menu", map: "https://www.google.com/maps/dir/?api=1&destination=Alabama+Hills+Cafe+%26+Bakery+Lone+Pine+CA" }
       ], alt: [
-        { name: "The Grill", how: "매장 식사", meta: "론파인", map: "https://www.google.com/maps/dir/?api=1&destination=The+Grill+Lone+Pine+CA" }
+        { name: "The Grill", photo: "images/food-grill.webp", alt: "론파인 The Grill 매장", rating: "4.2", ratingSrc: "원더로그", how: "매장 식사", meta: "론파인 · 446 S Main St · 버거·립 · 매일 11:00–21:00", kidsMenu: "맥앤치즈, 치킨 스트립, 그릴드 치즈 (2019년 메뉴판 기준)", menu: "https://lonepinechamber.org/wp-content/uploads/2019/02/TheGrillMenuLP2019.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=The+Grill+Lone+Pine+CA" }
       ], altLabel: "2순위" },
       { tag: "점심", opt: "B", detail: "B안 · 리지크레스트 · 12:00–13:00", label: "1순위", items: [
-        { id: "chens", name: "Chen’s Sushi & Kitchen", how: "매장 식사", meta: "리지크레스트", map: "https://www.google.com/maps/dir/?api=1&destination=Chen%27s+Sushi+%26+Kitchen+Ridgecrest+CA" }
+        { id: "chens", name: "Chen’s Sushi & Kitchen", photo: "images/food-chens.webp", alt: "Chen’s 롤과 사시미", how: "매장 식사", meta: "리지크레스트 · 945 N Norma St · 일식 · 일요일 11:00–21:00", rec: "스시, 라멘, 교자", map: "https://www.google.com/maps/dir/?api=1&destination=Chen%27s+Sushi+%26+Kitchen+Ridgecrest+CA" }
       ], alt: [
-        { name: "Classic Gyros Mediterranean Grill", how: "매장 식사", meta: "리지크레스트", map: "https://www.google.com/maps/dir/?api=1&destination=Classic+Gyros+Mediterranean+Grill+Ridgecrest+CA",
+        { name: "Classic Gyros Mediterranean Grill", photo: "images/food-gyros.webp", alt: "Classic Gyros 팔라펠 메뉴", rating: "4.5", ratingSrc: "리지크레스트 가이드", how: "매장 식사", meta: "리지크레스트 · 1140 N China Lake Blvd · 지중해식 · 매일 10:30–20:00", desc: ["보울 $14.49, 피타 $11.59"], kidsMenu: "키즈 보울 $5.49 (12세 이하)", menu: "https://www.classicgyros.net/menu", map: "https://www.google.com/maps/dir/?api=1&destination=Classic+Gyros+Mediterranean+Grill+Ridgecrest+CA",
           order: "https://order.toasttab.com/online/ridgecrest" }
       ], altLabel: "2순위" },
       { tag: "저녁", detail: "LA 도착 후", note: "LA에서 한식 · 식당은 숙소를 정한 뒤 골라요." }

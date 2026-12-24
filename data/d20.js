@@ -33,7 +33,7 @@ TRIP.days.d20 = {
     { type: "parking", label: "주차", lots: [{ g: "샌타바버라 스턴스 워프", k: "가까운 곳 · 무료", n: "스턴스 워프 주차장", fee: "처음 90분 무료 · 그 뒤 1시간에 $4", q: "Stearns Wharf Parking, Santa Barbara, CA" }, { g: "피스모 제왕나비 숲", k: "가까운 곳 · 무료", n: "나비 숲 입구 주변 주차", fee: "무료", d: "주차 자리가 적어요. 바로 옆 노스비치 캠핑장 안에는 세울 수 없어요", q: "Pismo State Beach Monarch Butterfly Grove, 400 S Dolliver St, Pismo Beach, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 방문자센터 주차장", fee: "무료", q: "Friends of the Elephant Seal Visitor Center, 250 San Simeon Ave, San Simeon, CA" }, { g: "코끼리물범", k: "가까운 곳 · 무료", n: "코끼리물범 관찰 해변 주차장", fee: "무료", d: "화장실이 없어요", q: "Elephant Seal Vista Point, San Simeon, CA" }, { g: "파소로블스 휴식", k: "가까운 곳 · 무료", n: "시티 파크 주변 거리 주차", fee: "무료", d: "광장 주변 주차 표지판을 보고 세워요", q: "Downtown City Park, Paso Robles, CA" }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "13:20 픽업 · 피스모 비치", label: "확정", items: [
-        { name: "Splash Café Pismo Beach", how: "포장 주문", pre: true, meta: "피스모 비치 · 197 Pomeroy Ave · 클램차우더", rec: "클램차우더 브레드볼",
+        { name: "Splash Café Pismo Beach", how: "포장 주문", pre: true, photo: "images/food-splash.webp", alt: "Splash Café 클램차우더", meta: "피스모 비치 · 197 Pomeroy Ave · 클램차우더 · 매일 09:00부터", desc: ["클램차우더 컵 $8.95, 볼 $12.95, 브레드볼 $14.95"], rec: "클램차우더 브레드볼", kidsRec: "그릴드 치즈 $6.50, 핫도그 $6.95, 치킨 스트립 $11.45", menu: "https://www.splashcafe.com/menu/",
           map: "https://www.google.com/maps/dir/?api=1&destination=Splash+Cafe+197+Pomeroy+Ave+Pismo+Beach+CA",
           order: "https://order.toasttab.com/online/splash-cafe-pismo-beach-197-pomeroy-st" }
       ] }

@@ -35,15 +35,15 @@ TRIP.days.d14 = {
           meta: "라스베이거스 차이나타운 · 3650 S Decatur Blvd · 베트남 쌀국수 · 매일 10:00–22:00", desc: ["양지 쌀국수 $15, 닭가슴살 쌀국수 $15, 콤비네이션 쌀국수 $18, 에그롤·스프링롤"],
           how: "매장 식사", rec: "콤비네이션 쌀국수", kidsRec: "닭가슴살 쌀국수 또는 양지 쌀국수",
           order: "https://www.doordash.com/store/pho%26beyond-chinatown-las-vegas-33458771/",
-          menu: "https://pho-beyond.com/decatur", map: "https://www.google.com/maps/dir/?api=1&destination=Pho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas+NV" }
+          map: "https://www.google.com/maps/dir/?api=1&destination=Pho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas+NV" }
       ] },
       { tag: "저녁", detail: "17:15–18:00 · 벨라지오", alt: [
         { name: "Noodles Bellagio", photo: "images/food-noodles.webp", alt: "벨라지오 Noodles 매장 입구", rating: "3.6", ratingSrc: "구글",
-          meta: "벨라지오 카지노 · 바카라 바 근처 · 아시아 면·밥 요리 · 목요일 11:00–23:00", desc: ["쌀국수 말고도 볶음밥, 하이난식 치킨라이스, 오리구이, 차슈 같은 밥·고기 메뉴가 있어요.", "식사 후 같은 호텔 안에서 O쇼 극장으로 걸어가요."],
+          meta: "벨라지오 카지노 · 바카라 바 근처 · 아시아 면·밥 요리 · 일–목 11:00–23:00", desc: ["쌀국수, 우동, 팟타이, 죽(콘지), 덮밥이 있어요.", "식사 후 같은 호텔 안에서 O쇼 극장으로 걸어가요."],
           how: "매장 식사", menu: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html", map: "https://www.google.com/maps/dir/?api=1&destination=Noodles+Bellagio",
           order: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html" },
         { name: "Snacks at Bellagio", photo: "images/food-snacks.webp", alt: "벨라지오 Snacks 매장 입구",
-          meta: "벨라지오 카지노 · 경마·스포츠북 옆 · 간편식 · 예약 없음", desc: ["햄버거, 피자, 치킨텐더, 핫도그, 감자튀김"],
+          meta: "벨라지오 카지노 · 경마·스포츠북 옆 · 간편식 · 24시간 · 예약 없음", desc: ["버거, 감자튀김, 피자, 샐러드"],
           how: "포장 주문", pre: true, map: "https://www.google.com/maps/dir/?api=1&destination=Snacks+Bellagio+Las+Vegas",
           order: "https://bellagio.mgmresorts.com/en/restaurants/snacks.html" }
       ], altLabel: "당일 선택 · 둘 중 하나 · O쇼 18:00 입장에 맞춰요" }

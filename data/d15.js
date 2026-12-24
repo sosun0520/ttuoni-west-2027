@@ -40,9 +40,9 @@ TRIP.days.d15 = {
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "10:15–11:00 · 파럼프 포장", label: "확정", items: [
         { name: "O Happy Bread Pahrump", photo: "images/food-ohappy.webp", alt: "O Happy Bread 파럼프의 베이커리 메뉴", rating: "4.6", ratingSrc: "트립어드바이저",
-          meta: "파럼프 · 프렌치 베이커리 · 샌드위치 포장", desc: ["Parisien이나 칠면조 샌드위치, 치킨 팡 바냐 중에서 점심을 골라 포장해요.", "오후 간식으로는 아몬드 크루아상이나 뺑 오 쇼콜라, 까눌레를 챙기기 좋아요."],
+          meta: "파럼프 · 1231 E Basin Ave · 프렌치 베이커리 · 매일 07:00–19:00", desc: ["Parisien이나 칠면조 샌드위치, 치킨 팡 바냐 중에서 점심을 골라 포장해요.", "오후 간식으로는 아몬드 크루아상이나 뺑 오 쇼콜라, 까눌레를 챙기기 좋아요."], kidsRec: "Parisien(햄·치즈·버터) $15.60, 햄치즈 크루아상 $14.40",
           how: "포장 주문", pre: true, menu: "https://ohappybread.com/wordpress/wp-content/uploads/2025/11/menu-2025-09-17.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=O+Happy+Bread+Pahrump",
-          order: "https://www.doordash.com/store/1479903?pickup=true" }
+          order: "https://order.online/store/o-happy-bread-pahrump-1479903" }
       ] }
     ] },
     { type: "map", label: "지도",

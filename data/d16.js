@@ -43,8 +43,8 @@ TRIP.days.d16 = {
     ] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "13:30–14:20 · 퍼니스 크릭", note: "컵라면 + 햇반 + 김 · 전자레인지와 뜨거운 물은 현장에서 되는지 물어봐야 해요.", alt: [
-        { name: "Wild Rose Tavern", how: "매장 식사", meta: "퍼니스 크릭 · The Ranch at Death Valley", desc: ["간단한 음식을 주문하고 뜨거운 물을 부탁해 봐요.", "전자레인지도 뜨거운 물도 안 되면 여기서 식사해요."],
-          map: "https://www.google.com/maps/dir/?api=1&destination=Wild+Rose+Tavern+Furnace+Creek" }
+        { name: "Wild Rose Tavern", photo: "images/food-wildrose.webp", alt: "Wild Rose Tavern 매장 안", how: "매장 식사", meta: "퍼니스 크릭 · The Ranch at Death Valley · 토요일 12:00–22:00", desc: ["간단한 음식을 주문하고 뜨거운 물을 부탁해 봐요.", "프레첼 스틱 $12, 나초 $14, 치킨 시저 랩 $15", "전자레인지도 뜨거운 물도 안 되면 여기서 식사해요."],
+          menu: "https://www.oasisatdeathvalley.com/content/uploads/2026/11/Wild-Rose-Tavern.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=Wild+Rose+Tavern+Furnace+Creek" }
       ], altLabel: "안 되면 · 여기서 식사" }
     ] },
     { type: "prep", label: "준비·주의", cards: [

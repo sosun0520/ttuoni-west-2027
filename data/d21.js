@@ -39,10 +39,10 @@ TRIP.days.d21 = {
           kids: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", menu: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=Aquarium%20Caf%C3%A9%20Monterey" }
       ] },
       { tag: "저녁", detail: "18:40–19:30 · 길로이", label: "1순위 · 시간 여유가 있으면", items: [
-        { name: "Saigon 2 Siam Bistro", how: "매장 식사", meta: "길로이", map: "https://www.google.com/maps/dir/?api=1&destination=Saigon+2+Siam+Bistro+Gilroy+CA",
+        { name: "Saigon 2 Siam Bistro", photo: "images/food-saigon2siam.webp", alt: "Saigon 2 Siam 볶음밥", rating: "4.6", ratingSrc: "원더로그", how: "매장 식사", meta: "길로이 · 1280 1st St · 베트남·태국 · 목요일 10:30–23:00", desc: ["쌀국수 $15.99, 팟타이 $15.99"], kidsMenu: "키즈 쌀국수, 키즈 볶음밥, 치킨 사테 각 $7.99", map: "https://www.google.com/maps/dir/?api=1&destination=Saigon+2+Siam+Bistro+Gilroy+CA",
           order: "https://toast.app/r/saigon-2-siam-bistro/order" }
       ], alt: [
-        { name: "Ginger Cafe", how: "매장 식사", meta: "길로이 · 프리미엄 아울렛 근처", map: "https://www.google.com/maps/dir/?api=1&destination=Ginger+Cafe+Gilroy+CA" }
+        { name: "Ginger Cafe", photo: "images/food-gingercafe.webp", alt: "Ginger Cafe 간판", rating: "4.2", ratingSrc: "구글", how: "매장 식사", meta: "길로이 · 8657 San Ysidro Ave · 중식 · 아울렛 근처 · 매일 11:00–21:00", kidsRec: "초면 $20, 볶음밥 $20", menu: "https://www.menupix.com/sanjose/restaurants/5568757/Ginger-Cafe-Gilroy-CA", map: "https://www.google.com/maps/dir/?api=1&destination=Ginger+Cafe+Gilroy+CA" }
       ], altLabel: "2순위 · 일정이 밀리면" }
     ] },
     { type: "guide", label: "관람 안내", cards: [

@@ -37,10 +37,10 @@ TRIP.days.d23 = {
       { tag: "저녁", detail: "18:20–19:20 · 재팬타운", alt: [
         { name: "Marufuku Ramen", how: "매장 식사", order: "https://order.online/store/marufuku-ramen-san-francisco-680665/?hideModal=true&pickup=true", photo: "images/food-marufuku.webp", alt: "Marufuku 돈코츠 라멘", rating: "4.5", ratingSrc: "구글",
           meta: "재팬타운 · 1581 Webster St #235 · 일본 라멘 · 토요일 10:45–21:30", desc: ["진한 하카타식 돈코츠 라멘과 하얀 닭육수 라멘", "주말 저녁엔 줄이 길 수 있어요."],
-          rec: "하카타 돈코츠 라멘, 닭육수 라멘",
+          rec: "하카타 돈코츠 라멘 $18, 닭육수 라멘 $18", kidsMenu: "키즈 라멘 $10",
           menu: "https://www.toasttab.com/local/marufuku-ramen-sf-1581-webster-st-suite-235/r-9314b4e7-913d-4ca7-a59d-58c9e59035de", map: "https://www.google.com/maps/dir/?api=1&destination=Marufuku+Ramen+1581+Webster+St+San+Francisco" },
         { name: "Yakitori Edomasa", how: "매장 식사", order: "https://order.toasttab.com/online/edomasa-san-francisco-1581-webster-street-suite-270", photo: "images/food-edomasa.webp", alt: "Yakitori Edomasa 매장 간판",
-          meta: "재팬타운 · 1581 Webster St #270 · 야키토리 · 1924년 도쿄에서 시작한 가게의 미국 지점", desc: ["대표 세트 $30, 닭꼬치 $4부터", "옐프로 대기 등록·예약"],
+          meta: "재팬타운 · 1581 Webster St #270 · 야키토리 · 1924년 도쿄에서 시작한 가게의 미국 지점", desc: ["야키토리 벤토 $20, 가라아게 벤토 $18", "옐프로 대기 등록·예약"], kidsRec: "미니 가라아게동 $8, 소보로 라이스 $7",
           rec: "닭꼬치, 닭고기 완자, 솥밥, 닭육수 수프",
           menu: "https://www.edomasa-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Yakitori+Edomasa+1581+Webster+St+San+Francisco" }
       ], altLabel: "당일 선택 · 둘 중 하나 · 대기 시간과 아이들 컨디션 보고" }
