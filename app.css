@@ -594,3 +594,5 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 
 /* 전체 일정(첫 페이지)은 1/25 아래 여백을 줄여요 */
 .day.ov.cur ~ .endpad { display: none; }
+
+.saddr{font-size:13px;color:var(--mut);margin-top:2px}

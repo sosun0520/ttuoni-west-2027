@@ -1,0 +1,5 @@
+/* 숙소 주소 (사용자 12/24: 공개본에도 넣어요) */
+window.TRIP.stayAddr = {
+  bk: "640 Spring Meadow Court, Unit 2, Bakersfield, CA 93308",
+  bel: "Bellagio, 3600 S Las Vegas Blvd, Las Vegas, NV 89109"
+};

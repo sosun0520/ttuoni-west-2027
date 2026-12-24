@@ -17,7 +17,7 @@ TRIP.days.d12 = {
           { t: "11:45–12:30", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
           { t: "12:30", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
           { t: "14:30 또는 16:10", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
-          { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" },
+          { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인", stay: "bk" },
           { t: "18:45–20:00", title: "저녁 식사", desc: "베이커즈필드" }
         ],
         legs: [
@@ -34,7 +34,7 @@ TRIP.days.d12 = {
           { t: "13:25–14:00", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
           { t: "14:00", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
           { t: "16:00 또는 17:40", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
-          { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인" }
+          { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인", stay: "bk" }
         ],
         legs: [
           { from: "burlingame", to: "henrycowell", mode: "운전", time: "약 1시간 50분", basis: "09:00 → 10:50 · 여유 포함" },
