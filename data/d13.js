@@ -3,9 +3,10 @@ TRIP.days.d13 = {
   id: "d13", no: 4, date: "2027-01-13", dow: "수요일", city: "라스베이거스", title: "베이커즈필드 → 캘리코 → 라스베이거스",
   cover: { src: "images/v-strip.webp", alt: "해 질 녘 라스베이거스 스트립", url: "https://travelnevada.com/wp-content/uploads/2019/07/las-vegas-attractions.jpg", info: "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%8A%A4%EB%B2%A0%EC%9D%B4%EA%B1%B0%EC%8A%A4_%EC%8A%A4%ED%8A%B8%EB%A6%BD" },
   rows: [
-    { t: "08:00", title: "기상·조식", desc: "짐 정리와 체크아웃" },
-    { t: "08:45", place: "bakersfield", act: "출발", desc: "CA-58 동쪽 방향" },
-    { t: "09:30–09:50", place: "tehachapi", desc: "전망대에서 선로가 한 바퀴 감아 도는 모습 보고 사진 · 기차는 09:50까지만 기다려요. 넘기면 라스베이거스 17:10 도착이 어려워요. · 화물열차라 시간표는 없어요." },
+    { t: "07:30", title: "기상·조식", desc: "짐 정리와 체크아웃" },
+    { t: "08:10", place: "bakersfield", act: "출발", desc: "CA-58 동쪽 방향" },
+    { t: "08:55–09:15", place: "tehachapi", desc: "전망대에서 선로가 한 바퀴 감아 도는 모습 보고 사진 · 기차는 09:15까지만 기다려요. 넘기면 라스베이거스 17:10 도착이 어려워요. · 화물열차라 시간표는 없어요." },
+    { t: "11:20–11:50", title: "바스토 · 충전", desc: "캘리코 가기 전에 충전해요 · 화장실·간식" },
     { t: "12:10–13:20", place: "calico", title: "캘리코 관광·점심", desc: "메인 거리와 Calico House Restaurant · 테하차피 루프에서 차로 약 2시간 20분 · 늦어지면 바스토에서 점심만 먹고 라스베이거스로" },
     { t: "14:30–14:55", place: "baker", title: "베이커 · 세계에서 가장 큰 온도계", desc: "I-15 바로 옆 · 높이 134피트 온도계 앞에서 가족사진 · 걸어서 2–3분 거리의 외계인 가게(Alien Fresh Jerky)에서 화장실·간식" },
     { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 네바다 미술관 답장(12/11): 1/13까지 지금 자리에 그대로 있어요", fixed: true },
@@ -14,16 +15,17 @@ TRIP.days.d13 = {
     { t: "18:10–18:35", title: "패션쇼 몰 주차장으로 돌아가기", desc: "Sands Ave를 따라 걸어서 돌아가요 · 약 20–25분" },
     { t: "18:35–18:50", place: "fashionshow", act: "출발", desc: "차로 무봉리 순댓국까지 약 15분 · 무료 주차 시간(21:00) 전에 나가요" },
     { t: "18:50–19:35", place: "moobongri", title: "저녁 · 무봉리 순댓국", desc: "순댓국, 갈비탕 · 아이들은 갈비탕" },
-    { t: "19:35 이후", place: "bellagio", title: "숙소 이동·체크인", desc: "차로 벨라지오까지 약 15분 · 숙소 주차장에 주차", stay: "bel" }
+    { t: "19:45–20:15", title: "라스베이거스 · 충전", desc: "저녁 먹고 숙소 가는 길에 들러요 · 식당에서 차로 약 10분" },
+    { t: "20:25 이후", place: "bellagio", title: "숙소 이동·체크인", desc: "차로 벨라지오까지 약 15분 · 숙소 주차장에 주차", stay: "bel" }
   ],
   legs: [
     { from: "bakersfield", to: "tehachapi", mode: "운전", time: "약 44분" },
-    { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:50 출발 → 12:10" },
+    { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:15 출발 → 바스토 충전 30분 → 12:10" },
     { from: "calico", to: "baker", mode: "운전", time: "약 1시간 10분", basis: "13:20 → 14:30" },
     { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분" },
     { from: "sevenmagic", to: "fashionshow", mode: "운전", time: "약 35분" },
     { from: "fashionshow", to: "moobongri", mode: "운전", time: "약 15분", basis: "18:35 → 18:50" },
-    { from: "moobongri", to: "bellagio", mode: "운전", time: "약 15분", basis: "19:35 →" }
+    { from: "moobongri", to: "bellagio", mode: "운전", time: "약 15분", basis: "19:35 → 충전 30분 → 20:25" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains%7CFashion+Show+Las+Vegas+North+Parking+Garage%7CMoobongri+Soondae+3385+S+Decatur+Blvd+Las+Vegas",
   facts: [["라스베이거스 도착", "17:10 목표"]],
@@ -70,7 +72,7 @@ TRIP.days.d13 = {
         ["사막 운전", "물을 넉넉히 싣고 선글라스를 챙겨요."],
         ["밤 산책", "스피어까지 왕복 3km쯤 걸어요. 1월 라스베이거스 밤은 영하 가까이 내려가서 두꺼운 겉옷과 유모차가 필요해요."] ] },
       { n: "주의", items: [
-        ["주유", "바스토를 지나면 베이커까지 주유소가 거의 없어요. 바스토에서 기름을 채워요."],
+        ["충전", "베이커즈필드에서 95% 이상으로 출발해요. 모하비를 지날 때 50% 아래면 거기서 10분 먼저 채워요."],
         ["세븐 매직 마운틴스", "작품 바위에 오르거나 매달리면 안 돼요."] ] } ], text: [],
       roads: { routes: [{ hw: ["CA-58", "I-15"] }] },
       links: [["도로 상태 · CA-58·I-15", "https://roads.dot.ca.gov/roadscell.php?roadnumber=58+15"]] },

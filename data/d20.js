@@ -9,14 +9,14 @@ TRIP.days.d20 = {
     { t: "10:50–11:40", title: "샌타바버라 씨 센터", desc: "Wet Deck 우선: 직원과 함께 부두 아래 바닷물을 떠서 작은 생물을 찾아요 · 해설사와 작은 상어·터치풀(불가사리·말미잘·해삼) 만지기 · 위층 수족관에 해마·문어 · 모두 입장료에 포함, 예약 없음 · 바다 상태가 나쁘면 채집은 쉬어요 (씨 센터 답장)", booking: "seacenter" },
     { t: "11:45", title: "샌타바버라 출발", desc: "피스모 비치까지 약 1시간 35분 · 출발할 때 Splash Café에 온라인 주문(픽업 13:20 전후)" },
     { t: "13:20–13:35", place: "splash", title: "Splash Café 픽업", desc: "클램차우더 브레드볼 받기 · 가게 앞에 잠깐 세우고 받아요" },
-    { t: "13:40–14:05", title: "점심 · 나비 숲 근처", desc: "차로 약 5분 · 나비 숲 근처에서 포장해 온 점심을 먹어요" },
-    { t: "14:05–14:25", place: "pismo", title: "피스모 제왕나비 숲", desc: "1월은 제왕나비가 유칼립투스 가지에 모여 매달려 있는 때예요. 요즘은 수가 줄어 수백 마리 정도이고 해마다 달라요. 해가 들면 날아올라요 · 입장 무료 · 주차 자리가 적어요" },
+    { t: "13:40–14:05", title: "점심 · 피스모 아울렛", desc: "Splash Café에서 차로 약 5분 · 충전하는 동안 포장해 온 점심을 먹어요" },
+    { t: "14:10–14:25", place: "pismo", title: "피스모 제왕나비 숲", desc: "1월은 제왕나비가 유칼립투스 가지에 모여 매달려 있는 때예요. 요즘은 수가 줄어 수백 마리 정도이고 해마다 달라요. 해가 들면 날아올라요 · 입장 무료 · 주차 자리가 적어요" },
     { t: "15:25–15:35", place: "esealvc", desc: "무료 종이 활동책을 받아요(마지막 쪽이 수료증) · 늦어지면 방문자센터를 건너뛰고 해변으로 바로 가요.", mission: "eseal" },
     { t: "15:35–15:50", title: "관찰 해변으로 이동", desc: "해안 도로로 약 15분 예상" },
     { t: "15:50–17:10", place: "esealbeach", desc: "오늘의 최우선 · 1월 하순은 새끼가 가장 많이 태어나는 때라 갓 태어난 새끼를 볼 수 있어요. 16시 전 해설사 만나기 목표 · 해 질 무렵까지 넉넉히 봐요", booking: "eseal" },
-    { t: "18:05–18:15", place: "pasorobles", title: "파소로블스 휴식", desc: "화장실과 주유만 하고 바로 출발해요 · 이미 어두워서 공원은 들르지 않아요" },
+    { t: "18:05–18:30", place: "pasorobles", title: "파소로블스 휴식", desc: "화장실 다녀오고 충전만 하고 바로 출발해요 · 이미 어두워서 공원은 들르지 않아요" },
     { t: "필요시", place: "kingcity", title: "킹시티", desc: "아이들 컨디션에 따라 선택 휴식" },
-    { t: "20:15 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
+    { t: "20:30 전후", q: "예상", place: "monterey", title: "몬터레이 도착", desc: "체크인·숙소에서 저녁" }
   ],
   legs: [
     { from: "la", to: "stearns", mode: "운전", time: "약 2시간 30분", basis: "08:15 → 10:45" },
@@ -25,7 +25,7 @@ TRIP.days.d20 = {
     { from: "pismo", to: "esealvc", mode: "운전", time: "약 1시간", basis: "14:25 → 15:25" },
     { from: "esealvc", to: "esealbeach", mode: "운전", time: "약 15분", basis: "15:35 → 15:50" },
     { from: "esealbeach", to: "pasorobles", mode: "운전", time: "약 55분", basis: "17:10 → 18:05 · CA-46" },
-    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "18:15 → 20:15 · US-101" }
+    { from: "pasorobles", to: "monterey", mode: "운전", time: "약 2시간", basis: "18:30 → 20:30 · US-101" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Los+Angeles+CA&destination=Monterey+CA&travelmode=driving&waypoints=Stearns+Wharf%7CSplash+Cafe+197+Pomeroy+Ave+Pismo+Beach%7CPismo+State+Beach+Monarch+Butterfly+Grove%7CFriends+of+the+Elephant+Seal+San+Simeon%7CElephant+Seal+Vista+Point%7CPaso+Robles+Downtown+City+Park",
   path: [[34.052,-118.244],[34.15,-118.60],[34.21,-119.04],[34.28,-119.29],[34.40,-119.55],[34.4100,-119.6857],[34.47,-120.10],[34.62,-120.19],[34.9530,-120.4357],[35.05,-120.58],[35.1390,-120.6418],[35.1293,-120.6316],[35.15,-120.63],[35.28,-120.66],[35.37,-120.85],[35.56,-121.10],[35.6440,-121.1900],[35.6627,-121.2575],[35.62,-121.15],[35.56,-121.08],[35.60,-120.95],[35.6264,-120.6910],[35.75,-120.70],[36.00,-120.92],[36.2127,-121.1260],[36.43,-121.32],[36.68,-121.65],[36.6002,-121.8947]],

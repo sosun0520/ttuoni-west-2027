@@ -11,8 +11,9 @@ TRIP.days.d14 = {
     { t: "11:40–12:10", title: "전망대·댐 외부 관람", desc: "전망대 포함 · 다음 구간 주차장 복귀 시간 고려" },
     { t: "12:25–13:05", place: "lakemeadvc", desc: "미드호 레인저가 메일로 보내 준 책자를 집에서 미리 풀어 와서 보여 주고 선서 · 배지 받기 · 온이는 색칠·그리기 쪽만 해도 된다고 했어요", mission: "lakemead" },
     { t: "13:50–14:35", place: "phobeyond", title: "점심 · Pho & Beyond", desc: "미드호에서 차로 약 45분 · 베트남 쌀국수" },
-    { t: "14:50", place: "bellagio", title: "벨라지오 주차", desc: "식당에서 차로 약 15분 · 숙소 주차장에 차를 두고 이날은 끝까지 걸어서 다녀요 · 베네시안까지 약 1.5km, 20–25분" },
-    { t: "15:15–17:15", title: "스트립 호텔 도보 투어", desc: "베네시안 앞에서 시작 · 윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
+    { t: "14:45–15:05", title: "점심 뒤 충전", desc: "식당에서 차로 약 10분" },
+    { t: "15:15", place: "bellagio", title: "벨라지오 주차", desc: "충전소에서 차로 약 10분 · 숙소 주차장에 차를 두고 이날은 끝까지 걸어서 다녀요 · 베네시안까지 약 1.5km, 20–25분" },
+    { t: "15:40–17:15", title: "스트립 호텔 도보 투어", desc: "베네시안 앞에서 시작 · 윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
     { t: "17:15–18:00", title: "저녁 · 벨라지오 안", desc: "Noodles Bellagio 또는 Snacks 중 당일 선택 · 아이들 컨디션과 대기 시간을 보고 골라요" },
     { t: "18:00", title: "O쇼 입장 준비", desc: "벨라지오 O Theatre" },
     { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18 · 벨라지오 컨시어지 회신(12/1): 만 3세부터 입장, 모두 표 필요 · 입구에서 나이를 물으면 회신 메일을 보여 줘요", fixed: true, booking: "oshow" },
@@ -22,8 +23,8 @@ TRIP.days.d14 = {
     { from: "bellagio", to: "hoover", mode: "운전", time: "약 53분" },
     { from: "hoover", to: "lakemeadvc", mode: "운전", time: "약 15분" },
     { from: "lakemeadvc", to: "phobeyond", mode: "운전", time: "약 45분", basis: "13:05 → 13:50 · 점심" },
-    { from: "phobeyond", to: "bellagio", mode: "운전", time: "약 15분", basis: "14:35 → 14:50 · 숙소 주차" },
-    { from: "bellagio", to: "venetian", mode: "도보", time: "약 20–25분", basis: "14:50 → 15:15 도보 투어 시작" }
+    { from: "phobeyond", to: "bellagio", mode: "운전", time: "약 15분", basis: "14:35 → 충전 20분 → 15:15 · 숙소 주차" },
+    { from: "bellagio", to: "venetian", mode: "도보", time: "약 20–25분", basis: "15:15 → 15:40 도보 투어 시작" }
   ],
   dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Hoover+Dam+Parking+Garage%7CLake+Mead+Visitor+Center%7CPho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas",
   path: [[36.1126,-115.1767],[36.08,-115.12],[36.04,-115.03],[35.99,-114.93],[35.975,-114.85],[36.0130,-114.7990],[36.005,-114.76],[36.0160,-114.7377],[36.005,-114.76],[36.0130,-114.7990],[35.975,-114.85],[35.99,-114.93],[36.04,-115.03],[36.08,-115.12],[36.10,-115.19],[36.1255,-115.2085],[36.12,-115.19],[36.1126,-115.1767]],

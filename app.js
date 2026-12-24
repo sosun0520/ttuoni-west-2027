@@ -14,7 +14,7 @@ const loaded = T.calendar.filter(c => T.days[c[0]]);
 const evSpec = c => `${c.slow ? "완속 " : ""}${c.c}대 · 최대 ${c.kw}kW`;
 for (const [id, list] of Object.entries(T.chargers || {})) {
   const day = T.days[id]; if (!day) continue;
-  day.sections.push({ type: "charge", label: "충전", lots: list.map(c => ({ k: c.rec ? "추천" : "", n: c.n, fee: evSpec(c), d: c.d, ll: c.ll, opt: c.opt })) });
+  day.sections.push({ type: "charge", label: "충전", lots: list.map(c => ({ k: c.rec ? "추천" + (c.min ? ` · ${c.min}분` : "") : "", n: c.n, fee: evSpec(c), d: c.d, ll: c.ll, opt: c.opt })) });
   for (const c of list.filter(c => c.at)) for (const rows of [day.rows, ...(day.choice?.options || []).filter(o => !c.opt || o.id === c.opt).map(o => o.rows)]) {
     const r = (rows || []).find(r => r.place === c.at || (r.title || "").startsWith(c.at));
     if (r) r.ev = c;

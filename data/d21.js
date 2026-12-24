@@ -16,15 +16,15 @@ TRIP.days.d21 = {
     { t: "12:45–13:20", title: "점심", desc: "Aquarium Café" },
     { t: "13:30–13:45", title: "알바트로스 만나기", desc: "Makana · 목표 시각, 변동·취소 가능" },
     { t: "13:45–14:50", title: "터치풀·자유 관람", desc: "아이들 관심 전시 중심" },
-    { t: "15:00", title: "수족관 출발", desc: "카멜까지 차로 약 30분 예상" },
-    { t: "15:30–16:30", place: "carmel", desc: "오션 애비뉴·동화풍 건축물·골목·간식" },
-    { t: "16:30–17:30", place: "carmelbeach", desc: "백사장 산책·가족사진 · 16:02가 큰 썰물(약 −0.5m)이라 모래사장이 넓게 드러나요. 일몰 17:21, 같은 무렵 동쪽 하늘에 보름달이 떠올라요." },
+    { t: "15:00", title: "수족관 출발", desc: "가는 길에 15:10–15:30 충전하고 카멜로 가요" },
+    { t: "15:50–16:35", place: "carmel", desc: "오션 애비뉴·동화풍 건축물·골목·간식" },
+    { t: "16:35–17:30", place: "carmelbeach", desc: "백사장 산책·가족사진 · 16:02가 큰 썰물(약 −0.5m)이라 모래사장이 넓게 드러나요. 일몰 17:21, 같은 무렵 동쪽 하늘에 보름달이 떠올라요." },
     { t: "17:40", title: "팔로알토권 출발", desc: "길로이까지 차로 약 60분 예상" },
     { t: "18:40–19:30", place: "gilroy", title: "저녁 · 길로이", desc: "시간 여유가 있으면 Saigon 2 Siam Bistro, 늦어지면 아울렛 근처 Ginger Cafe · 식사 40–50분" },
     { t: "20:20–20:35", q: "예상", place: "paloalto", title: "숙소 도착", desc: "길로이에서 차로 약 45–60분" }
   ],
   legs: [
-    { from: "aquarium", to: "carmel", mode: "운전", time: "약 30분", basis: "15:00 → 15:30" },
+    { from: "aquarium", to: "carmel", mode: "운전", time: "약 30분", basis: "15:00 → 충전 20분 → 15:50" },
     { from: "carmel", to: "carmelbeach", mode: "도보", time: "가까움" },
     { from: "carmelbeach", to: "gilroy", mode: "운전", time: "약 60분", basis: "17:40 → 18:40 전후" },
     { from: "gilroy", to: "paloalto", mode: "운전", time: "약 45–60분", basis: "→ 20:00–20:20" }

@@ -15,11 +15,11 @@ TRIP.days.d17 = {
           { t: "08:00", title: "기상·조식", desc: "체크아웃 준비" },
           { t: "09:00", place: "furnace", act: "출발", desc: "A안 · CA-190 서쪽으로" },
           { t: "10:35", title: "파더 크롤리 전망대", desc: "도로 상태와 시간 확인", place: "crowley" },
-          { t: "11:30–12:20", title: "론파인 점심·주유", desc: "Alabama Hills Cafe & Bakery (1순위) 또는 The Grill · 물과 간식 보충", place: "lonepine", meal: "alabamacafe" },
+          { t: "11:30–12:20", title: "론파인 점심·충전", desc: "Alabama Hills Cafe & Bakery (1순위) 또는 The Grill · 물과 간식 보충", place: "lonepine", meal: "alabamacafe" },
           { t: "12:30–13:30", title: "휘트니산 조망·앨라배마 힐스", desc: "낮은 지대에서 조망", place: "alabama" },
           { t: "15:20–16:00", desc: "가까운 전망 지점 산책 · 당일 배지 수령 확인 필요", place: "redrock", mission: "redrock" },
-          { t: "필요시", title: "모하비·앤털로프 밸리", desc: "화장실·멀미 휴식", place: "mojave" },
-          { t: "18:30–19:00", q: "예상", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
+          { t: "16:40–17:05", title: "모하비 · 충전", desc: "화장실·멀미 휴식", place: "mojave" },
+          { t: "19:00–19:30", q: "예상", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
         ],
         path: [[36.457,-116.866],[36.53,-116.95],[36.606,-117.146],[36.45,-117.24],[36.38,-117.31],[36.36,-117.40],[36.339,-117.468],[36.355,-117.556],[36.36,-117.70],[36.37,-117.86],[36.49,-117.87],[36.58,-118.04],[36.606,-118.063],[36.598,-118.112],[36.606,-118.063],[36.45,-118.02],[36.282,-118.005],[36.05,-117.95],[35.81,-117.87],[35.63,-117.88],[35.48,-117.93],[35.373,-117.993],[35.20,-118.10],[35.052,-118.174],[34.90,-118.16]],
         legs: [
@@ -27,10 +27,10 @@ TRIP.days.d17 = {
           { from: "crowley", to: "lonepine", mode: "운전", time: "약 55분", basis: "10:35 → 11:30" },
           { from: "lonepine", to: "alabama", mode: "운전", time: "약 10분", basis: "12:20 → 12:30" },
           { from: "alabama", to: "redrock", mode: "운전", time: "약 1시간 50분", basis: "13:30 → 15:20" },
-          { from: "redrock", to: "la", mode: "운전", time: "약 2시간 30분–3시간", basis: "16:00 → 18:30–19:00 · 휴식 포함" }
+          { from: "redrock", to: "la", mode: "운전", time: "약 2시간 30분–3시간", basis: "16:00 → 19:00–19:30 · 충전 25분 포함" }
         ],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Furnace+Creek+CA&destination=Los+Angeles+CA&travelmode=driving&waypoints=Father+Crowley+Vista+Point%7CLone+Pine+CA%7CAlabama+Hills+CA%7CRed+Rock+Canyon+State+Park+CA",
-        facts: [["점심", "론파인"], ["LA 도착", "18:30–19:00 예상"]]
+        facts: [["점심", "론파인"], ["LA 도착", "19:00–19:30 예상"]]
       },
       {
         id: "B", label: "B안", name: "리지크레스트 경유", short: "리지크레스트", sub: "휘트니산 생략", color: "#2f6db5",
@@ -39,20 +39,21 @@ TRIP.days.d17 = {
           { t: "08:00", title: "기상·조식", desc: "체크아웃 준비" },
           { t: "09:00", place: "furnace", act: "출발", desc: "CA-190 서쪽 · 파나민트 밸리 방향" },
           { t: "오전", est: "11:05–11:25", title: "트로나 경유", desc: "온이 컨디션에 맞춰 휴식", place: "trona" },
-          { t: "점심", est: "12:00–13:00", title: "리지크레스트 점심·주유", desc: "Chen’s Sushi & Kitchen (1순위) 또는 Classic Gyros · 물과 간식 보충", place: "ridgecrest", meal: "chens" },
-          { t: "오후", est: "13:40–14:20", desc: "짧은 산책 · 당일 배지 수령 가능 여부 확인", place: "redrock", mission: "redrock" },
-          { t: "필요시", title: "모하비·앤털로프 밸리", desc: "화장실·멀미 휴식", place: "mojave" },
-          { t: "이후", est: "16:50–17:20", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
+          { t: "점심", est: "12:00–13:00", title: "리지크레스트 점심", desc: "Chen’s Sushi & Kitchen (1순위) 또는 Classic Gyros · 물과 간식 보충", place: "ridgecrest", meal: "chens" },
+          { t: "점심 뒤", est: "13:15–13:50", title: "인요컨 · 충전", desc: "리지크레스트에서 차로 약 15분" },
+          { t: "오후", est: "14:25–15:05", desc: "짧은 산책 · 당일 배지 수령 가능 여부 확인", place: "redrock", mission: "redrock" },
+          { t: "늦은 오후", est: "15:45–16:10", title: "모하비 · 충전", desc: "화장실·멀미 휴식", place: "mojave" },
+          { t: "이후", est: "18:00–18:30", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
         ],
         path: [[36.457,-116.866],[36.53,-116.95],[36.606,-117.146],[36.45,-117.24],[36.38,-117.31],[36.36,-117.40],[36.22,-117.33],[36.05,-117.24],[35.90,-117.30],[35.763,-117.372],[35.70,-117.52],[35.622,-117.671],[35.647,-117.81],[35.63,-117.88],[35.48,-117.93],[35.373,-117.993],[35.20,-118.10],[35.052,-118.174],[34.90,-118.16]],
         legs: [
           { from: "furnace", to: "trona", mode: "운전", time: "약 2시간", basis: "09:00 → 11:05" },
           { from: "trona", to: "ridgecrest", mode: "운전", time: "약 30분", basis: "11:25 → 11:55" },
-          { from: "ridgecrest", to: "redrock", mode: "운전", time: "약 40분", basis: "13:00 → 13:40" },
-          { from: "redrock", to: "la", mode: "운전", time: "약 2시간 30분–3시간", basis: "14:20 → 16:50–17:20 · 휴식 포함" }
+          { from: "ridgecrest", to: "redrock", mode: "운전", time: "약 40분", basis: "13:00 → 인요컨 충전 35분 → 14:25" },
+          { from: "redrock", to: "la", mode: "운전", time: "약 2시간 30분–3시간", basis: "15:05 → 18:00–18:30 · 충전 25분 포함" }
         ],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Furnace+Creek+CA&destination=Los+Angeles+CA&travelmode=driving&waypoints=Trona+CA%7CRidgecrest+CA%7CRed+Rock+Canyon+State+Park+CA",
-        facts: [["점심", "리지크레스트"], ["LA 도착", "16:50–17:20 예상"]]
+        facts: [["점심", "리지크레스트"], ["LA 도착", "18:00–18:30 예상"]]
       }
     ]
   },
@@ -87,7 +88,7 @@ TRIP.days.d17 = {
     ] },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
-        ["차", "퍼니스 크릭 다음은 기름값이 비싸요. 론파인이나 리지크레스트에서 채워요."],
+        ["차", "데스밸리에서 나오면 론파인이나 인요컨이 첫 슈퍼차저예요. 그 전에는 급속 충전기가 없어요."],
         ["옷", "파더 크롤리 전망대는 높고 바람이 세요. 겉옷을 손닿는 곳에 둬요."],
         ["배지", "레드록 캐니언 주니어 레인저는 7–12세라 서빈이만 해요."] ] },
       { n: "주의", items: [

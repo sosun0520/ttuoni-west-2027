@@ -5,7 +5,7 @@ TRIP.days.d25 = {
   rows: [
     { t: "06:45", title: "기상·간단한 조식", desc: "전날 챙긴 빵·과일" },
     { t: "07:15–07:30", title: "체크아웃·짐 싣기", desc: "여권 4개·기내 가방·캐리어 4개" },
-    { t: "07:30", title: "벌링게임 출발", desc: "연료 보충 조건이 있으면 가는 길에 주유" },
+    { t: "07:30", title: "벌링게임 출발", desc: "숙소에서 바로 렌터카 반납하는 곳으로 가요" },
     { t: "07:50–08:20", title: "렌터카 반납", desc: "예약서의 반납 장소·카시트·차량 속 짐 확인" },
     { t: "08:20–08:45", title: "국제선 터미널 이동", desc: "AirTrain 블루라인 → International Terminal A" },
     { t: "08:45–09:30", title: "체크인·수하물 위탁", desc: "08:45까지 체크인 구역 도착 목표 · 국제선 A 출발층 Level 3" },
@@ -22,7 +22,7 @@ TRIP.days.d25 = {
         ["기내 가방", "액체는 100ml 이하만 넣어요. 보조배터리는 꼭 기내 가방에 넣어요."],
         ["아이들", "긴 비행이라 여벌 옷, 간식, 놀거리를 챙겨요."] ] },
       { n: "주의", items: [
-        ["렌터카 반납", "반납 장소와 기름을 채워 반납해야 하는지 확인해요."] ] } ], text: [],
+        ["렌터카 반납", "반납 장소와 배터리를 몇 %까지 채워 반납해야 하는지 확인해요."] ] } ], text: [],
       links: [["SFO 대한항공 터미널 안내", "https://www.flysfo.com/ko/passengers/flight-info/airlines-sfo/korean-air-daehanhanggong"], ["SFO 렌터카 반납 안내", "https://www.flysfo.com/passengers/ground-transportation/rental-cars"]] },
     { type: "photos", label: "사진", items: [
       { src: "images/d10-rental.webp", cap: "SFO 렌터카 반납 센터", info: "https://www.flysfo.com/passengers/ground-transportation/rental-cars" },
