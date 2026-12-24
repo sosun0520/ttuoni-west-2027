@@ -602,3 +602,10 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .flinks a.ord{border-color:light-dark(#2f6db5,#8fb6ef);color:light-dark(#2f6db5,#8fb6ef)}.ordnote{font-size:12.5px;color:var(--mut);margin:6px 0 0}
 .food>div{min-width:0}.flinks a{max-width:100%}
 @media print{.ordnote{display:none}}
+
+/* 슈퍼차저 표시 */
+.evmark{display:inline-block;margin:6px 0 0!important;padding:4px 9px;border-radius:8px;background:#fff6d1;color:var(--ink)!important;font-size:13px!important;line-height:1.45}
+.evmark b{font-weight:700}
+.evkey{display:flex;align-items:center;gap:6px;margin:8px 12px 0!important;font-size:13px!important;color:var(--mut)}
+.route-map .evkey svg{width:18px!important;height:18px!important;flex:none;margin:0;display:block;border:0}
+@media print{section[data-tab="충전"]{display:none}}

@@ -48,6 +48,7 @@
 <script src="data/d24.js"></script>
 <script src="data/d25.js"></script>
 <script src="data/stays.js"></script>
+<script src="data/chargers.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator) { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } }); navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}); }</script>
 </body>

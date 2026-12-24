@@ -8,8 +8,18 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const pdfLabel = (l, u) => /\.pdf($|[?#])/i.test(u) ? (/보기$/.test(l) ? l : l + " 보기") : l;
 const STATUS = { booked: "예매 완료", onsite: "현장 구매", target: "목표 시간", pending: "확인 중", planned: "구매 예정", free: "무료·예약 없음", none: "예약 없음", unverified: "확인 필요" };
 /* 모든 날짜 공통 섹션 순서: 일정 다음 */
-const SECTION_ORDER = ["map", "guide", "prep", "parking", "meals", "cost", "photos"];
+const SECTION_ORDER = ["map", "guide", "prep", "charge", "parking", "meals", "cost", "photos"];
 const loaded = T.calendar.filter(c => T.days[c[0]]);
+/* 슈퍼차저(data/chargers.js): 날짜마다 "충전" 섹션을 만들고, at이 가리키는 일정 줄에 ⚡를 붙인다 */
+const evSpec = c => `${c.slow ? "완속 " : ""}${c.c}대 · 최대 ${c.kw}kW`;
+for (const [id, list] of Object.entries(T.chargers || {})) {
+  const day = T.days[id]; if (!day) continue;
+  day.sections.push({ type: "charge", label: "충전", lots: list.map(c => ({ k: c.rec ? "추천" : "", n: c.n, fee: evSpec(c), d: c.d, ll: c.ll, opt: c.opt })) });
+  for (const c of list.filter(c => c.at)) for (const rows of [day.rows, ...(day.choice?.options || []).filter(o => !c.opt || o.id === c.opt).map(o => o.rows)]) {
+    const r = (rows || []).find(r => r.place === c.at || (r.title || "").startsWith(c.at));
+    if (r) r.ev = c;
+  }
+}
 
 /* ---------- 작은 조각 ---------- */
 const img = (src, alt, cls = "") => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph ${cls}&quot;>사진 준비 중</div>'">`;
@@ -29,7 +39,7 @@ const badges = r => {
 };
 const titleOf = r => r.title ?? ((T.places[r.place].full || T.places[r.place].name) + (r.act ? " " + r.act : ""));
 const plansOf = day => day.choice ? day.choice.options : [{ id: "x", label: "", name: day.title, color: day.color || "#e07a3f", rows: day.rows, path: day.path, legs: day.legs || [], dir: day.dir, facts: day.facts, single: true }];
-const evBody = r => `<h4>${r.who ? `<span class="whotag">${esc(r.who)}</span>` : ""}${esc(titleOf(r))}${badges(r) ? `<span class="tags">${badges(r)}</span>` : ""}</h4>${r.desc ? `<p>${esc(r.desc)}</p>` : ""}${r.stay && window.TRIP.stayAddr?.[r.stay] ? `<p class="saddr">${esc(TRIP.stayAddr[r.stay])}</p><a class="rlink" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(TRIP.stayAddr[r.stay])}" target="_blank" rel="noopener">숙소 길찾기 ↗</a>` : ""}${r.guide ? `<p class="guide">${esc(r.guide)}</p>` : ""}${r.link ? `<a class="rlink" href="${esc(r.link[1])}" target="_blank" rel="noopener">${esc(r.link[0])} ↗</a>` : ""}`;
+const evBody = r => `<h4>${r.who ? `<span class="whotag">${esc(r.who)}</span>` : ""}${esc(titleOf(r))}${badges(r) ? `<span class="tags">${badges(r)}</span>` : ""}</h4>${r.desc ? `<p>${esc(r.desc)}</p>` : ""}${r.ev ? `<p class="evmark"><span aria-hidden="true">⚡</span><b>${r.ev.slow ? "완속 충전" : "슈퍼차저"}</b> ${esc(r.ev.mark || `${r.ev.n} · ${evSpec(r.ev)}`)}</p>` : ""}${r.stay && window.TRIP.stayAddr?.[r.stay] ? `<p class="saddr">${esc(TRIP.stayAddr[r.stay])}</p><a class="rlink" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(TRIP.stayAddr[r.stay])}" target="_blank" rel="noopener">숙소 길찾기 ↗</a>` : ""}${r.guide ? `<p class="guide">${esc(r.guide)}</p>` : ""}${r.link ? `<a class="rlink" href="${esc(r.link[1])}" target="_blank" rel="noopener">${esc(r.link[0])} ↗</a>` : ""}`;
 const row = (day, opt, r, i) => r.split
   ? `<li id="${day.id}-${opt ? opt.id : "x"}-r${i}" class="split">${timeCell(r)}<div class="ev">${r.title ? `<h4>${esc(r.title)}</h4>` : ""}<div class="who-grid">${r.split.map(x => `<div class="who">${x.t ? `<span class="wt">${esc(x.t)}</span>` : ""}${evBody(x)}</div>`).join("")}</div></div></li>`
   : `<li id="${day.id}-${opt ? opt.id : "x"}-r${i}">${timeCell(r)}<div class="ev">${evBody(r)}</div></li>`;
@@ -72,8 +82,16 @@ function routeMap(day, active) {
   s += `<polyline points="${pl}" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="${pl}" fill="none" stroke="${act.color}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   for (const [x, y, a] of arrowsAlong(ap, 90)) s += `<path d="M-5,-4 L3,0 L-5,4" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(0)})" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (m.offmap) { const last = ap[ap.length - 1]; s += `<text class="svg-lab" x="${last[0] + 8}" y="${pr.H - 8}">↓ ${esc(m.offmap.text)}</text>`; }
-  const seq = stopsOf(act, day).filter(id => id !== m.offmap?.to), groups = [];
+  const evs = [], seq = stopsOf(act, day).filter(id => id !== m.offmap?.to), groups = [];
   seq.forEach((id, i) => { const xy = P(T.places[id].ll), g = groups.find(g => Math.hypot(g.xy[0] - xy[0], g.xy[1] - xy[1]) < 22); if (g) { if (!g.ids.includes(id)) g.ids.push(id); g.n.push(i + 1); } else groups.push({ xy, n: [i + 1], ids: [id] }); });
+  for (const c of (T.chargers?.[day.id] || []).filter(c => !c.opt || c.opt === act.id)) {
+    let [x, y] = P(c.ll); if (x < 10 || x > pr.W - 10 || y < 10 || y > pr.H - 34) continue;
+    const g = groups.find(g => Math.hypot(g.xy[0] - x, g.xy[1] - y) < 19);
+    if (g) { const sd = (m.side && m.side[g.ids[0]]) || T.places[g.ids[0]].side || "e"; [x, y] = sd === "n" ? [g.xy[0], g.xy[1] + 19] : [g.xy[0], g.xy[1] - 19]; }
+    if (evs.some(q => Math.hypot(q[0] - x, q[1] - y) < 15)) continue;
+    evs.push([x, y]);
+    s += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="8" fill="#ffd43b" stroke="#fff" stroke-width="1.8"/><path d="M1.2,-5.4 L-3.6,1 L-0.4,1 L-1.2,5.4 L3.6,-1.2 L0.4,-1.2Z" fill="#1b2a33"/></g>`;
+  }
   for (const g of groups) {
     const ox = g.xy[0], oy = g.xy[1], X0 = 16, X1 = pr.W - 16, Y0 = 16, Y1 = pr.H - 30, off = ox < X0 || ox > X1 || oy < Y0 || oy > Y1;
     let cx = Math.min(Math.max(ox, X0), X1), cy = Math.min(Math.max(oy, Y0), Y1);
@@ -125,7 +143,7 @@ function mapSec(day, s, active) {
   const figs = list => list.map(f => `<figure class="mapimg"${f.opt ? ` data-opt="${f.opt}" ${f.opt === active ? "" : "hidden"}` : ""}>${f.title ? `<h3>${esc(f.title)}</h3>` : ""}${img(f.src, f.alt)}${f.legend ? `<ul class="olegend">${f.legend.map(([n, c]) => `<li><i style="background:${esc(c)}"></i>${esc(n)}</li>`).join("")}</ul>` : ""}${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ""}${f.link ? `<a class="maplink" href="${esc(f.link[1])}" target="_blank" rel="noopener">${esc(f.link[0])} ↗</a>` : ""}</figure>`).join("");
   return `<section class="sec" id="${day.id}-map" data-tab="지도" style="--c:${o.color}"><h2>지도</h2>
     ${multi && day.map ? `<div class="mapswitch" role="group" aria-label="지도 경로">${opts.map(x => `<button data-pick="${x.id}" style="--c:${x.color}" aria-pressed="${x.id === active}">${esc(x.label)}${x.short ? " " + esc(x.short) : ""}</button>`).join("")}</div>` : ""}
-    ${day.map ? opts.map(x => `<div class="mapcard route-map"${multi ? ` data-opt="${x.id}" ${x.id === active ? "" : "hidden"}` : ""} style="--c:${x.color}">${multi ? `<h3>${esc(x.label)} · ${esc(x.name)}</h3>` : ""}${routeMap(day, x.id)}${legsOf(x)}</div>`).join("") : ""}
+    ${day.map ? opts.map(x => `<div class="mapcard route-map"${multi ? ` data-opt="${x.id}" ${x.id === active ? "" : "hidden"}` : ""} style="--c:${x.color}">${multi ? `<h3>${esc(x.label)} · ${esc(x.name)}</h3>` : ""}${routeMap(day, x.id)}${T.chargers?.[day.id] ? `<p class="evkey"><svg viewBox="-9 -9 18 18" width="18" height="18" aria-hidden="true"><circle r="8.5" fill="#ffd43b"/><path d="M1.2,-5.4 L-3.6,1 L-0.4,1 L-1.2,5.4 L3.6,-1.2 L0.4,-1.2Z" fill="#1b2a33"/></svg>전기차 충전소</p>` : ""}${legsOf(x)}</div>`).join("") : ""}
     ${s.images ? figs(s.images) : ""}
     ${s.text ? s.text.map(t => `<p class="maptxt">${esc(t)}</p>`).join("") : ""}
     ${s.links ? `<div class="links">${s.links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>` : ""}
@@ -134,7 +152,7 @@ function mapSec(day, s, active) {
 const food = f => `<article class="food${f.photo ? "" : " nophoto"}">${f.photo ? img(f.photo, f.alt) : ""}<div><h4>${esc(f.name)}</h4>${f.how || f.pre ? `<p class="ftags">${f.how ? `<span class="ftag">${esc(f.how)}</span>` : ""}${f.pre ? `<span class="ftag pre">사전 주문 추천</span>` : ""}</p>` : ""}${f.rating ? `<p class="rate"><span class="st">★</span> ${esc(f.rating)}<span class="src">${esc(f.ratingSrc)}</span></p>` : ""}${f.meta ? `<p class="meta">${esc(f.meta)}</p>` : ""}${f.desc ? `<p class="d">${f.desc.map(esc).join("<br>")}</p>` : ""}${f.rec ? `<p class="d rec"><b>대표 메뉴</b> ${esc(f.rec)}</p>` : ""}${f.kidsMenu ? `<p class="d rec kidsm"><b>키즈 메뉴</b> ${esc(f.kidsMenu)}</p>` : ""}${f.kidsRec ? `<p class="d rec"><b>아이들 먹기 좋은</b> ${esc(f.kidsRec)}</p>` : ""}<div class="flinks">${f.kids ? `<a href="${esc(f.kids)}" target="_blank" rel="noopener">키즈 메뉴 ↗</a>` : ""}${f.menu ? `<a href="${esc(f.menu)}" target="_blank" rel="noopener">${esc(f.menuLabel || "메뉴판")} ↗</a>` : ""}${f.map ? `<a href="${esc(f.map)}" target="_blank" rel="noopener">길찾기 ↗</a>` : ""}${f.order ? `<a class="ord" href="${esc(f.order)}" target="_blank" rel="noopener">온라인 주문 ↗</a>` : ""}</div>${f.order ? `<p class="ordnote">주문할 때 배달(Delivery) 말고 픽업(Pickup)을 골라요${f.pre ? " · 받는 시간을 미리 정할 수 있는지는 당일 확인해요" : ""}</p>` : ""}</div></article>`;
 const MEAL_ORDER = ["아침", "점심", "저녁"];
 /* A3 한 장에 맞추기 위한 날짜별 인쇄 배율 */
-const PZ = { d11: 0.88, d12: 0.40, d13: 0.70, d14: 0.74, d15: 0.84, d16: 0.83, d17: 0.40, d18: 0.46, d19: 0.88, d20: 0.72, d21: 0.66, d22: 0.78, d23: 0.62, d24: 0.74 };
+const PZ = { d11: 0.88, d12: 0.40, d13: 0.70, d14: 0.74, d15: 0.76, d16: 0.83, d17: 0.40, d18: 0.46, d19: 0.80, d20: 0.72, d21: 0.66, d22: 0.78, d23: 0.62, d24: 0.74 };
 const roadsOf = d => d?.sections.find(x => x.roads)?.roads;
 function nextRoads(day, active) {
   if (!roadsOf(day) && !day.sections.some(x => x.type === "prep")) return "";
@@ -348,7 +366,7 @@ function sheetHTML() {
 const root = document.getElementById("app");
 root.innerHTML = (T.overview ? overviewHTML() : "") + loaded.map(c => dayHTML(T.days[c[0]])).join("") + `<div class="endpad"></div>` + loaded.map(c => ticketHTML(T.days[c[0]])).join("") + `<section class="ticket" id="tickets" aria-label="전체 티켓"></section><section class="ticket" id="badges" aria-label="배지 도감"></section>` + sheetHTML();
 /* 섹션 제목 앞 이모지(탭 이름에는 넣지 않음) */
-const SEC_EMOJI = { 도로: "🚗", 일정: "🗓️", 지도: "🗺️", "준비·주의": "🎒", 주차: "🅿️", 식사: "🍽️", 사진: "📷", "예상 비용": "💵", "관람 안내": "🧭", "층별 동선": "🏛️", "출국 안내": "✈️" };
+const SEC_EMOJI = { 도로: "🚗", 일정: "🗓️", 지도: "🗺️", "준비·주의": "🎒", 충전: "⚡", 주차: "🅿️", 식사: "🍽️", 사진: "📷", "예상 비용": "💵", "관람 안내": "🧭", "층별 동선": "🏛️", "출국 안내": "✈️" };
 for (const sec of root.querySelectorAll(".day section[data-tab]")) { const h = sec.querySelector(":scope>h2"), e = SEC_EMOJI[sec.dataset.tab]; if (h && e) h.insertAdjacentHTML("afterbegin", `<span class="sec-em" aria-hidden="true">${e}</span>`); }
 const board = document.getElementById("badges");
 const tkAll = document.getElementById("tickets");
