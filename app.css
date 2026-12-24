@@ -596,3 +596,4 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 .day.ov.cur ~ .endpad { display: none; }
 
 .saddr{font-size:13px;color:var(--mut);margin-top:2px}
+.food .rec b{font-weight:700;margin-right:4px}.altlabel.fixed{color:var(--green)}

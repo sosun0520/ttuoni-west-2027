@@ -5,6 +5,8 @@ TRIP.places = {
   // 베이 지역
   sfo:        { name: "SFO 공항", en: "SFO", ll: [37.6152, -122.3900] },
   mtnview: { name: "마운틴뷰", en: "Mountain View", ll: [37.3755, -122.0790], side: "e" },
+  moobongri: { name: "무봉리 순댓국", en: "Moobongri Soondae", ll: [36.1310, -115.2085], side: "w" },
+  phobeyond: { name: "Pho & Beyond", en: "Pho & Beyond", ll: [36.1255, -115.2085], side: "w" },
   burlingame: { name: "벌링게임", en: "Burlingame", ll: [37.5779, -122.3481], side: "e" },
   henrycowell:{ name: "헨리 코웰", full: "헨리 코웰 레드우드 주립공원", en: "Henry Cowell Redwoods SP", ll: [37.0400, -122.0631], side: "w" },
   roaringcamp:{ name: "로어링 캠프", en: "Roaring Camp Railroads", ll: [37.0410, -122.0560], side: "e" },

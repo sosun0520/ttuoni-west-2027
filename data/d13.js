@@ -11,29 +11,37 @@ TRIP.days.d13 = {
     { t: "16:25–16:35", place: "sevenmagic", desc: "10분 사진 정차 · 해 지기 직전이라 빛이 따뜻해요 · 네바다 미술관 답장(12/11): 1/13까지 지금 자리에 그대로 있어요", fixed: true },
     { t: "17:10–17:35", place: "fashionshow", title: "패션쇼 몰 주차·촬영 지점으로 걷기", desc: "라스베이거스 도착 목표. 북쪽·남쪽 주차 건물에 무료로 세우고 Spring Mountain Rd에서 Sands Ave로 이어서 걸어요 · 약 1.5km, 20–25분" },
     { t: "17:35–18:10", title: "스피어 외관 야경·가족사진", desc: "해가 16:47에 져서 17:30이면 완전히 어두워 외벽 영상이 가장 선명해요. · Sands Ave × Koval Ln 인근의 열린 보도에서 외벽 LED를 보고 가족사진 촬영. 도착이 늦거나 아이들이 피곤하면 관람 시간을 줄여요. · 외벽 영상은 고정 시간표가 없어 당일 영상·보행로 통제 확인 · 예약 없이 관람" },
-    { t: "18:10–18:35", title: "패션쇼 몰 쪽으로 걷기", desc: "Sands Ave를 따라 식사 장소로 이동 · 약 20–25분" },
-    { t: "18:35–19:30", title: "저녁 식사", desc: "패션쇼 몰 안이나 근처에서 식사" },
-    { t: "19:30 이후", title: "숙소 이동·체크인", desc: "패션쇼 몰 주차장에서 차를 찾아 벨라지오로 이동 · 무료 주차는 21:00까지라 그 전에 나가요 · 숙소 주차장에 주차", stay: "bel" }
+    { t: "18:10–18:35", title: "패션쇼 몰 주차장으로 돌아가기", desc: "Sands Ave를 따라 걸어서 돌아가요 · 약 20–25분" },
+    { t: "18:35–18:50", place: "fashionshow", act: "출발", desc: "차로 무봉리 순댓국까지 약 15분 · 무료 주차 시간(21:00) 전에 나가요" },
+    { t: "18:50–19:35", place: "moobongri", title: "저녁 · 무봉리 순댓국", desc: "순댓국, 갈비탕 · 아이들은 갈비탕" },
+    { t: "19:35 이후", place: "bellagio", title: "숙소 이동·체크인", desc: "차로 벨라지오까지 약 15분 · 숙소 주차장에 주차", stay: "bel" }
   ],
   legs: [
     { from: "bakersfield", to: "tehachapi", mode: "운전", time: "약 44분" },
     { from: "tehachapi", to: "calico", mode: "운전", time: "약 2시간 20분", basis: "09:50 출발 → 12:10" },
     { from: "calico", to: "baker", mode: "운전", time: "약 1시간 10분", basis: "13:20 → 14:30" },
     { from: "baker", to: "sevenmagic", mode: "운전", time: "약 1시간 30분" },
-    { from: "sevenmagic", to: "fashionshow", mode: "운전", time: "약 35분" }
+    { from: "sevenmagic", to: "fashionshow", mode: "운전", time: "약 35분" },
+    { from: "fashionshow", to: "moobongri", mode: "운전", time: "약 15분", basis: "18:35 → 18:50" },
+    { from: "moobongri", to: "bellagio", mode: "운전", time: "약 15분", basis: "19:35 →" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=Fashion+Show+Las+Vegas+North+Parking+Garage&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains",
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Bakersfield+CA&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Tehachapi+Loop%7CCalico+Ghost+Town%7CAlien+Fresh+Jerky+Baker%7CSeven+Magic+Mountains%7CFashion+Show+Las+Vegas+North+Parking+Garage%7CMoobongri+Soondae+3385+S+Decatur+Blvd+Las+Vegas",
   facts: [["라스베이거스 도착", "17:10 목표"]],
-  path: [[35.3733,-119.0187],[35.30,-118.85],[35.22,-118.65],[35.2009,-118.5380],[35.13,-118.45],[35.05,-118.17],[34.98,-117.80],[34.90,-117.40],[34.90,-117.02],[34.9486,-116.8647],[34.90,-116.80],[35.03,-116.55],[35.2656,-116.0744],[35.42,-115.75],[35.61,-115.39],[35.78,-115.32],[35.8385,-115.2715],[35.98,-115.19],[36.124,-115.168]],
+  path: [[35.3733,-119.0187],[35.30,-118.85],[35.22,-118.65],[35.2009,-118.5380],[35.13,-118.45],[35.05,-118.17],[34.98,-117.80],[34.90,-117.40],[34.90,-117.02],[34.9486,-116.8647],[34.90,-116.80],[35.03,-116.55],[35.2656,-116.0744],[35.42,-115.75],[35.61,-115.39],[35.78,-115.32],[35.8385,-115.2715],[35.98,-115.19],[36.124,-115.168],[36.128,-115.19],[36.1310,-115.2085],[36.12,-115.19],[36.1126,-115.1767]],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "캘리코", k: "가까운 곳 · 무료", n: "캘리코 입구 주차장", fee: "주차비 없음 · 입장료 어른 $8, 서빈 $5, 온이 무료", q: "Calico Ghost Town, 36600 Ghost Town Rd, Yermo, CA" }, { g: "스피어 야경 · 저녁", k: "가까운 곳 · 무료", n: "패션쇼 몰 북쪽·남쪽 주차 건물", fee: "무료 · 21:00 이후와 행사가 있는 날은 유료", d: "Mel Torme Way나 Sammy Davis Jr Dr 쪽 입구로 들어가요", q: "Fashion Show Las Vegas North Parking Garage, Las Vegas, NV" }, { g: "숙소", k: "가까운 곳", n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "체크인하고 세워요", q: "Bellagio Self Parking, Las Vegas, NV" }], text: ["주차 후 Las Vegas Blvd 쪽으로 나와 Spring Mountain Rd 보도를 따라 동쪽으로 걸으면 Sands Ave로 이어지고, Koval Ln 교차로까지 가요. 공사나 통제가 있으면 열린 보도로 돌아가요."] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", detail: "12:00 전후 · 캘리코", items: [
+      { tag: "점심", detail: "12:10–13:20 · 캘리코", label: "확정", items: [
         { name: "Calico House Restaurant", photo: "images/food-calicohouse.webp", alt: "Calico House Restaurant 외관", rating: "3.8", ratingSrc: "트립어드바이저",
           meta: "캘리코 유령마을 내부 · 미국식 가정식", desc: ["은광을 본 뒤 차를 다시 타지 않고 마을 안에서 식사하기 좋아요.", "아이와 함께 앉을 자리가 필요하면 입장할 때 하이체어가 있는지 물어보세요."],
           menu: "https://calicohouserestaurant.com/menu-2", map: "https://www.google.com/maps/dir/?api=1&destination=Calico+House+Restaurant" }
       ] },
-      { tag: "저녁", detail: "18:35 · 패션쇼 몰 인근", note: "패션쇼 몰 안이나 근처에서 식사해요." }
+      { tag: "저녁", detail: "18:50–19:35 · 차이나타운", label: "확정", items: [
+        { name: "무봉리 순댓국 (Moobongri Soondae)", rating: "4.5", ratingSrc: "옐프",
+          meta: "라스베이거스 차이나타운 · 3385 S Decatur Blvd · 한식 순댓국 · 매일 10:00–22:40", desc: ["순댓국과 갈비탕 같은 뜨끈한 국밥집이에요. 갈비탕 $24.99"],
+          rec: "순댓국, 갈비탕", kidsRec: "갈비탕",
+          menu: "https://www.yelp.com/menu/moobongri-soondae-las-vegas", map: "https://www.google.com/maps/dir/?api=1&destination=Moobongri+Soondae+3385+S+Decatur+Blvd+Las+Vegas+NV" }
+      ] }
     ] },
     { type: "map", label: "지도",
       links: [["주차장 → 촬영 지점 도보", "https://www.google.com/maps/dir/?api=1&origin=Fashion+Show+Las+Vegas%2C+NV&destination=Sands+Ave+%26+Koval+Ln%2C+Las+Vegas%2C+NV&travelmode=walking"], ["스피어 외벽 실시간 영상", "https://www.thesphere.com/xo-stream"]],
@@ -82,6 +90,6 @@ TRIP.days.d13 = {
     ],
     labels: [["모하비 사막", 35.35, -117.30]],
     north: "bl",
-    side: { bakersfield: "n", tehachapi: "s", calico: "s", baker: "w", sevenmagic: "w", fashionshow: "w" }
+    side: { bakersfield: "n", tehachapi: "s", calico: "s", baker: "w", sevenmagic: "w", fashionshow: "w", moobongri: "w" }
   }
 };

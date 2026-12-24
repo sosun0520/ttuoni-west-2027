@@ -10,10 +10,10 @@ TRIP.days.d14 = {
     { t: "11:00–11:40", title: "방문자센터 체험 전시", desc: "가족 티켓에 포함" },
     { t: "11:40–12:10", title: "전망대·댐 외부 관람", desc: "전망대 포함 · 다음 구간 주차장 복귀 시간 고려" },
     { t: "12:25–13:05", place: "lakemeadvc", desc: "미드호 레인저가 메일로 보내 준 책자를 집에서 미리 풀어 와서 보여 주고 선서 · 배지 받기 · 온이는 색칠·그리기 쪽만 해도 된다고 했어요", mission: "lakemead" },
-    { t: "13:50", place: "bellagio", title: "벨라지오 주차", desc: "숙소 주차장에 차를 두고 이날은 끝까지 걸어서 다녀요 · 베네시안까지 약 1.5km, 20–25분" },
-    { t: "14:15–15:00", place: "venetian", title: "라스베이거스 점심", desc: "BRERA Osteria" },
-    { t: "15:00–17:15", title: "스트립 호텔 도보 투어", desc: "윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
-    { t: "17:15–18:00", title: "저녁", desc: "Noodles Bellagio · 대기 시 호텔 안에서 간단히 식사" },
+    { t: "13:50–14:35", place: "phobeyond", title: "점심 · Pho & Beyond", desc: "미드호에서 차로 약 45분 · 베트남 쌀국수" },
+    { t: "14:50", place: "bellagio", title: "벨라지오 주차", desc: "식당에서 차로 약 15분 · 숙소 주차장에 차를 두고 이날은 끝까지 걸어서 다녀요 · 베네시안까지 약 1.5km, 20–25분" },
+    { t: "15:15–17:15", title: "스트립 호텔 도보 투어", desc: "베네시안 앞에서 시작 · 윈(15–25분) → 팔라조(15–20분) → 베네시안 운하·광장(5–15분) → 시저스 팰리스(15–25분) → 벨라지오(10–20분) · 16:45까지 베네시안을 나오지 못하면 시저스는 생략하고 벨라지오로" },
+    { t: "17:15–18:00", title: "저녁 · 벨라지오 안", desc: "Noodles Bellagio 또는 Snacks 중 당일 선택 · 아이들 컨디션과 대기 시간을 보고 골라요" },
     { t: "18:00", title: "O쇼 입장 준비", desc: "벨라지오 O Theatre" },
     { t: "18:30–20:00", title: "O쇼 〈O〉", desc: "Vegas.com · Category B · Section 102 / Row G / Seats 15–18 · 벨라지오 컨시어지 회신(12/1): 만 3세부터 입장, 모두 표 필요 · 입구에서 나이를 물으면 회신 메일을 보여 줘요", fixed: true, booking: "oshow" },
     { t: "공연 후", title: "벨라지오 분수쇼·야경", desc: "날씨·분수 운영 확인 · 끝나면 바로 숙소로" }
@@ -21,24 +21,29 @@ TRIP.days.d14 = {
   legs: [
     { from: "bellagio", to: "hoover", mode: "운전", time: "약 53분" },
     { from: "hoover", to: "lakemeadvc", mode: "운전", time: "약 15분" },
-    { from: "lakemeadvc", to: "bellagio", mode: "운전", time: "약 45분", basis: "13:05 → 13:50 · 숙소 주차" },
-    { from: "bellagio", to: "venetian", mode: "도보", time: "약 20–25분", basis: "→ 14:15 점심" }
+    { from: "lakemeadvc", to: "phobeyond", mode: "운전", time: "약 45분", basis: "13:05 → 13:50 · 점심" },
+    { from: "phobeyond", to: "bellagio", mode: "운전", time: "약 15분", basis: "14:35 → 14:50 · 숙소 주차" },
+    { from: "bellagio", to: "venetian", mode: "도보", time: "약 20–25분", basis: "14:50 → 15:15 도보 투어 시작" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Hoover+Dam+Parking+Garage%7CLake+Mead+Visitor+Center",
-  path: [[36.1126,-115.1767],[36.08,-115.12],[36.04,-115.03],[35.99,-114.93],[35.975,-114.85],[36.0130,-114.7990],[36.005,-114.76],[36.0160,-114.7377],[36.005,-114.76],[36.0130,-114.7990],[35.975,-114.85],[35.99,-114.93],[36.04,-115.03],[36.08,-115.12],[36.1212,-115.1697]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Bellagio+Las+Vegas&travelmode=driving&waypoints=Hoover+Dam+Parking+Garage%7CLake+Mead+Visitor+Center%7CPho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas",
+  path: [[36.1126,-115.1767],[36.08,-115.12],[36.04,-115.03],[35.99,-114.93],[35.975,-114.85],[36.0130,-114.7990],[36.005,-114.76],[36.0160,-114.7377],[36.005,-114.76],[36.0130,-114.7990],[35.975,-114.85],[35.99,-114.93],[36.04,-115.03],[36.08,-115.12],[36.10,-115.19],[36.1255,-115.2085],[36.12,-115.19],[36.1126,-115.1767]],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "후버댐", k: "가까운 곳", n: "후버댐 주차장", fee: "$10", d: "네바다 쪽 방문자센터 바로 옆 주차 건물", q: "Hoover Dam Parking Garage, Boulder City, NV" }, { g: "후버댐", k: "무료", n: "애리조나 쪽 13번·14번 주차장", fee: "무료", d: "댐 건너 애리조나 쪽 언덕 위라 댐을 걸어서 건너와요", q: "Hoover Dam Arizona Parking Lot 13", ll: [36.0151, -114.7337] }, { g: "미드호 방문자센터", k: "가까운 곳 · 무료", n: "미드호 방문자센터 주차장", fee: "무료", q: "Lake Mead Visitor Center, 601 Lakeshore Rd, Boulder City, NV" }, { g: "숙소 · 스트립", k: "가까운 곳", n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "미드호에서 돌아와 세워 두고, 저녁·O쇼까지 걸어서 다녀요", q: "Bellagio Self Parking, Las Vegas, NV" }] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", detail: "14:00–14:45 · 베네시안", items: [
-        { name: "BRERA Osteria Las Vegas", photo: "images/food-brera.webp", alt: "BRERA Osteria 라스베이거스 매장", rating: "4.5", ratingSrc: "오픈테이블",
-          meta: "베네시안 · 세인트마크 광장 · 화덕 피자·파스타", desc: ["광장 안에서 마르게리타 피자와 카초 에 페페를 함께 먹기 좋아요.", "어린이 메뉴에는 피자와 파스타, 치킨 핑거가 있어요."],
-          kids: "https://breraosteria.com/menu/kids", menu: "https://www.venetianlasvegas.com/dining/restaurants/brera-osteria.html", map: "https://www.google.com/maps/dir/?api=1&destination=BRERA+Osteria+Las+Vegas" }
+      { tag: "점심", detail: "13:50–14:35 · 차이나타운", label: "확정", items: [
+        { name: "Pho & Beyond", rating: "4.5", ratingSrc: "옐프",
+          meta: "라스베이거스 차이나타운 · 3650 S Decatur Blvd · 베트남 쌀국수 · 매일 10:00–22:00", desc: ["양지 쌀국수 $15, 닭가슴살 쌀국수 $15, 콤비네이션 쌀국수 $18, 에그롤·스프링롤"],
+          rec: "콤비네이션 쌀국수", kidsRec: "닭가슴살 쌀국수 또는 양지 쌀국수",
+          menu: "https://pho-beyond.com/decatur", map: "https://www.google.com/maps/dir/?api=1&destination=Pho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas+NV" }
       ] },
-      { tag: "저녁", detail: "17:15 · 벨라지오", items: [
+      { tag: "저녁", detail: "17:15–18:00 · 벨라지오", alt: [
         { name: "Noodles Bellagio", photo: "images/food-noodles.webp", alt: "벨라지오 Noodles 매장 입구", rating: "3.6", ratingSrc: "구글",
-          meta: "벨라지오 내부 · 아시아식 면·밥 요리", desc: ["완탕면과 밥 요리를 골라 가족끼리 나눠 먹기 좋아요.", "식사 후 같은 호텔 안에서 오쇼 극장으로 걸어갈 수 있어요."],
-          menu: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html", map: "https://www.google.com/maps/dir/?api=1&destination=Noodles+Bellagio" }
-      ] }
+          meta: "벨라지오 카지노 · 바카라 바 근처 · 아시아 면·밥 요리 · 목요일 11:00–23:00", desc: ["쌀국수 말고도 볶음밥, 하이난식 치킨라이스, 오리구이, 차슈 같은 밥·고기 메뉴가 있어요.", "식사 후 같은 호텔 안에서 O쇼 극장으로 걸어가요."],
+          menu: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html", map: "https://www.google.com/maps/dir/?api=1&destination=Noodles+Bellagio" },
+        { name: "Snacks at Bellagio",
+          meta: "벨라지오 카지노 · 경마·스포츠북 옆 · 간편식 · 예약 없음", desc: ["햄버거, 피자, 치킨텐더, 핫도그, 감자튀김"],
+          map: "https://www.google.com/maps/dir/?api=1&destination=Snacks+Bellagio+Las+Vegas" }
+      ], altLabel: "당일 선택 후보 · 둘 중 하나" }
     ] },
     { type: "guide", label: "관람 안내", cards: [
       { n: "미드호", ko: ["미드호", "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%93%9C%ED%98%B8"], items: [
@@ -78,11 +83,11 @@ TRIP.days.d14 = {
     ] }
   ],
   map: {
-    bounds: { n: 36.18, s: 35.93, w: -115.30, e: -114.68 },
+    bounds: { n: 36.18, s: 35.93, w: -115.37, e: -114.68 },
     terrain: [
       { name: "미드호", poly: [[36.17,-114.86],[36.12,-114.80],[36.07,-114.78],[36.03,-114.74],[36.02,-114.77],[36.05,-114.82],[36.09,-114.86],[36.13,-114.90],[36.17,-114.92]], tone: "sea" }
     ],
     labels: [["라스베이거스 스트립", 36.145, -115.12], ["볼더시티", 35.955, -114.86]],
-    side: { venetian: "n", bellagio: "s" }
+    side: { venetian: "n", bellagio: "s", phobeyond: "w" }
   }
 };
