@@ -3,7 +3,7 @@ TRIP.days.d16 = {
   id: "d16", no: 7, date: "2027-01-16", dow: "토요일", city: "데스밸리", title: "배드워터 → 아티스트 팔레트 → 메스키트 모래언덕",
   cover: { src: "images/v-dunes.webp", alt: "메스키트 모래언덕의 아침", url: "https://drupal-prod.visitcalifornia.com/sites/default/files/discoveringdeathvalley_hero_bookazine_cttc151005115043_019.jpg", info: "https://en.wikipedia.org/wiki/Mesquite_Flat_Sand_Dunes" },
   rows: [
-    { t: "08:30–09:30", place: "furnace", title: "기상·조식", desc: "물과 활동지 준비" },
+    { t: "08:00–09:00", place: "stovepipe", title: "기상·조식·체크아웃", desc: "물과 활동지 준비 · 스토브파이프 웰스 체크아웃 · 호텔 조식 뷔페 07:00–10:00(유료)" },
     { t: "10:00–11:00", place: "badwater", desc: "가족 산책 · 지금 소금 평원에 얕은 호수가 생겨 있어서, 육각형 소금 무늬는 못 볼 수도 있어요. 대신 물에 비친 산을 봐요" },
     { t: "11:20–12:20", place: "natbridge", desc: "비포장 진입로 개방 확인 · 배드워터에서 약 36분 · 늦어지면 산책 단축" },
     { t: "12:20–13:10", place: "palette", desc: "이동 포함 · 일방통행 도로 · 아티스트 드라이브가 지금(12월) 닫혀 있어요. 그날 열렸을 때만 가고, 닫혀 있으면 퍼니스 크릭으로 바로 가서 점심을 당겨요" },
@@ -15,18 +15,18 @@ TRIP.days.d16 = {
     { t: "18:30 이후", title: "숙소 복귀·숙소에서 저녁", desc: "퍼니스 크릭까지 운전 약 35분 예상. 수영장은 운영시간과 아이들 컨디션에 따라 선택." }
   ],
   legs: [
-    { from: "furnace", to: "badwater", mode: "운전", time: "약 30분", basis: "09:30 → 10:00" },
+    { from: "stovepipe", to: "badwater", mode: "운전", time: "약 1시간", basis: "09:00 → 10:00 · 퍼니스 크릭 경유" },
     { from: "badwater", to: "natbridge", mode: "운전", time: "약 36분" },
     { from: "natbridge", to: "palette", mode: "운전", time: "이동 포함", basis: "일방통행 Artists Drive" },
     { from: "palette", to: "furnace", mode: "운전", time: "약 20분", basis: "13:10 → 13:30" },
     { from: "furnace", to: "mesquite", mode: "운전", time: "약 35분", basis: "15:00 → 15:40" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Furnace+Creek+CA&destination=Furnace+Creek+CA&waypoints=Badwater+Basin%7CNatural+Bridge+Trailhead+Death+Valley%7CArtists+Palette+Death+Valley%7CFurnace+Creek+Visitor+Center%7CMesquite+Flat+Sand+Dunes&travelmode=driving",
-  path: [[36.457,-116.866],[36.40,-116.84],[36.33,-116.83],[36.28,-116.80],[36.2297,-116.7672],[36.27,-116.79],[36.2822,-116.7713],[36.28,-116.79],[36.31,-116.82],[36.34,-116.81],[36.3646,-116.8077],[36.39,-116.83],[36.42,-116.85],[36.457,-116.866],[36.50,-116.92],[36.55,-116.98],[36.60,-117.08],[36.6066,-117.1162]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Stovepipe+Wells+Village+Hotel&destination=Furnace+Creek+CA&waypoints=Badwater+Basin%7CNatural+Bridge+Trailhead+Death+Valley%7CArtists+Palette+Death+Valley%7CFurnace+Creek+Visitor+Center%7CMesquite+Flat+Sand+Dunes&travelmode=driving",
+  path: [[36.6064,-117.1456],[36.58,-117.02],[36.53,-116.95],[36.457,-116.866],[36.40,-116.84],[36.33,-116.83],[36.28,-116.80],[36.2297,-116.7672],[36.27,-116.79],[36.2822,-116.7713],[36.28,-116.79],[36.31,-116.82],[36.34,-116.81],[36.3646,-116.8077],[36.39,-116.83],[36.42,-116.85],[36.457,-116.866],[36.50,-116.92],[36.55,-116.98],[36.60,-117.08],[36.6066,-117.1162]],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "데스밸리", k: "가까운 곳", n: "배드워터 주차장", fee: "입장료에 포함", d: "1/15에 낸 입장료($30, 7일)로 그대로 이용해요", q: "Badwater Basin Parking, Death Valley, CA" }, { g: "데스밸리", k: "가까운 곳", n: "내추럴 브리지 주차장", fee: "입장료에 포함", d: "들어가는 길이 비포장이에요", q: "Natural Bridge Trailhead, Death Valley, CA" }, { g: "데스밸리", k: "가까운 곳", n: "아티스트 팔레트 주차장", fee: "입장료에 포함", q: "Artists Palette, Death Valley, CA" }, { g: "데스밸리", k: "가까운 곳", n: "메스키트 모래언덕 주차장", fee: "입장료에 포함", q: "Mesquite Flat Sand Dunes Parking, Death Valley, CA" }] },
     { type: "map", label: "지도",
-      original: { src: "images/d16-map-original.webp", alt: "퍼니스 크릭 → 배드워터 → 내추럴 브리지 → 아티스트 팔레트 → 퍼니스 크릭 → 메스키트 모래언덕" } },
+      original: { src: "images/d16-map-original.webp", alt: "스토브파이프 웰스 → 퍼니스 크릭 → 배드워터 → 내추럴 브리지 → 아티스트 팔레트 → 퍼니스 크릭 → 메스키트 모래언덕" } },
     { type: "guide", label: "관람 안내", cards: [
       { n: "배드워터", ko: ["데스밸리 국립공원", "https://ko.wikipedia.org/wiki/%EB%8D%B0%EC%8A%A4_%EB%B0%B8%EB%A6%AC_%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90"], items: [
         ["볼거리", "북아메리카에서 가장 낮은 땅이에요. 바다보다 86m 낮아요."],
@@ -69,13 +69,13 @@ TRIP.days.d16 = {
     ] }
   ],
   map: {
-    bounds: { n: 36.66, s: 36.18, w: -117.22, e: -116.58 },
+    bounds: { n: 36.68, s: 36.14, w: -117.34, e: -116.58 },
     terrain: [
       { name: "", poly: [[36.66,-116.98],[36.50,-116.90],[36.35,-116.84],[36.22,-116.79],[36.20,-116.83],[36.35,-116.88],[36.50,-116.96],[36.64,-117.05]], tone: "salt" },
       { name: "", poly: [[36.60,-117.14],[36.62,-117.09],[36.60,-117.07],[36.58,-117.11]], tone: "mtn" },
       { name: "", poly: [[36.45,-116.80],[36.30,-116.77],[36.20,-116.72],[36.20,-116.69],[36.32,-116.72],[36.46,-116.76]], tone: "mtn" }
     ],
     labels: [["데스밸리", 36.32, -116.95]],
-    side: { furnace: "w", palette: "w", natbridge: "e", badwater: "w" }
+    side: { furnace: "w", palette: "w", natbridge: "e", badwater: "w", stovepipe: "s", mesquite: "s" }
   }
 };

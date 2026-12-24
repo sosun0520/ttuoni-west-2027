@@ -31,6 +31,7 @@ TRIP.places = {
   ashmeadows: { name: "애시 메도스", full: "애시 메도스 오아시스", en: "Ash Meadows NWR", ll: [36.4240, -116.3220], side: "n" },
   dantes:     { name: "단테스 뷰", en: "Dantes View", ll: [36.2203, -116.7258], side: "e" },
   zabriskie:  { name: "자브리스키 포인트", en: "Zabriskie Point", ll: [36.4204, -116.8102], side: "e" },
+  stovepipe:  { name: "스토브파이프 웰스", en: "Stovepipe Wells Village", ll: [36.6064, -117.1456], side: "w" },
   furnace:    { name: "퍼니스 크릭", en: "Furnace Creek", ll: [36.457, -116.866], side: "w" },
   badwater:   { name: "배드워터", full: "배드워터 소금평원", en: "Badwater Basin", ll: [36.2297, -116.7672], side: "e" },
   natbridge:  { name: "내추럴 브리지", en: "Natural Bridge", ll: [36.2822, -116.7713], side: "e" },

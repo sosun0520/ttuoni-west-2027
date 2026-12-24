@@ -9,19 +9,19 @@ TRIP.days.d15 = {
     { t: "11:40–13:20", place: "ashmeadows", desc: "방문객 센터에서 무료 활동책을 받아 산책로에서 퍼피시를 보며 풀고, 다 풀면 방문객 센터에서 배지를 받아요 · 한국어로 써도 된다고 답장 받았어요 · 온이는 색칠 종이도 있어요 · 겨울비로 길이 막힐 수 있어 전날 확인", mission: "ash" },
     { t: "14:40–15:10", place: "dantes", desc: "올라가는 길이 지금(12월) 닫혀 있어요 · 그날 열렸을 때만 가고, 닫혀 있으면 자브리스키로 바로 가요 · 늦어지면 생략", fixed: true },
     { t: "15:50–16:50", place: "zabriskie", desc: "일몰 16:55 · 해가 낮아질수록 주름진 언덕이 금빛·주황빛으로 변해요." },
-    { t: "17:10", place: "furnace", title: "체크인", desc: "퍼니스 크릭 · 자브리스키에서 약 10분" },
-    { t: "18:00", title: "숙소에서 저녁" },
-    { t: "저녁 이후", title: "숙소 휴식", desc: "퍼니스 크릭에서 쉬고 다음 날 모래언덕에서 일몰과 별을 봐요." }
+    { t: "16:50–17:30", place: "stovepipe", title: "숙소로 이동·체크인", desc: "스토브파이프 웰스 빌리지 호텔 · 자브리스키에서 퍼니스 크릭을 지나 약 40분 · 체크인 16:00부터", stay: "sw" },
+    { t: "18:00", place: "stovepipe", title: "저녁 · 호텔 식당", desc: "호텔 안 Toll Road Restaurant · 영업시간은 체크인할 때 확인해요" },
+    { t: "저녁 이후", title: "숙소 휴식", desc: "스토브파이프 웰스에서 쉬어요." }
   ],
   legs: [
     { from: "bellagio", to: "pahrump", mode: "운전", time: "약 1시간 15분", basis: "09:00 → 10:15" },
     { from: "pahrump", to: "ashmeadows", mode: "운전", time: "약 40분", basis: "11:00 → 11:40" },
     { from: "ashmeadows", to: "dantes", mode: "운전", time: "약 1시간 20분", basis: "13:20 → 14:40 · 도로 개방 시" },
     { from: "dantes", to: "zabriskie", mode: "운전", time: "약 51분" },
-    { from: "zabriskie", to: "furnace", mode: "운전", time: "약 10분" }
+    { from: "zabriskie", to: "stovepipe", mode: "운전", time: "약 40분", basis: "16:50 → 17:30" }
   ],
-  dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Furnace+Creek+CA&waypoints=Pahrump+NV%7CAsh+Meadows+National+Wildlife+Refuge%7CDantes+View+CA%7CZabriskie+Point&travelmode=driving",
-  path: [[36.1126,-115.1767],[36.06,-115.30],[36.08,-115.55],[36.15,-115.80],[36.2083,-115.9839],[36.30,-116.12],[36.4240,-116.3220],[36.30,-116.41],[36.33,-116.55],[36.37,-116.66],[36.30,-116.70],[36.2203,-116.7258],[36.30,-116.70],[36.37,-116.66],[36.4204,-116.8102],[36.457,-116.866]],
+  dir: "https://www.google.com/maps/dir/?api=1&origin=Bellagio+Las+Vegas&destination=Stovepipe+Wells+Village+Hotel&waypoints=Pahrump+NV%7CAsh+Meadows+National+Wildlife+Refuge%7CDantes+View+CA%7CZabriskie+Point&travelmode=driving",
+  path: [[36.1126,-115.1767],[36.06,-115.30],[36.08,-115.55],[36.15,-115.80],[36.2083,-115.9839],[36.30,-116.12],[36.4240,-116.3220],[36.30,-116.41],[36.33,-116.55],[36.37,-116.66],[36.30,-116.70],[36.2203,-116.7258],[36.30,-116.70],[36.37,-116.66],[36.4204,-116.8102],[36.457,-116.866],[36.53,-116.95],[36.58,-117.02],[36.6064,-117.1456]],
   sections: [
     { type: "guide", label: "관람 안내", cards: [
       { n: "애시 메도스 · 퍼피시", items: [
@@ -46,7 +46,7 @@ TRIP.days.d15 = {
       ] }
     ] },
     { type: "map", label: "지도",
-      original: { src: "images/d15-map-original.webp", alt: "라스베이거스 → 파럼프 → 애시 메도스 → 단테스 뷰 → 자브리스키 → 퍼니스 크릭" } },
+      original: { src: "images/d15-map-original.webp", alt: "라스베이거스 → 파럼프 → 애시 메도스 → 단테스 뷰 → 자브리스키 → 스토브파이프 웰스" } },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
         ["옷", "단테스 뷰는 바람이 세고 아래보다 훨씬 추워요. 바람막이와 겉옷을 차에 둬요."],
@@ -68,13 +68,13 @@ TRIP.days.d15 = {
     ] }
   ],
   map: {
-    bounds: { n: 36.62, s: 35.95, w: -117.0, e: -115.05 },
+    bounds: { n: 36.72, s: 35.95, w: -117.42, e: -115.05 },
     terrain: [
       { name: "", poly: [[36.62,-116.97],[36.40,-116.88],[36.15,-116.76],[36.02,-116.72],[36.05,-116.80],[36.30,-116.90],[36.55,-117.0]], tone: "salt" },
       { name: "", poly: [[36.45,-116.78],[36.25,-116.70],[36.05,-116.62],[36.0,-116.66],[36.20,-116.76],[36.42,-116.82]], tone: "mtn" },
       { name: "", poly: [[36.40,-115.75],[36.25,-115.62],[36.05,-115.58],[36.0,-115.66],[36.20,-115.72],[36.42,-115.82]], tone: "mtn" }
     ],
     labels: [["스프링 산맥", 36.32, -115.62], ["네바다", 36.50, -115.90]],
-    side: { bellagio: "w", dantes: "s" }
+    side: { bellagio: "w", dantes: "s", stovepipe: "s" }
   }
 };
