@@ -172,10 +172,15 @@ async function liveRoads(ids) {
     for (const id of ids) db.doc("roads/" + id).onSnapshot(snap => { if (snap.exists) fillRoads(id, snap.data()); }, () => { });
   } catch { }
 }
+/* GitHub 페이지: 예약 작업이 저장소에 올리는 data/roads-live.json을 읽어요 (30분마다 다시) */
+function fileRoads(ids) {
+  const pull = () => fetch("data/roads-live.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) for (const id of ids) if (j[id]) fillRoads(id, j[id]); }).catch(() => { });
+  pull(); setInterval(() => { if (!document.hidden) pull(); }, 30 * 60 * 1000);
+}
 function watchRoads() {
   const ids = [...new Set([...document.querySelectorAll(".roadbox[data-roads]")].map(b => b.dataset.roads))];
   for (const id of ids) fillRoads(id, (T.roads || {})[id] || null);
-  if (Date.now() >= Date.parse("2027-01-09T00:00:00-08:00") && window.claude?.use) liveRoads(ids);
+  if (Date.now() >= Date.parse("2027-01-09T00:00:00-08:00")) { if (window.claude?.use) liveRoads(ids); else fileRoads(ids); }
   for (const sec of document.querySelectorAll("section.roads")) {
     const empty = !sec.querySelector(".roadbox:not([hidden])") && !sec.querySelector(".links a");
     sec.hidden = empty;
