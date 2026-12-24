@@ -16,7 +16,7 @@ TRIP.days.d11 = {
     { type: "parking", label: "주차", lots: [{ g: "엘림 어린이집", k: "가까운 곳 · 무료", n: "집 앞 길가 또는 진입로(driveway)", fee: "무료", d: "원장님 안내: 둘 중 편한 곳에 세우면 돼요", q: "3049 Harding Ave, Santa Clara, CA 95051" }], text: ["낮에는 숙소 주차장을 써요. 업무 방문지 주차는 예약 안내를 확인해요."] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "11:30–13:00 · 캐스트로 스트리트", label: "확정", items: [
-        { name: "Udon Mugizo Mountain View", rating: "4.4", ratingSrc: "구글",
+        { name: "Udon Mugizo Mountain View", photo: "images/food-mugizo.webp", alt: "Udon Mugizo 새우튀김 우동", rating: "4.4", ratingSrc: "구글",
           meta: "마운틴뷰 · 180 Castro St · 수제 우동·튀김·덮밥 · 월요일 11:30 오픈", desc: ["직접 뽑은 우동 면에 튀김과 덮밥을 곁들여요.", "가츠동+미니우동 $19.50 · 키즈 미니우동 세트 $10 (만 6세 미만)"],
           rec: "우동, 가츠동+미니우동", kidsRec: "키즈 미니우동 세트 (온이)",
           menu: "https://www.mugizo-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Udon+Mugizo+180+Castro+St+Mountain+View+CA" }

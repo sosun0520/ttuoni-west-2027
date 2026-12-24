@@ -31,7 +31,7 @@ TRIP.days.d14 = {
     { type: "parking", label: "주차", lots: [{ g: "후버댐", k: "가까운 곳", n: "후버댐 주차장", fee: "$10", d: "네바다 쪽 방문자센터 바로 옆 주차 건물", q: "Hoover Dam Parking Garage, Boulder City, NV" }, { g: "후버댐", k: "무료", n: "애리조나 쪽 13번·14번 주차장", fee: "무료", d: "댐 건너 애리조나 쪽 언덕 위라 댐을 걸어서 건너와요", q: "Hoover Dam Arizona Parking Lot 13", ll: [36.0151, -114.7337] }, { g: "미드호 방문자센터", k: "가까운 곳 · 무료", n: "미드호 방문자센터 주차장", fee: "무료", q: "Lake Mead Visitor Center, 601 Lakeshore Rd, Boulder City, NV" }, { g: "숙소 · 스트립", k: "가까운 곳", n: "벨라지오 셀프 주차장", fee: "숙박객은 하루 $20", d: "미드호에서 돌아와 세워 두고, 저녁·O쇼까지 걸어서 다녀요", q: "Bellagio Self Parking, Las Vegas, NV" }] },
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "13:50–14:35 · 차이나타운", label: "확정", items: [
-        { name: "Pho & Beyond", rating: "4.5", ratingSrc: "옐프",
+        { name: "Pho & Beyond", photo: "images/food-phobeyond.webp", alt: "Pho & Beyond 소고기 쌀국수", rating: "4.5", ratingSrc: "옐프",
           meta: "라스베이거스 차이나타운 · 3650 S Decatur Blvd · 베트남 쌀국수 · 매일 10:00–22:00", desc: ["양지 쌀국수 $15, 닭가슴살 쌀국수 $15, 콤비네이션 쌀국수 $18, 에그롤·스프링롤"],
           rec: "콤비네이션 쌀국수", kidsRec: "닭가슴살 쌀국수 또는 양지 쌀국수",
           menu: "https://pho-beyond.com/decatur", map: "https://www.google.com/maps/dir/?api=1&destination=Pho+%26+Beyond+3650+S+Decatur+Blvd+Las+Vegas+NV" }
@@ -40,7 +40,7 @@ TRIP.days.d14 = {
         { name: "Noodles Bellagio", photo: "images/food-noodles.webp", alt: "벨라지오 Noodles 매장 입구", rating: "3.6", ratingSrc: "구글",
           meta: "벨라지오 카지노 · 바카라 바 근처 · 아시아 면·밥 요리 · 목요일 11:00–23:00", desc: ["쌀국수 말고도 볶음밥, 하이난식 치킨라이스, 오리구이, 차슈 같은 밥·고기 메뉴가 있어요.", "식사 후 같은 호텔 안에서 O쇼 극장으로 걸어가요."],
           menu: "https://bellagio.mgmresorts.com/en/restaurants/noodles.html", map: "https://www.google.com/maps/dir/?api=1&destination=Noodles+Bellagio" },
-        { name: "Snacks at Bellagio",
+        { name: "Snacks at Bellagio", photo: "images/food-snacks.webp", alt: "벨라지오 Snacks 매장 입구",
           meta: "벨라지오 카지노 · 경마·스포츠북 옆 · 간편식 · 예약 없음", desc: ["햄버거, 피자, 치킨텐더, 핫도그, 감자튀김"],
           map: "https://www.google.com/maps/dir/?api=1&destination=Snacks+Bellagio+Las+Vegas" }
       ], altLabel: "당일 선택 후보 · 둘 중 하나" }

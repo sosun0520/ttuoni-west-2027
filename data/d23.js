@@ -35,11 +35,11 @@ TRIP.days.d23 = {
         { name: "Academy Café", photo: "images/food-academycafe.webp", alt: "Academy Café 실내", meta: "과학 아카데미 안 · 점심 11:00–16:00", desc: ["피자·버거, 채식 메뉴, 바로 사 가는 간편식"], menu: "https://www.calacademy.org/dining", map: "https://www.google.com/maps/dir/?api=1&destination=California+Academy+of+Sciences" }
       ] },
       { tag: "저녁", detail: "18:20–19:20 · 재팬타운", alt: [
-        { name: "Marufuku Ramen", rating: "4.5", ratingSrc: "구글",
+        { name: "Marufuku Ramen", photo: "images/food-marufuku.webp", alt: "Marufuku 돈코츠 라멘", rating: "4.5", ratingSrc: "구글",
           meta: "재팬타운 · 1581 Webster St #235 · 일본 라멘 · 토요일 10:45–21:30", desc: ["진한 하카타식 돈코츠 라멘과 하얀 닭육수 라멘", "주말 저녁엔 줄이 길 수 있어요."],
           rec: "하카타 돈코츠 라멘, 닭육수 라멘",
           menu: "https://www.toasttab.com/local/marufuku-ramen-sf-1581-webster-st-suite-235/r-9314b4e7-913d-4ca7-a59d-58c9e59035de", map: "https://www.google.com/maps/dir/?api=1&destination=Marufuku+Ramen+1581+Webster+St+San+Francisco" },
-        { name: "Yakitori Edomasa",
+        { name: "Yakitori Edomasa", photo: "images/food-edomasa.webp", alt: "Yakitori Edomasa 매장 간판",
           meta: "재팬타운 · 1581 Webster St #270 · 야키토리 · 1924년 도쿄에서 시작한 가게의 미국 지점", desc: ["대표 세트 $30, 닭꼬치 $4부터", "옐프로 대기 등록·예약"],
           rec: "닭꼬치, 닭고기 완자, 솥밥, 닭육수 수프",
           menu: "https://www.edomasa-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Yakitori+Edomasa+1581+Webster+St+San+Francisco" }
