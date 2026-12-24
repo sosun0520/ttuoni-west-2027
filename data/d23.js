@@ -25,7 +25,7 @@ TRIP.days.d23 = {
     { t: "16:30–16:55", q: "목표", place: "cablecarmus", title: "케이블카 박물관", desc: "17:00 폐관 · 실제 케이블 구동 장치 관찰 · 16:40을 넘기면 박물관은 건너뛰고 승차장으로", booking: "cablecar" },
     { t: "17:05–17:35", q: "목표", place: "vanness", title: "California Street 케이블카", desc: "California & Powell 승차 → 서쪽 Van Ness 종점 하차" },
     { t: "17:50–18:20", place: "japantown", title: "재팬타운", desc: "기노쿠니야 서점 · 어린이 책·문구·상점 구경" },
-    { t: "18:20–19:20", title: "저녁", desc: "Udon Mugizo 수제 생면 우동" },
+    { t: "18:20–19:20", title: "저녁 · 재팬타운", desc: "Marufuku Ramen 또는 Yakitori Edomasa 중 당일 선택 · 둘 다 Japan Center 같은 건물 · 토요일 저녁이라 대기가 길면 다른 곳으로" },
     { t: "20:05 전후", q: "예상", place: "burlingame", title: "벌링게임 숙소 도착", desc: "저녁 후 주차장에서 렌터카 회수" }
   ],
   sections: [
@@ -34,9 +34,16 @@ TRIP.days.d23 = {
       { tag: "점심", detail: "12:15–13:05 · 과학 아카데미", items: [
         { name: "Academy Café", photo: "images/food-academycafe.webp", alt: "Academy Café 실내", meta: "과학 아카데미 안 · 점심 11:00–16:00", desc: ["피자·버거, 채식 메뉴, 바로 사 가는 간편식"], menu: "https://www.calacademy.org/dining", map: "https://www.google.com/maps/dir/?api=1&destination=California+Academy+of+Sciences" }
       ] },
-      { tag: "저녁", detail: "18:20–19:20 · 재팬타운", items: [
-        { name: "Udon Mugizo", photo: "images/d23-mugizo.webp", alt: "Udon Mugizo 매장", rating: "4.7", ratingSrc: "구글", meta: "재팬타운 · 1581 Webster Street, Suite 217 · 토요일 11:00–21:00", desc: ["명란 크림 우동, 튀김 우동, 유부 우동, 타코야키"], menu: "https://www.mugizo-us.com/sanfrancisco" }
-      ] }
+      { tag: "저녁", detail: "18:20–19:20 · 재팬타운", alt: [
+        { name: "Marufuku Ramen", rating: "4.5", ratingSrc: "구글",
+          meta: "재팬타운 · 1581 Webster St #235 · 일본 라멘 · 토요일 10:45–21:30", desc: ["진한 하카타식 돈코츠 라멘과 하얀 닭육수 라멘", "주말 저녁엔 줄이 길 수 있어요."],
+          rec: "하카타 돈코츠 라멘, 닭육수 라멘",
+          menu: "https://www.toasttab.com/local/marufuku-ramen-sf-1581-webster-st-suite-235/r-9314b4e7-913d-4ca7-a59d-58c9e59035de", map: "https://www.google.com/maps/dir/?api=1&destination=Marufuku+Ramen+1581+Webster+St+San+Francisco" },
+        { name: "Yakitori Edomasa",
+          meta: "재팬타운 · 1581 Webster St #270 · 야키토리 · 1924년 도쿄에서 시작한 가게의 미국 지점", desc: ["대표 세트 $30, 닭꼬치 $4부터", "옐프로 대기 등록·예약"],
+          rec: "닭꼬치, 닭고기 완자, 솥밥, 닭육수 수프",
+          menu: "https://www.edomasa-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Yakitori+Edomasa+1581+Webster+St+San+Francisco" }
+      ], altLabel: "당일 선택 후보 · 둘 중 하나" }
     ] },
     { type: "map", label: "지도",
       original_images: [{ src: "images/d23-map-original.webp", alt: "자가용·택시·도보·케이블카로 구분한 샌프란시스코 지도", legend: [["렌터카", "#2f6db5"], ["택시", "#c08a2d"], ["도보", "#16a36e"], ["케이블카", "#8a3fa0"]] }],

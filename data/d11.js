@@ -6,14 +6,22 @@ TRIP.days.d11 = {
     { t: "08:30 전후", title: "기상·조식", desc: "시차와 아이들 컨디션에 맞춰 조정" },
     { t: "오전~15:00", who: "아빠", title: "써니베일 업무", desc: "한미은행 방문" },
     { t: "오전·13:00 이후", who: "엄마·서빈·온이", title: "숙소 휴식", desc: "숙소에서 여유 있게 쉬기" },
-    { t: "11:30–13:00", who: "엄마·서빈·온이", title: "마운틴뷰 시내 점심", desc: "캐스트로 스트리트에서 점심 · 맑으면 옆 파이오니어 파크 / 비 오면 마운틴뷰 공공도서관" },
+    { t: "11:30–13:00", who: "엄마·서빈·온이", place: "mugizomv", title: "점심 · Udon Mugizo", desc: "캐스트로 스트리트 · 11:30 문 열 때 들어가요 · 점심 뒤 맑으면 파이오니어 파크 / 비 오면 마운틴뷰 공공도서관" },
     { t: "15:00 이후", title: "가족 합류", desc: "업무가 끝나는 시각에 맞춰 조정" },
     { t: "17:00", title: "산타클라라로 출발", desc: "마운틴뷰에서 약 15km · 퇴근 시간이라 25–30분 잡아요 · 아빠가 써니베일에서 바로 오면 10–15분" },
     { t: "17:30–18:00", title: "온이 엘림 어린이집 방문", desc: "Elim Family Daycare · 3049 Harding Ave, Santa Clara · 집 앞 길가나 진입로에 편하게 세우고, 도착하면 벨을 눌러요(원장님이 나와요) · 프로그램과 환경 안내", fixed: true, link: ["길찾기", "https://www.google.com/maps/dir/?api=1&destination=3049+Harding+Ave%2C+Santa+Clara%2C+CA+95051"] },
-    { t: "18:00 이후", title: "숙소로 돌아가 저녁·휴식", desc: "마운틴뷰까지 약 20–30분 · 다음 날 외출 준비" }
+    { t: "18:00 이후", title: "숙소로 돌아가 저녁·휴식", desc: "에어비앤비까지 약 20–30분 · 숙소에서 저녁 · 다음 날 여행 준비" }
   ],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "엘림 어린이집", k: "가까운 곳 · 무료", n: "집 앞 길가 또는 진입로(driveway)", fee: "무료", d: "원장님 안내: 둘 중 편한 곳에 세우면 돼요", q: "3049 Harding Ave, Santa Clara, CA 95051" }], text: ["낮에는 숙소 주차장을 써요. 업무 방문지 주차는 예약 안내를 확인해요."] },
+    { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "11:30–13:00 · 캐스트로 스트리트", label: "확정", items: [
+        { name: "Udon Mugizo Mountain View", rating: "4.4", ratingSrc: "구글",
+          meta: "마운틴뷰 · 180 Castro St · 수제 우동·튀김·덮밥 · 월요일 11:30 오픈", desc: ["직접 뽑은 우동 면에 튀김과 덮밥을 곁들여요.", "가츠동+미니우동 $19.50 · 키즈 미니우동 세트 $10 (만 6세 미만)"],
+          rec: "우동, 가츠동+미니우동", kidsRec: "키즈 미니우동 세트 (온이)",
+          menu: "https://www.mugizo-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Udon+Mugizo+180+Castro+St+Mountain+View+CA" }
+      ] }
+    ] },
     { type: "prep", label: "준비·주의", cards: [
       { n: "준비물", items: [
         ["카시트", "다음 날 쓸 카시트를 미리 차에 달아 둬요."],
