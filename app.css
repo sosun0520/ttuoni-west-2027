@@ -597,3 +597,8 @@ body.canback .menubtn{width:40px}body.canback .ticketbtn{padding:0 12px}
 
 .saddr{font-size:13px;color:var(--mut);margin-top:2px}
 .food .rec b{font-weight:700;margin-right:4px}.altlabel.fixed{color:var(--green)}
+.ftags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}.ftag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--band);color:var(--ink)}.ftag.pre{background:light-dark(#fdebdc,#3a2617);color:light-dark(#b2541b,#f2a36b)}
+.food .kidsm b{color:light-dark(#2f6db5,#8fb6ef)}.food .kidsm{background:light-dark(#e3ecf7,#1c2a3f);border-radius:8px;padding:4px 8px}
+.flinks a.ord{border-color:light-dark(#2f6db5,#8fb6ef);color:light-dark(#2f6db5,#8fb6ef)}.ordnote{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.food>div{min-width:0}.flinks a{max-width:100%}
+@media print{.ordnote{display:none}}

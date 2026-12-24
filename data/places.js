@@ -53,6 +53,7 @@ TRIP.places = {
   // 해안
   stearns:   { name: "스턴스 워프", en: "Stearns Wharf", ll: [34.4100, -119.6857], side: "e" },
   stanford:{ name: "스탠퍼드 대학교", en: "Stanford University Main Quad", ll: [37.4274, -122.1697], side: "w" },
+  splash: { name: "Splash Café", en: "Splash Cafe Pismo Beach", ll: [35.1390, -120.6418], side: "e" },
   pismo:{ name: "피스모 제왕나비 숲", en: "Pismo State Beach Monarch Butterfly Grove", ll: [35.1293, -120.6316], side: "w" },
   santamaria:{ name: "샌타마리아", en: "Santa Maria", ll: [34.9530, -120.4357], side: "e" },
   esealvc:   { name: "코끼리물범 방문자센터", en: "Friends of the Elephant Seal VC", ll: [35.6440, -121.1900], side: "e" },

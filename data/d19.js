@@ -7,7 +7,7 @@ TRIP.days.d19 = {
     { t: "10:00", q: "목표", place: "santamonica", title: "샌타모니카 부두 도착", desc: "부두 위 주차장이나 바로 옆 해변 주차장에 세워요" },
     { t: "10:00–12:00", title: "해변·부두 산책", desc: "모래사장에서 놀고 부두 끝까지 걸어요 · 부두 입구의 루트 66 끝 표지판 앞에서 가족사진" },
     { t: "12:00–12:30", title: "관람차", desc: "퍼시픽 파크 관람차 · 겨울 평일은 보통 12:00에 열고, 1월 시간표는 아직 안 나왔어요 · 날씨가 나쁘면 쉬는 날도 있어요 · 키 107cm 이하는 어른과 함께 타요 · 3살 이하는 표가 필요 없어요", link: ["운영 시간", "https://pacpark.com/hours"] },
-    { t: "12:30–13:00", title: "점심", desc: "부두 위 식당이나 노점에서 간단히" },
+    { t: "12:30–13:00", title: "점심 · 부두 위", desc: "Pier Burger 또는 JAPADOG 중 대기 시간 보고 골라요 · 앉아서 먹으려면 Pier Burger" },
     { t: "13:00–14:15", title: "그리피스 천문대로 이동", desc: "차로 약 1시간 · 주차 여유 포함" },
     { t: "14:15", q: "목표", place: "griffith", title: "그리피스 천문대 도착", desc: "주차·전시관 이동" },
     { t: "14:30–15:15", title: "천문대 전시", desc: "푸코의 진자·운석" },
@@ -27,6 +27,11 @@ TRIP.days.d19 = {
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "샌타모니카 부두", k: "가까운 곳", n: "Santa Monica Pier Deck", fee: "겨울 평일 1시간에 약 $3, 하루 최대 약 $15", d: "부두 위에 바로 세우는 주차장이에요. 자리가 적어서 일찍 차요", q: "Santa Monica Pier Deck, 200 Santa Monica Pier, Santa Monica, CA" }, { g: "샌타모니카 부두", n: "Beach Lot 1 North", fee: "겨울 평일 한 번 들어갈 때 약 $8", d: "부두 바로 북쪽 해변 주차장이에요. 부두 위가 차 있으면 여기에 세워요", q: "1550 Pacific Coast Hwy, Santa Monica, CA" }, { g: "샌타모니카 부두", n: "근처 무료 주차 없음", d: "해변과 부두 주변은 모두 유료예요", nolink: true }, { g: "그리피스 천문대", k: "가까운 곳", n: "그리피스 천문대 주차장", fee: "1시간에 약 $10 · 카드로만 결제돼요", d: "15:00–18:45 세우면 약 $40", q: "Griffith Observatory Parking, 2800 E Observatory Rd, Los Angeles, CA" }, { g: "그리피스 천문대", k: "무료", n: "그릭 시어터 주변 주차", fee: "무료", d: "여기 세우고 DASH 셔틀버스(어른 50센트, 온이 무료)를 타거나, 오르막을 최대 1.6km 걸어 올라가요", q: "Greek Theatre, 2700 N Vermont Ave, Los Angeles, CA" }] },
     { type: "meals", label: "식사", groups: [
+      { tag: "점심", detail: "12:30–13:00 · 샌타모니카 부두", alt: [
+        { name: "Pier Burger", how: "매장 식사", meta: "샌타모니카 부두 위 · 버거 · 앉아서 먹을 자리 있음", map: "https://www.google.com/maps/dir/?api=1&destination=Pier+Burger+Santa+Monica+Pier" },
+        { name: "JAPADOG", how: "포장 주문", meta: "샌타모니카 부두 위 · 일본식 핫도그", map: "https://www.google.com/maps/dir/?api=1&destination=JAPADOG+Santa+Monica+Pier",
+          order: "https://www.grubhub.com/restaurant/japadog-200-santa-monica-pier-santa-monica/2406019" }
+      ], altLabel: "당일 선택 · 둘 중 하나 · 앉아서 먹으려면 Pier Burger" },
       { tag: "저녁", detail: "17:40–18:30 · 그리피스 천문대", items: [
         { name: "Café at the End of the Universe", photo: "images/food-griffithcafe.webp", alt: "그리피스 천문대 카페 테라스", rating: "3.2", ratingSrc: "트립어드바이저",
           meta: "그리피스 천문대 아래층 · 관내 카페", desc: ["테슬라 코일 시연을 본 뒤 천문대 안에서 앉아 쉬기 좋아요.", "하산 전에 간단히 먹고 싶을 때 메뉴판을 보고 골라요."],

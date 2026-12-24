@@ -20,8 +20,8 @@ TRIP.days.d21 = {
     { t: "15:30–16:30", place: "carmel", desc: "오션 애비뉴·동화풍 건축물·골목·간식" },
     { t: "16:30–17:30", place: "carmelbeach", desc: "백사장 산책·가족사진 · 16:02가 큰 썰물(약 −0.5m)이라 모래사장이 넓게 드러나요. 일몰 17:21, 같은 무렵 동쪽 하늘에 보름달이 떠올라요." },
     { t: "17:40", title: "팔로알토권 출발", desc: "길로이까지 차로 약 60분 예상" },
-    { t: "18:40 전후", place: "gilroy", title: "길로이 휴식", desc: "화장실·간식 또는 저녁" },
-    { t: "20:00–20:20", place: "paloalto", title: "숙소 도착", desc: "길로이 휴식 후 차로 약 45–60분 예상" }
+    { t: "18:40–19:30", place: "gilroy", title: "저녁 · 길로이", desc: "시간 여유가 있으면 Saigon 2 Siam Bistro, 늦어지면 아울렛 근처 Ginger Cafe · 식사 40–50분" },
+    { t: "20:20–20:35", q: "예상", place: "paloalto", title: "숙소 도착", desc: "길로이에서 차로 약 45–60분" }
   ],
   legs: [
     { from: "aquarium", to: "carmel", mode: "운전", time: "약 30분", basis: "15:00 → 15:30" },
@@ -38,7 +38,12 @@ TRIP.days.d21 = {
         { name: "Aquarium Café", rating: "3.0", ratingSrc: "Restaurantji", meta: "몬터레이 수족관 내 · 클램 차우더·포케 볼", desc: ["어린이용 그릴드치즈, 버거, 치즈 피자가 있어요."],
           kids: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", menu: "https://www.montereybayaquarium.org/globalassets/mba/pdf/dining/aquarium-cafe-menu.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=Aquarium%20Caf%C3%A9%20Monterey" }
       ] },
-      { tag: "저녁", detail: "18:40 전후 · 길로이", note: "길로이 휴식 때 간식이나 저녁을 먹어요." }
+      { tag: "저녁", detail: "18:40–19:30 · 길로이", label: "1순위 · 시간 여유가 있으면", items: [
+        { name: "Saigon 2 Siam Bistro", how: "매장 식사", meta: "길로이", map: "https://www.google.com/maps/dir/?api=1&destination=Saigon+2+Siam+Bistro+Gilroy+CA",
+          order: "https://toast.app/r/saigon-2-siam-bistro/order" }
+      ], alt: [
+        { name: "Ginger Cafe", how: "매장 식사", meta: "길로이 · 프리미엄 아울렛 근처", map: "https://www.google.com/maps/dir/?api=1&destination=Ginger+Cafe+Gilroy+CA" }
+      ], altLabel: "2순위 · 일정이 밀리면" }
     ] },
     { type: "guide", label: "관람 안내", cards: [
       { n: "카멜 마을 · 카멜 비치", items: [

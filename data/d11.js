@@ -17,8 +17,9 @@ TRIP.days.d11 = {
     { type: "meals", label: "식사", groups: [
       { tag: "점심", detail: "11:30–13:00 · 캐스트로 스트리트", label: "확정", items: [
         { name: "Udon Mugizo Mountain View", photo: "images/food-mugizo.webp", alt: "Udon Mugizo 새우튀김 우동", rating: "4.4", ratingSrc: "구글",
-          meta: "마운틴뷰 · 180 Castro St · 수제 우동·튀김·덮밥 · 월요일 11:30 오픈", desc: ["직접 뽑은 우동 면에 튀김과 덮밥을 곁들여요.", "가츠동+미니우동 $19.50 · 키즈 미니우동 세트 $10 (만 6세 미만)"],
-          rec: "우동, 가츠동+미니우동", kidsRec: "키즈 미니우동 세트 (온이)",
+          meta: "마운틴뷰 · 180 Castro St · 수제 우동·튀김·덮밥 · 월요일 11:30 오픈", desc: ["직접 뽑은 우동 면에 튀김과 덮밥을 곁들여요.", "가츠동+미니우동 $19.50"],
+          how: "매장 식사", rec: "우동, 가츠동+미니우동", kidsMenu: "키즈 미니우동 세트 $10 (만 6세 미만 · 온이)", kidsRec: "튀김 우동, 우동 (서빈)",
+          order: "https://order.toasttab.com/online/udon-mugizo-mountain-view-180-castro-st",
           menu: "https://www.mugizo-us.com/", map: "https://www.google.com/maps/dir/?api=1&destination=Udon+Mugizo+180+Castro+St+Mountain+View+CA" }
       ] }
     ] },

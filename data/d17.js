@@ -15,11 +15,11 @@ TRIP.days.d17 = {
           { t: "08:00", title: "기상·조식", desc: "체크아웃 준비" },
           { t: "09:00", place: "furnace", act: "출발", desc: "A안 · CA-190 서쪽으로" },
           { t: "10:35", title: "파더 크롤리 전망대", desc: "도로 상태와 시간 확인", place: "crowley" },
-          { t: "11:30–12:20", title: "론파인 점심·주유", desc: "물과 간식 보충", place: "lonepine" },
+          { t: "11:30–12:20", title: "론파인 점심·주유", desc: "Alabama Hills Cafe & Bakery (1순위) 또는 The Grill · 물과 간식 보충", place: "lonepine", meal: "alabamacafe" },
           { t: "12:30–13:30", title: "휘트니산 조망·앨라배마 힐스", desc: "낮은 지대에서 조망", place: "alabama" },
           { t: "15:20–16:00", desc: "가까운 전망 지점 산책 · 당일 배지 수령 확인 필요", place: "redrock", mission: "redrock" },
           { t: "필요시", title: "모하비·앤털로프 밸리", desc: "화장실·멀미 휴식", place: "mojave" },
-          { t: "18:30–19:00", q: "예상", title: "LA 도착", desc: "교통과 휴식에 따라 조정", place: "la" }
+          { t: "18:30–19:00", q: "예상", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
         ],
         path: [[36.457,-116.866],[36.53,-116.95],[36.606,-117.146],[36.45,-117.24],[36.38,-117.31],[36.36,-117.40],[36.339,-117.468],[36.355,-117.556],[36.36,-117.70],[36.37,-117.86],[36.49,-117.87],[36.58,-118.04],[36.606,-118.063],[36.598,-118.112],[36.606,-118.063],[36.45,-118.02],[36.282,-118.005],[36.05,-117.95],[35.81,-117.87],[35.63,-117.88],[35.48,-117.93],[35.373,-117.993],[35.20,-118.10],[35.052,-118.174],[34.90,-118.16]],
         legs: [
@@ -39,10 +39,10 @@ TRIP.days.d17 = {
           { t: "08:00", title: "기상·조식", desc: "체크아웃 준비" },
           { t: "09:00", place: "furnace", act: "출발", desc: "CA-190 서쪽 · 파나민트 밸리 방향" },
           { t: "오전", est: "11:05–11:25", title: "트로나 경유", desc: "온이 컨디션에 맞춰 휴식", place: "trona" },
-          { t: "점심", est: "12:00–13:00", title: "리지크레스트 점심·주유", desc: "물과 간식 보충", place: "ridgecrest", meal: "saigon" },
+          { t: "점심", est: "12:00–13:00", title: "리지크레스트 점심·주유", desc: "Chen’s Sushi & Kitchen (1순위) 또는 Classic Gyros · 물과 간식 보충", place: "ridgecrest", meal: "chens" },
           { t: "오후", est: "13:40–14:20", desc: "짧은 산책 · 당일 배지 수령 가능 여부 확인", place: "redrock", mission: "redrock" },
           { t: "필요시", title: "모하비·앤털로프 밸리", desc: "화장실·멀미 휴식", place: "mojave" },
-          { t: "이후", est: "16:50–17:20", title: "LA 도착", desc: "교통과 휴식에 따라 조정", place: "la" }
+          { t: "이후", est: "16:50–17:20", title: "LA 도착", desc: "교통과 휴식에 따라 조정 · 저녁은 LA에서 한식", place: "la" }
         ],
         path: [[36.457,-116.866],[36.53,-116.95],[36.606,-117.146],[36.45,-117.24],[36.38,-117.31],[36.36,-117.40],[36.22,-117.33],[36.05,-117.24],[35.90,-117.30],[35.763,-117.372],[35.70,-117.52],[35.622,-117.671],[35.647,-117.81],[35.63,-117.88],[35.48,-117.93],[35.373,-117.993],[35.20,-118.10],[35.052,-118.174],[34.90,-118.16]],
         legs: [
@@ -59,21 +59,18 @@ TRIP.days.d17 = {
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "데스밸리 서쪽", k: "가까운 곳", n: "파더 크롤리 전망대 주차장", fee: "입장료에 포함", d: "A안", q: "Father Crowley Vista Point, CA-190, CA", opt: "A" }, { g: "론파인", k: "가까운 곳 · 무료", n: "앨라배마 힐스 주차", fee: "무료", d: "A안 · 무비 로드의 지정 주차 구역에 세워요", q: "Alabama Hills Movie Road, Lone Pine, CA", opt: "A" }, { g: "리지크레스트", k: "가까운 곳 · 무료", n: "Saigon Flavor 주차장", fee: "무료 (식당 손님)", d: "B안 · 점심", q: "Saigon Flavor, Ridgecrest, CA", opt: "B" }, { g: "레드록 캐니언", k: "가까운 곳", n: "레드록 캐니언 방문자센터 주차장", fee: "하루 $6", d: "두 코스 모두 들러요", q: "Red Rock Canyon State Park Visitor Center, Cantil, CA" }, { g: "레드록 캐니언", n: "근처 무료 주차 없음", d: "공원 안은 모두 하루 이용료를 내요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", opt: "A", detail: "A안 · 론파인", empty: "아직 정하지 않았어요." },
-      { tag: "점심", opt: "B", detail: "B안 · 리지크레스트", items: [
-        { id: "saigon", name: "Saigon Flavor Ridgecrest", photo: "images/food-saigon.webp", alt: "Saigon Flavor 리지크레스트 매장 외관",
-          rating: "4.4", ratingSrc: "트립어드바이저", meta: "리지크레스트 · 베트남식 쌀국수 · 819 N China Lake Blvd",
-          desc: ["소고기 쌀국수나 닭고기 쌀국수로 사막 횡단 중 점심을 먹기 좋아요.", "점심 영업은 14:30까지로 안내돼 있어 마지막 주문 시간을 매장에 확인해요."],
-          menu: "https://order.online/en/store/saigon-flavor-n-china-lake-blvd-24941292",
-          map: "https://www.google.com/maps/dir/?api=1&destination=Saigon+Flavor+Ridgecrest" }
+      { tag: "점심", opt: "A", detail: "A안 · 론파인 · 11:30–12:20", label: "1순위", items: [
+        { id: "alabamacafe", name: "Alabama Hills Cafe & Bakery", how: "매장 식사", meta: "론파인", map: "https://www.google.com/maps/dir/?api=1&destination=Alabama+Hills+Cafe+%26+Bakery+Lone+Pine+CA" }
       ], alt: [
-        { id: "panamint", name: "Panamint Springs Resort Restaurant", photo: "images/food-panamint.webp", alt: "Panamint Springs Resort 레스토랑 외관",
-          rating: "3.8", ratingSrc: "트립어드바이저", meta: "파나민트 스프링스 · 미국식 식사 · 이동 중 대안",
-          desc: ["버거와 치킨 텐더, 피시앤칩스 위주로 가족끼리 간단히 먹을 수 있어요.", "우회 경로에서 리지크레스트에 가기 전에 아이들이 배고플 때 식사하기 편해요."],
-          menu: "https://www.panamintsprings.com/services/dining-bar/",
-          map: "https://www.google.com/maps/dir/?api=1&destination=Panamint+Springs+Resort+Restaurant" }
-      ] },
-      { tag: "저녁", detail: "LA 도착 후", empty: "아직 정하지 않았어요." }
+        { name: "The Grill", how: "매장 식사", meta: "론파인", map: "https://www.google.com/maps/dir/?api=1&destination=The+Grill+Lone+Pine+CA" }
+      ], altLabel: "2순위" },
+      { tag: "점심", opt: "B", detail: "B안 · 리지크레스트 · 12:00–13:00", label: "1순위", items: [
+        { id: "chens", name: "Chen’s Sushi & Kitchen", how: "매장 식사", meta: "리지크레스트", map: "https://www.google.com/maps/dir/?api=1&destination=Chen%27s+Sushi+%26+Kitchen+Ridgecrest+CA" }
+      ], alt: [
+        { name: "Classic Gyros Mediterranean Grill", how: "매장 식사", meta: "리지크레스트", map: "https://www.google.com/maps/dir/?api=1&destination=Classic+Gyros+Mediterranean+Grill+Ridgecrest+CA",
+          order: "https://order.toasttab.com/online/ridgecrest" }
+      ], altLabel: "2순위" },
+      { tag: "저녁", detail: "LA 도착 후", note: "LA에서 한식 · 식당은 숙소를 정한 뒤 골라요." }
     ] },
     { type: "map", label: "지도",
       original: { src: "images/d17-map-original.jpg", alt: "A 휘트니산 조망 · 론파인과 앨라배마 힐스 경유 / B 휘트니산 생략 · 트로나와 리지크레스트 경유. 두 코스 모두 레드록 캐니언을 거쳐 LA로 이동해요.", legend: [["A안", "#e07a3f"], ["B안", "#2f6db5"], ["공통", "#16a36e"]] } },

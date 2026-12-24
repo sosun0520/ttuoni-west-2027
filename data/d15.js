@@ -38,10 +38,11 @@ TRIP.days.d15 = {
     ] },
     { type: "parking", label: "주차", lots: [{ g: "애시 메도스", k: "가까운 곳 · 무료", n: "애시 메도스 방문자센터 주차장", fee: "무료", d: "산책로가 주차장 앞에서 바로 시작해요", q: "Ash Meadows National Wildlife Refuge Visitor Center, Amargosa Valley, NV" }, { g: "데스밸리", k: "가까운 곳", n: "단테스 뷰 주차장", fee: "데스밸리 입장료 $30 (차 1대, 7일)", d: "이 입장료 한 번으로 데스밸리 안 주차장은 모두 이용해요", q: "Dantes View, Death Valley, CA" }, { g: "데스밸리", k: "가까운 곳", n: "자브리스키 포인트 주차장", fee: "입장료에 포함", q: "Zabriskie Point Parking, Death Valley, CA" }, { g: "데스밸리", n: "근처 무료 주차 없음", d: "공원 안은 입장료 하나로 따로 주차비가 없어요", nolink: true }] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", detail: "10:45 · 파럼프 포장", items: [
+      { tag: "점심", detail: "10:15–11:00 · 파럼프 포장", label: "확정", items: [
         { name: "O Happy Bread Pahrump", photo: "images/food-ohappy.webp", alt: "O Happy Bread 파럼프의 베이커리 메뉴", rating: "4.6", ratingSrc: "트립어드바이저",
           meta: "파럼프 · 프렌치 베이커리 · 샌드위치 포장", desc: ["Parisien이나 칠면조 샌드위치, 치킨 팡 바냐 중에서 점심을 골라 포장해요.", "오후 간식으로는 아몬드 크루아상이나 뺑 오 쇼콜라, 까눌레를 챙기기 좋아요."],
-          menu: "https://ohappybread.com/wordpress/wp-content/uploads/2025/11/menu-2025-09-17.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=O+Happy+Bread+Pahrump" }
+          how: "포장 주문", pre: true, menu: "https://ohappybread.com/wordpress/wp-content/uploads/2025/11/menu-2025-09-17.pdf", map: "https://www.google.com/maps/dir/?api=1&destination=O+Happy+Bread+Pahrump",
+          order: "https://www.doordash.com/store/1479903?pickup=true" }
       ] }
     ] },
     { type: "map", label: "지도",

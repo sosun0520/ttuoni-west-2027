@@ -18,14 +18,14 @@ TRIP.days.d12 = {
           { t: "12:30", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
           { t: "14:30 또는 16:10", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
           { t: "18:00–18:30", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인", stay: "bk" },
-          { t: "18:45–20:00", title: "저녁 식사", desc: "베이커즈필드" }
+          { t: "18:45 이후", title: "숙소에서 저녁", desc: "장거리 이동 뒤라 외식 없이 쉬어요" }
         ],
         legs: [
           { from: "mtnview", to: "henrycowell", mode: "운전", time: "약 1시간", basis: "09:45 → 10:50 · 17번 도로 · 여유 포함" },
           { from: "henrycowell", to: "felton", mode: "운전", time: "약 10분", basis: "11:30 → 11:45" },
           { from: "felton", to: "bakersfield", mode: "운전", time: "약 4시간 55분", basis: "12:30 → 18:00–18:30 · 휴식 포함 · 로스바뇨스나 케틀먼 시티에서 한 번 쉬기" }
         ],
-        facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"], ["저녁", "18:45 베이커즈필드"]],
+        facts: [["점심", "11:45 펠턴"], ["베이커즈필드 도착", "18:00–18:30 예상"], ["저녁", "숙소"]],
         dir: "https://www.google.com/maps/dir/?api=1&origin=Mountain%20View%2C%20CA&waypoints=Henry%20Cowell%20Redwoods%20State%20Park%2C%20Felton%2C%20CA%7CFelton%2C%20CA%7CLos%20Banos%2C%20CA%7CKettleman%20City%2C%20CA&destination=Bakersfield%2C%20CA&travelmode=driving",
         path: [[37.3755,-122.0790],[37.33,-122.05],[37.24,-121.98],[37.10,-122.00],[37.04,-122.0631],[37.0518,-122.0731],[36.98,-122.03],[36.97,-121.95],[36.92,-121.77],[36.99,-121.57],[37.07,-121.21],[37.0583,-120.8499],[36.93,-120.70],[36.50,-120.42],[36.14,-120.18],[35.62,-119.70],[35.40,-119.47],[35.3733,-119.0187]] },
       { id: "B", label: "기차 타기", name: "레드우드 기차 타기", sub: "역에서 표 구매", when: "빈자리가 있고 아이들이 괜찮을 때", color: "#2f6db5",
@@ -34,7 +34,7 @@ TRIP.days.d12 = {
           { t: "13:25–14:00", place: "felton", title: "펠턴 점심", desc: "Rocky’s Café" },
           { t: "14:00", place: "felton", act: "출발", desc: "로스바뇨스 방향" },
           { t: "16:00 또는 17:40", title: "휴식 · 로스바뇨스 또는 케틀먼 시티", desc: "둘 중 한 곳에서 화장실·간식 · 로스바뇨스는 펠턴에서 약 2시간, 케틀먼 시티는 약 3시간 40분 · 쉬지 않으면 베이커즈필드까지 약 4시간 55분" },
-          { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인", stay: "bk" }
+          { t: "19:30–20:00", q: "예상", place: "bakersfield", title: "베이커즈필드 도착", desc: "숙소 체크인 · 숙소에서 저녁 먹고 쉬어요", stay: "bk" }
         ],
         legs: [
           { from: "mtnview", to: "henrycowell", mode: "운전", time: "약 1시간", basis: "09:45 → 10:50 · 17번 도로 · 여유 포함" },
@@ -50,7 +50,7 @@ TRIP.days.d12 = {
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "헨리 코웰 레드우드 주립공원", k: "가까운 곳", n: "헨리 코웰 공원 주차장", fee: "$10 (공원 하루 이용료)", d: "기차를 타도 차는 여기 그대로 두고, 바로 옆 로어링 캠프역까지 걸어가요 (약 0.7km, 10–15분)", q: "Henry Cowell Redwoods State Park Main Parking, 101 N Big Trees Park Rd, Felton, CA" }, { g: "헨리 코웰 레드우드 주립공원", n: "근처 무료 주차 없음", d: "공원 안 주차장은 모두 하루 이용료를 내요", nolink: true }], text: ["베이커즈필드는 숙소 주차."] },
     { type: "meals", label: "식사", groups: [
-      { tag: "점심", detail: "펠턴", items: [
+      { tag: "점심", detail: "펠턴", label: "확정", items: [
         { name: "Rocky’s Café", photo: "images/food-rockys.webp", alt: "Rocky’s Café 실내", rating: "4.5", ratingSrc: "Restaurantji",
           meta: "펠턴 · 6560 Highway 9 · 미국식 다이너 · 화요일 08:00–14:30", desc: ["프렌치토스트, 블루베리 팬케이크, 달걀·해시브라운, 버거"],
           menu: "https://www.restaurantji.com/ca/felton/rockys-cafe-/", map: "https://www.google.com/maps/dir/?api=1&origin=Roaring+Camp+Railroads+Felton+CA&destination=Rocky%27s+Cafe+6560+Highway+9+Felton+CA&travelmode=driving" }
@@ -58,18 +58,6 @@ TRIP.days.d12 = {
         { name: "Sushi San", photo: "images/food-sushisan.webp", alt: "Sushi San 매장", rating: "4.6", ratingSrc: "Restaurantji",
           meta: "펠턴 · 6231 Graham Hill Rd · 일식", desc: ["흰밥 단품, 닭고기 우동, 소고기 우동, 튀김 우동, 나베야키 우동"],
           menu: "https://www.sushisanfelton.com/menu-1", map: "https://www.google.com/maps/dir/?api=1&destination=Sushi%20San%20Felton" }
-      ] },
-      { tag: "저녁", opt: "A", detail: "베이커즈필드", items: [
-        { name: "Wool Growers", rating: "4.6", ratingSrc: "구글",
-          meta: "베이커즈필드 · 620 E 19th St · 바스크 요리 · 화–토 저녁 17:00–20:00, 일·월 휴무 · 예약 (661) 327-9584", desc: ["수프·샐러드·빵·콩·스파게티 등이 큰 접시로 함께 나오고 주요리를 하나씩 골라요", "옥스테일 수프, 마늘 프라이드치킨, 양갈비, 스테이크"],
-          menu: "https://woolgrowers.net", map: "https://www.google.com/maps/dir/?api=1&destination=Wool%20Growers%20Restaurant%20620%20E%2019th%20St%20Bakersfield%20CA" }
-      ], alt: [
-        { name: "Moo Creamery", rating: "4.2", ratingSrc: "트립어드바이저",
-          meta: "베이커즈필드 · 4885 Truxtun Ave · 미국식 · 화요일 07:00–22:00 · 아기 의자 있음", desc: ["수제 버거, 맥앤치즈, 직접 만든 아이스크림"],
-          menu: "https://www.tripadvisor.com/Restaurant_Review-g32060-d1764327", map: "https://www.google.com/maps/dir/?api=1&destination=Moo%20Creamery%204885%20Truxtun%20Ave%20Bakersfield%20CA" },
-        { name: "Kalbi King Korean BBQ & Sushi", rating: "4.6", ratingSrc: "오픈테이블",
-          meta: "베이커즈필드 · 7800 McNair Ln · 한식 고기구이·초밥 · 화요일 저녁 16:00–21:30", desc: ["직접 손질한 고기를 굽는 한식 바비큐, 2인 세트"],
-          menu: "https://www.opentable.com/r/kalbi-king-korean-bbq-and-sushi-bakersfield", map: "https://www.google.com/maps/dir/?api=1&destination=Kalbi%20King%20Korean%20BBQ%207800%20McNair%20Ln%20Bakersfield%20CA" }
       ] }
     ] },
     { type: "map", label: "지도",
