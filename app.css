@@ -612,3 +612,49 @@ a.evmark:active{background:#ffe89a}
 .evkey{display:flex;align-items:center;gap:6px;margin:8px 12px 0!important;font-size:13px!important;color:var(--mut)}
 .route-map .evkey svg{width:18px!important;height:18px!important;flex:none;margin:0;display:block;border:0}
 @media print{section[data-tab="충전"]{display:none}}
+/* 실시간 일정 관리 (live-ui.js) · 여행 중 오늘 화면에만 */
+.lv-panel{margin:12px 16px 0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-variant-numeric:tabular-nums}
+.lv-top{gap:12px;display:flex;justify-content:space-between;align-items:center;min-height:24px;font-size:13.5px;color:var(--mut)}
+.lv-clock b{color:var(--ink);font-size:16px;font-weight:800;margin-left:2px}
+.lv-clock{white-space:nowrap}.lv-cur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue);font-weight:700}
+.lv-test-on{border:0;border-radius:12px;height:26px;padding:0 10px;font-size:12px;font-weight:700;background:var(--ambbg);color:var(--amb);cursor:pointer}
+.lv-next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin-top:6px;padding-left:10px;border-left:3px solid var(--line)}
+.lv-next.k-booked{border-color:var(--green)}.lv-next.k-fixed{border-color:var(--red)}
+.lv-next .lv-lab{grid-column:1/-1}
+.lv-lab{font-size:12.5px;font-weight:600;color:var(--mut)}
+.lv-what{font-size:16px;font-weight:700;line-height:1.35}
+.k-booked .lv-what b{color:var(--green)}.k-fixed .lv-what b{color:var(--red)}
+.lv-left{font-size:15px;font-weight:800;white-space:nowrap}
+.lv-end,.lv-by,.lv-warn{margin:6px 0 0;font-size:13.5px;line-height:1.4}
+.lv-by{color:var(--mut);padding-left:13px}.lv-by b{color:var(--ink)}
+.lv-warn,.lv-note{border-radius:8px;padding:5px 9px;font-weight:700;background:light-dark(#fdeaea,#3b1d1d);color:var(--red)}
+.lv-warn.soft,.lv-note.soft{background:var(--ambbg);color:var(--amb)}
+.ev .lv-note{color:var(--red);font-size:13.5px;margin-top:4px}.ev .lv-note.soft{color:var(--amb)}
+.lv-act{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:4px;border-top:1px solid var(--hair)}
+.lv-act.end{justify-content:flex-end}.lv-act .lv-lab{flex:1;white-space:nowrap}
+.lv-act button,.lv-bar button{height:40px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.lv-act button.lv-x{border:0;background:none;color:var(--mut);padding:0 4px}
+.lv-act button:active,.lv-bar button:active{background:var(--band)}
+/* 일정 줄 */
+.lv-adj{color:var(--amb)}.tm .lv-org{white-space:normal}
+.lv-ck{position:relative;display:flex;align-items:center;gap:5px;margin-top:5px;padding:0;border:0;background:none;color:var(--mut);font-size:12.5px;font-weight:600;cursor:pointer}
+.lv-ck::after{content:"";position:absolute;inset:-9px -26px -12px -10px}
+.lv-ck i{width:21px;height:21px;border:1.5px solid light-dark(#b9b5ae,#5a5650);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;line-height:1}
+.lv-ck.done{color:var(--green)}.lv-ck.done i{background:var(--green);border-color:var(--green);color:var(--bg)}
+.tl li.lv-past .ev,.tl li.lv-past .tm>:not(.lv-ck),.tl li.lv-skip .ev>:not(.lv-bar){opacity:.5}
+.tl li.lv-past .tm{color:var(--mut)}
+.tl li.lv-skip h4{text-decoration:line-through}.lv-skip .lv-tag{display:none}
+.tl li.lv-now{padding-right:10px;background:var(--bluebg);border-bottom-color:transparent;border-radius:0 12px 12px 0;box-shadow:inset 3px 0 0 var(--blue)}
+.lv-tag{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:11px;background:var(--band);color:var(--mut);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap;vertical-align:2px}
+.lv-tag.now{background:var(--blue);color:light-dark(#fff,#15130f)}
+.lv-bar{display:flex;gap:6px;margin-top:8px}
+.lv-bar button{height:36px;padding:0 14px}
+.fbar a.c{color:var(--blue);padding:0 14px;justify-content:center}
+.sheet.menu .mdays a.lv-today .dd::after{content:"오늘";display:block;font-size:11px;font-weight:700;color:var(--blue);line-height:1.1}
+.lv-test{font-size:13.5px;color:var(--mut)}
+.lv-test summary{padding:8px 10px;cursor:pointer;text-align:center;list-style:none}.lv-test summary::-webkit-details-marker{display:none}
+.lv-test form{display:grid;grid-template-columns:1.4fr 1fr auto;gap:6px;padding:0 0 4px}
+.lv-test input,.lv-test form button{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 8px;min-width:0}
+.lv-test form button{font-weight:700;font-size:14px;padding:0 14px}
+@media (min-width:900px){.lv-panel{max-width:620px;margin:16px auto 0}}
+@media print{.lv-panel,.lv-ck,.lv-bar,.lv-tag{display:none!important}}
