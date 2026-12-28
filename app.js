@@ -402,6 +402,7 @@ function pick(dayEl, id) {
   for (const el of dayEl.querySelectorAll("[data-opt]")) el.hidden = el.dataset.opt !== id;
   const c = dayEl.querySelector(`.plan[data-opt="${id}"]`)?.style.getPropertyValue("--c");
   if (c) dayEl.querySelector(`[id$="-map"]`)?.style.setProperty("--c", c);
+  window.TripLive?.draw?.(true);
   spy();
 }
 const headerH = el => (el.closest(".day")?.querySelector(".daybar")?.offsetHeight || 0);
@@ -416,6 +417,7 @@ function showDay(id) {
   if (prev && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate?.([{ transform: `translateX(${dayIdx(id) > dayIdx(prev) ? 28 : -28}px)`, opacity: .35 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
   el.querySelector(".daybar").dataset.cur = "";
   drawFnav(id);
+  window.TripLive?.draw?.();
   return true;
 }
 function jump(id, smooth = true) {
@@ -447,11 +449,11 @@ document.addEventListener("load", e => { if (e.target.tagName === "IMG") spy(); 
 /* 아래 날짜 넘기기 막대 (사용자 선택 B안, 2026-12-11) */
 const fnav = document.createElement("nav"); fnav.className = "fbar"; fnav.setAttribute("aria-label", "날짜 넘기기"); document.body.append(fnav);
 function drawFnav(id) {
-  const i = dayIdx(id), d = T.days[id];
+  const i = dayIdx(id), d = T.days[id], today = window.TripLive?.today();
   const prev = id === "trip" ? null : i > 0 && T.days[T.calendar[i - 1][0]] ? [T.calendar[i - 1][0], md(T.calendar[i - 1][1]) + " " + T.calendar[i - 1][2]] : i === 0 && T.overview ? ["trip", "전체"] : null;
   const nx = id === "trip" ? loaded[0] : T.calendar[i + 1], next = nx && T.days[nx[0]] ? [nx[0], md(nx[1]) + " " + nx[2]] : null;
   const side = (v, c) => v ? `<a class="${c}" href="#${v[0]}" data-go="${v[0]}" aria-label="${c === "l" ? "이전" : "다음"} 날짜 ${esc(v[1])}">${c === "l" ? "<b>‹</b>" : ""}${esc(v[1])}${c === "r" ? "<b>›</b>" : ""}</a>` : `<span class="${c}"></span>`;
-  fnav.innerHTML = side(prev, "l") + `<span class="c">${id === "trip" ? "전체 일정" : `DAY ${String(d.no).padStart(2, "0")}`}</span>` + side(next, "r");
+  fnav.innerHTML = side(prev, "l") + (today && today !== id ? `<a class="c" href="#${today}" data-go="${today}">오늘로</a>` : `<span class="c">${id === "trip" ? "전체 일정" : `DAY ${String(d.no).padStart(2, "0")}`}</span>`) + side(next, "r");
 }
 const sheet = document.getElementById("datesheet");
 const openSheet = on => { sheet.classList.toggle("open", on); if (on) sheet.querySelector('[aria-current=true],a:not(.off)')?.focus(); };
@@ -518,5 +520,9 @@ function toast(msg) { let t = document.getElementById("toast"); if (!t) { t = do
 addEventListener("popstate", () => { document.querySelector(".wallet")?.remove(); route(); });
 addEventListener("beforeprint", () => { document.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager"); document.querySelectorAll("[data-opt],[data-meal-pane]").forEach(el => { el.dataset.wasHidden = el.hidden ? "1" : ""; el.hidden = false; }); });
 addEventListener("afterprint", () => document.querySelectorAll("[data-opt],[data-meal-pane]").forEach(el => { el.hidden = el.dataset.wasHidden === "1"; }));
+/* 실시간 일정(live.js·live-ui.js)이 쓰는 연결 고리. 여행 중 앱을 열면 오늘 날짜로 시작한다 */
+window.TripApp = { cur: () => curDay, go: id => { navPush("#" + id); route(); }, drawNav: () => { if (curDay) drawFnav(curDay); }, closeSheet: () => openSheet(false), toast };
+const startDay = window.TripLive?.startDay(location.hash.slice(1));
+if (startDay) history.replaceState(null, "", "#" + startDay);
 route(); spy(); watchRoads();
 }
