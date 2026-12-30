@@ -26,7 +26,7 @@ TRIP.days.d23 = {
     { t: "17:05–17:35", q: "목표", place: "vanness", title: "California Street 케이블카", desc: "California & Powell 승차 → 서쪽 Van Ness 종점 하차" },
     { t: "17:50–18:20", place: "japantown", title: "재팬타운", desc: "기노쿠니야 서점 · 어린이 책·문구·상점 구경" },
     { t: "18:20–19:20", title: "저녁 · 재팬타운", desc: "Marufuku Ramen 또는 Yakitori Edomasa 중 당일 선택 · 둘 다 Japan Center 같은 건물 · 토요일 저녁이라 대기가 길면 다른 곳으로" },
-    { t: "20:05 전후", q: "예상", place: "burlingame", title: "벌링게임 숙소 도착", desc: "저녁 후 주차장에서 렌터카 회수" }
+    { t: "20:05 전후", q: "예상", place: "burlingame", title: "벌링게임 숙소 도착", desc: "저녁 후 주차장에서 렌터카 회수", stay: "bur" }
   ],
   sections: [
     { type: "parking", label: "주차", lots: [{ g: "과학 아카데미 · 드영", k: "가까운 곳", n: "Music Concourse Garage", fee: "$35 (토요일 6시간 넘게 세우면 하루 최대 요금)", d: "과학 아카데미와 드영 미술관 사이 지하 · 09:20–15:55", q: "Music Concourse Garage, Golden Gate Park, San Francisco, CA" }, { g: "과학 아카데미 · 드영", n: "골든게이트 공원 안 길가 주차", fee: "1시간에 $1 (월–토 09:00–15:00) · 15시 이후와 일요일은 무료", d: "자리가 나면 차고보다 훨씬 싸요. 토요일이라 15시까지는 요금을 내요", q: "Music Concourse Dr, Golden Gate Park, San Francisco, CA" }, { g: "재팬타운", k: "가까운 곳", n: "Japan Center Garage", fee: "1시간에 $3–5 · 하루 최대 $30", d: "낮 12–6시는 1시간 $5, 그 외 $3 · 저녁 먹고 같은 곳에서 차를 찾아요", q: "Japan Center Garage, 1610 Geary Blvd, San Francisco, CA" }, { g: "재팬타운", n: "근처 무료 주차 없음", d: "주변 거리는 미터 칸이에요", nolink: true }] },
