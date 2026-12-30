@@ -46,7 +46,7 @@ TRIP.places = {
   ridgecrest:{ name: "리지크레스트", en: "Ridgecrest", ll: [35.622, -117.671], side: "w" },
   redrock:   { name: "레드록 캐니언", full: "레드록 캐니언 주립공원", en: "Red Rock Canyon SP", ll: [35.373, -117.993], side: "w" },
   mojave:    { name: "모하비", en: "Mojave", ll: [35.052, -118.174], kind: "휴식(필요시)", side: "w" },
-  la:        { name: "LA", en: "Los Angeles", ll: [34.052, -118.244], side: "e" },
+  la:        { name: "LA 숙소", full: "LA 숙소 (La Cienega Park 근처)", en: "La Cienega Park, Beverly Hills", ll: [34.0617, -118.3771], side: "e" },
   // LA
   getty:     { name: "게티 센터", en: "Getty Center", ll: [34.0780, -118.4741], side: "s" },
   santamonica: { name: "샌타모니카 부두", en: "Santa Monica Pier", ll: [34.0086, -118.4986], side: "n" },

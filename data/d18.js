@@ -84,7 +84,7 @@ TRIP.days.d18 = {
   ],
   dir: "https://www.google.com/maps/dir/?api=1&destination=Exposition+Park+Blue+Structure%2C+3855+S+Figueroa+St%2C+Los+Angeles%2C+CA&travelmode=driving",
   map: {
-    bounds: { n: 34.075, s: 33.995, w: -118.335, e: -118.195 },
+    bounds: { n: 34.09, s: 33.995, w: -118.42, e: -118.195 },
     side: { la: "e", expopark: "w" }
   }
 };
